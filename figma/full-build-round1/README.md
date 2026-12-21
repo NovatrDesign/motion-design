@@ -2,7 +2,7 @@
 
 Both v3 decks, complete. Each frame's in-time follows the cut lists.
 
-- Video 1 section: `1450:2977` (53 frames, 27:03)
+- Video 1 section: `1450:2977` (53 frames, 26:55 after the Dynamo-line cut)
 - Video 2 section: `1450:2979` (34 frames, 14:43)
 - `V1_nn.png` / `V2_nn.png`: one screenshot per frame (960 px).
 - `_V1_sheet1-5.png`, `_V2_sheet1-3.png`: overview sheets with **img numbers** for feedback (img = frame number).
@@ -49,23 +49,23 @@ Modes: S = no trainer (all VO), A = trainer full frame, B = trainer right panel,
 | 34 | V1_34 | S | 17:19.57 | VO V1-12 · Twinmotion | `1465:3025` |
 | 35 | V1_35 | C | 17:37.00 | Real-time rendering | `1461:5389` |
 | 36 | V1_36 | C | 18:41.59 | Productivity stack (core tools) | `1461:5421` |
-| 37 | V1_37 | C | 18:59.80 | DiRoots · ProSheets | `1461:5474` |
-| 38 | V1_38 | C | 19:40.01 | Model Checker | `1461:5500` |
-| 39 | V1_39 | S | 19:55.10 | VO V1-13 · Glyph AI, Plannerly, Trimble Connect | `1465:3048` |
-| 40 | V1_40 | S | 20:17.26 | VO V1-14 · Traditional vs BIM workflow | `1465:3064` |
-| 41 | V1_41 | S | 20:50.68 | BIM spans the lifecycle | `1461:5544` |
-| 42 | V1_42 | A | 21:18.16 | Key takeaway · data and CDE | `1461:5568` |
-| 43 | V1_43 | A | 22:10.57 | Key takeaway · non-BIM still matters | `1461:5586` |
-| 44 | V1_44 | S | 22:31.25 | VO V1-15 · Five phases of the programme | `1465:3097` |
-| 45 | V1_45 | S | 22:38.68 | Software across the five phases | `1461:5604` |
-| 46 | V1_46 | C | 22:46.94 | Phase 1 · BIM fundamentals | `1461:5687` |
-| 47 | V1_47 | A | 23:13.94 | Phase 2 · Coordinated models | `1461:5742` |
-| 48 | V1_48 | S | 23:26.98 | VO V1-16 · Phase 2: coordinated models and data | `1465:3124` |
-| 49 | V1_49 | C | 23:34.58 | Phase 3 · Documentation and delivery | `1461:5767` |
-| 50 | V1_50 | C | 25:11.85 | Phase 4 · Cross-domain collaboration | `1461:5805` |
-| 51 | V1_51 | S | 26:14.85 | VO V1-17 · Phase 5: capstone project | `1465:3150` |
-| 52 | V1_52 | S | 26:23.32 | VO V1-18 · Summary: Non-BIM vs BIM | `1465:3178` |
-| 53 | V1_53 | A | 27:02.57 | Thank you | `1461:5864` |
+| 37 | V1_37 | C | 18:52.20 | DiRoots · ProSheets | `1461:5474` |
+| 38 | V1_38 | C | 19:31.91 | Model Checker | `1461:5500` |
+| 39 | V1_39 | S | 19:47.00 | VO V1-13 · Glyph AI, Plannerly, Trimble Connect | `1465:3048` |
+| 40 | V1_40 | S | 20:09.16 | VO V1-14 · Traditional vs BIM workflow | `1465:3064` |
+| 41 | V1_41 | S | 20:42.58 | BIM spans the lifecycle | `1461:5544` |
+| 42 | V1_42 | A | 21:10.06 | Key takeaway · data and CDE | `1461:5568` |
+| 43 | V1_43 | A | 22:02.47 | Key takeaway · non-BIM still matters | `1461:5586` |
+| 44 | V1_44 | S | 22:23.15 | VO V1-15 · Five phases of the programme | `1465:3097` |
+| 45 | V1_45 | S | 22:30.58 | Software across the five phases | `1461:5604` |
+| 46 | V1_46 | C | 22:38.84 | Phase 1 · BIM fundamentals | `1461:5687` |
+| 47 | V1_47 | A | 23:05.84 | Phase 2 · Coordinated models | `1461:5742` |
+| 48 | V1_48 | S | 23:18.88 | VO V1-16 · Phase 2: coordinated models and data | `1465:3124` |
+| 49 | V1_49 | C | 23:26.48 | Phase 3 · Documentation and delivery | `1461:5767` |
+| 50 | V1_50 | C | 25:03.75 | Phase 4 · Cross-domain collaboration | `1461:5805` |
+| 51 | V1_51 | S | 26:06.75 | VO V1-17 · Phase 5: capstone project | `1465:3150` |
+| 52 | V1_52 | S | 26:15.22 | VO V1-18 · Summary: Non-BIM vs BIM | `1465:3178` |
+| 53 | V1_53 | A | 26:54.47 | Thank you | `1461:5864` |
 
 ## Video 2
 

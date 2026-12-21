@@ -23,17 +23,18 @@
 22,Trainer,,14:56.41,17:19.12,142.71,C1534___C1535_audio.mp3 (Part 1 recording),16:51.06,19:13.77,"One platform: live model, column change shared, plans/sections/schedules from model, early clash checks, quantities, tag and notify","P1_32 Forma Data Management; P1_33 One model, many outputs; P1_34 Column change flow (weeks → minutes)"
 23,Voiceover,V1-12,17:19.57,17:36.55,16.98,V1-12.mp3,,,"Twinmotion, core curriculum, Architecture pathway","NEW frame (voiceover, no trainer on screen)"
 24,Trainer,,17:37.00,18:41.59,64.59,C1534___C1535_audio.mp3 (Part 1 recording),28:56.68,30:01.27,"Real-time rendering: Enscape, Twinmotion, Lumion, D5; client walkthrough (EXE) and VR",P1_54 Real-time rendering; P1_55 High-fidelity rendering
-25,Trainer,,18:41.59,19:40.01,58.42,C1534___C1535_audio.mp3 (Part 1 recording),23:39.79,24:38.21,"Productivity stack: DiRoots, 120 sheets in 10 minutes",P1_45 Productivity stack; P1_46 DiRoots · ProSheets
-26,Trainer,,19:40.01,19:54.65,14.64,C1534___C1535_audio.mp3 (Part 1 recording),25:02.04,25:16.68,Model Checker for quality checks,P1_48 Model Checker
-27,Voiceover,V1-13,19:55.10,20:16.36,21.26,V1-13.mp3,,,"Glyph AI, Plannerly, Trimble Connect","NEW frame (voiceover, no trainer on screen)"
-28,Voiceover,V1-14,20:17.26,20:50.23,32.97,V1-14.mp3,,,Traditional project vs the same project in BIM,"NEW frame (voiceover, no trainer on screen)"
-29,Trainer,,20:50.68,21:18.16,27.48,C1534___C1535_audio.mp3 (Part 1 recording),12:14.45,12:41.93,Non-BIM stops at construction documents; BIM serves the whole life cycle,P1_22 BIM spans the lifecycle (chart)
-30,Trainer,,21:18.16,22:30.80,72.64,C1534___C1535_audio.mp3 (Part 1 recording),30:41.59,31:54.23,"Takeaways: BIM embeds data, CDE = single source of truth (Uber/Ola analogy), non-BIM tools still essential",P1_56 Key takeaway 1; P1_57 Key takeaway 2
-31,Voiceover,V1-15,22:31.25,22:38.23,6.99,V1-15.mp3,,,How you will learn these tools: five phases,"NEW frame (voiceover, no trainer on screen)"
-32,Trainer,,22:38.68,23:26.53,47.85,C1536_audio.mp3 (Part 2 recording),00:06.74,00:54.59,"Phase 1: Revit fundamentals, site coordinates; Phase 2: coordinated BIM projects in Revit",P2_02 Programme software matrix; P2_03 Phase 1 · BIM fundamentals; P2_04 Phase 2 · Coordinated models and data
-33,Voiceover,V1-16,23:26.98,23:34.13,7.14,V1-16.mp3,,,Phase 2: EF-Tools,"NEW frame (voiceover, no trainer on screen)"
-34,Trainer,,23:34.58,26:07.90,153.32,C1536_audio.mp3 (Part 2 recording),01:16.73,03:50.05,"Phase 3: documentation, Model Checker, DiRoots One / ProSheets; Phase 4: Navisworks, Forma Data Management, Design Collaboration, Model Coordination",P2_04 Phase 2 · Coordinated models and data; P2_05 Phase 3 · Documentation and delivery; P2_06 Phase 4 · Cross-domain collaboration
-35,Trainer,,26:07.90,26:14.40,6.5,C1536_audio.mp3 (Part 2 recording),04:20.19,04:26.69,"""That's the purpose of Model Coordination. This is what we have in Phase 4.""",P2_06 Phase 4 · Cross-domain collaboration
-36,Voiceover,V1-17,26:14.85,26:22.42,7.57,V1-17.mp3,,,"Phase 5 capstone: Revit, Navisworks, Twinmotion","NEW frame (voiceover, no trainer on screen)"
-37,Voiceover,V1-18,26:23.32,27:02.12,38.8,V1-18.mp3,,,Summary of the tools + teaser for Part 2,"NEW frame (voiceover, no trainer on screen)"
-38,Trainer,,27:02.57,27:03.35,0.78,C1534___C1535_audio.mp3 (Part 1 recording),33:32.23,33:33.01,"""Thank you so much.""",
+25,Trainer,,18:41.59,18:52.20,10.61,C1534___C1535_audio.mp3 (Part 1 recording),23:39.79,23:50.40,"Productivity stack intro: ""different productivity stacks for all the different stages""",P1_45 Productivity stack
+26,Trainer,,18:52.20,19:31.91,39.71,C1534___C1535_audio.mp3 (Part 1 recording),23:58.50,24:38.21,"DiRoots, 120 sheets in 10 minutes (the ""talked about Dynamo"" sentence, source 23:50.40-23:58.50, was cut on 21 Dec)",P1_45 Productivity stack; P1_46 DiRoots · ProSheets
+27,Trainer,,19:31.91,19:46.55,14.64,C1534___C1535_audio.mp3 (Part 1 recording),25:02.04,25:16.68,Model Checker for quality checks,P1_48 Model Checker
+28,Voiceover,V1-13,19:47.00,20:08.26,21.26,V1-13.mp3,,,"Glyph AI, Plannerly, Trimble Connect","NEW frame (voiceover, no trainer on screen)"
+29,Voiceover,V1-14,20:09.16,20:42.13,32.97,V1-14.mp3,,,Traditional project vs the same project in BIM,"NEW frame (voiceover, no trainer on screen)"
+30,Trainer,,20:42.58,21:10.06,27.48,C1534___C1535_audio.mp3 (Part 1 recording),12:14.45,12:41.93,Non-BIM stops at construction documents; BIM serves the whole life cycle,P1_22 BIM spans the lifecycle (chart)
+31,Trainer,,21:10.06,22:22.70,72.64,C1534___C1535_audio.mp3 (Part 1 recording),30:41.59,31:54.23,"Takeaways: BIM embeds data, CDE = single source of truth (Uber/Ola analogy), non-BIM tools still essential",P1_56 Key takeaway 1; P1_57 Key takeaway 2
+32,Voiceover,V1-15,22:23.15,22:30.13,6.99,V1-15.mp3,,,How you will learn these tools: five phases,"NEW frame (voiceover, no trainer on screen)"
+33,Trainer,,22:30.58,23:18.43,47.85,C1536_audio.mp3 (Part 2 recording),00:06.74,00:54.59,"Phase 1: Revit fundamentals, site coordinates; Phase 2: coordinated BIM projects in Revit",P2_02 Programme software matrix; P2_03 Phase 1 · BIM fundamentals; P2_04 Phase 2 · Coordinated models and data
+34,Voiceover,V1-16,23:18.88,23:26.03,7.14,V1-16.mp3,,,Phase 2: EF-Tools,"NEW frame (voiceover, no trainer on screen)"
+35,Trainer,,23:26.48,25:59.80,153.32,C1536_audio.mp3 (Part 2 recording),01:16.73,03:50.05,"Phase 3: documentation, Model Checker, DiRoots One / ProSheets; Phase 4: Navisworks, Forma Data Management, Design Collaboration, Model Coordination",P2_04 Phase 2 · Coordinated models and data; P2_05 Phase 3 · Documentation and delivery; P2_06 Phase 4 · Cross-domain collaboration
+36,Trainer,,25:59.80,26:06.30,6.5,C1536_audio.mp3 (Part 2 recording),04:20.19,04:26.69,"""That's the purpose of Model Coordination. This is what we have in Phase 4.""",P2_06 Phase 4 · Cross-domain collaboration
+37,Voiceover,V1-17,26:06.75,26:14.32,7.57,V1-17.mp3,,,"Phase 5 capstone: Revit, Navisworks, Twinmotion","NEW frame (voiceover, no trainer on screen)"
+38,Voiceover,V1-18,26:15.22,26:54.02,38.8,V1-18.mp3,,,Summary of the tools + teaser for Part 2,"NEW frame (voiceover, no trainer on screen)"
+39,Trainer,,26:54.47,26:55.25,0.78,C1534___C1535_audio.mp3 (Part 1 recording),33:32.23,33:33.01,"""Thank you so much.""",

@@ -4,7 +4,7 @@ Two internal training videos built from one trainer recording plus AI voiceover:
 
 | Video | Title | Length |
 |---|---|---|
-| 1 | Understanding Non-BIM and BIM Software | 27:03 |
+| 1 | Understanding Non-BIM and BIM Software | 26:55 |
 | 2 | Understanding Advanced BIM and Industry Software | 14:43 |
 
 Current stage: **building the Figma decks** timed to the stitched audio. See `docs/status.md`.

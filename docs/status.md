@@ -2,6 +2,14 @@
 
 Newest first. Update after every piece of work.
 
+## 21 Dec 2026: cut the "talked about Dynamo" line from Video 1
+- Vignesh chose to cut it. Removed **18:52.20 → 19:00.30 (8.10 s)** from the stitched Video 1 MP3 (source Part 1, 23:50.40 → 23:58.50): "When I say productivity stacks the same way that I talked about Dynamo, there are different other tools which can actually make your work smarter and deliver faster."
+- Now it reads: "…different productivity stacks for all the different stages. / There could be DiRoots…". Join checked with a speech aligner: about 0.15 s of natural pause, no clipped words.
+- **Video 1 is now 26:55.25** (was 27:03.35). Everything after the cut moves 8.10 s earlier.
+- Updated: `audio/stitched/Video1_…mp3`, the Video 1 cut list (row 25 split in two, rows now 1–39), `scripts/build.py` (same cut, so a rebuild matches), Figma frame names and the section label, `figma/full-build-round1/README.md`.
+- V1_37 (DiRoots · ProSheets) now starts at 18:52.20, right where "There could be DiRoots" begins.
+- HANDOFF §7 tables still show the old timings (HANDOFF is kept unchanged); the cut list CSV is the source of truth.
+
 ## 21 Dec 2026: full decks built (round 1), waiting for Vignesh's feedback
 - Vignesh approved the sample ("Approve and build rest").
 - **Video 1:** 53 frames, 00:00 → 27:03, section `1450:2977`. **Video 2:** 34 frames, 00:00 → 14:43, section `1450:2979`.
@@ -15,7 +23,7 @@ Newest first. Update after every piece of work.
 - **New VO frames** (22, all mode S, no trainer):
   - Video 1: Navisworks, ACC and Twinmotion explainers; Revit across domains; Glyph AI / Plannerly / Trimble Connect; traditional vs BIM workflow; five phases; Phase 2 and Phase 5; summary.
   - Video 2: built mock-ups for Primavera/Bexel (Gantt), COBie (asset register), Dynamo (node graph), Claude AI (chat panel) + Speckle (hub); Enscape and Forma explainers; AgaCAD + Environment; AI concepts (prompt → images); software by domain; 3D–6D; closing.
-- **Audio issue to check:** Video 1 at 18:41, the trainer says "the same way that I talked about Dynamo", but Dynamo only comes up in Video 2.
+- **Audio issue:** the "talked about Dynamo" line in Video 1 (fixed, see the entry above).
 
 ## 21 Dec 2026: deck sample built (round 0), waiting for Vignesh's feedback
 - Vignesh gave the Figma account edit access.
@@ -60,4 +68,3 @@ Newest first. Update after every piece of work.
 - Output folder and delivery spec (assumed 4K H.264 MP4).
 - Music (none planned)?
 - Trainer's name and title for a lower third.
-- The "talked about Dynamo" line at Video 1, 18:41: cut it, or leave it?

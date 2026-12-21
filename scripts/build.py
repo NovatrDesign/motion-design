@@ -108,7 +108,9 @@ V1 = [
  (T,'P1',1011.04,1153.74,'One platform: live model, column change shared, plans/sections/schedules from model, early clash checks, quantities, tag and notify'),
  ('VO','V1-12','Twinmotion, core curriculum, Architecture pathway'),
  (T,'P1',1736.78,1801.38,'Real-time rendering: Enscape, Twinmotion, Lumion, D5; client walkthrough (EXE) and VR'),
- (T,'P1',1419.88,1478.24,'Productivity stack: DiRoots, 120 sheets in 10 minutes'),
+ (T,'P1',1419.88,1430.40,'Productivity stack intro'),
+ # cut 21 Dec: source 1430.40-1438.50, "the same way that I talked about Dynamo..." (Dynamo is only in Video 2)
+ (T,'P1',1438.50,1478.24,'DiRoots, 120 sheets in 10 minutes'),
  (T,'P1',1502.12,1516.66,'Model Checker for quality checks'),
  ('VO','V1-13','Glyph AI, Plannerly, Trimble Connect'),
  ('VO','V1-14','Traditional project vs the same project in BIM'),
