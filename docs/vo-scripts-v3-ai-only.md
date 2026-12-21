@@ -4,7 +4,9 @@ Written 21 Dec 2026, after the change of approach: the trainer is removed comple
 
 - Source of truth: `brief/brief.md`. A few of the trainer's best examples are kept, now spoken by the VO (lines vs walls, the ceiling light, clashes, the column change, the cement bags, door numbering).
 - Replaces the 33 clips in HANDOFF §6 (those only filled gaps between trainer clips).
-- Generate each block as its own clip, named by its ID (`V1-01.mp3` …). Shorter clips are easier to re-do.
+- **Generation (22 Dec):** Vignesh generates each video in **3 parts**, pasting script text only (no voice instructions):
+  - Video 1: Part 1 = V1-01…V1-06 (intro + non-BIM), Part 2 = V1-07…V1-12 (BIM + 4 core tools), Part 3 = V1-13…V1-16 (supporting tools, workflow, phases, closing).
+  - Video 2: Part 1 = V2-01…V2-04 (intro, structural, Civil 3D), Part 2 = V2-05…V2-09 (project management + automation), Part 3 = V2-10…V2-14 (interiors, Forma/AI, domains, 3D–6D, closing).
 
 ## Voice prompt (same for every clip)
 

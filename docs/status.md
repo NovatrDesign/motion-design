@@ -66,7 +66,7 @@ Newest first. Update after every piece of work.
 - Not yet listened to: the full stitched audio (Vignesh was asked to on 10 Dec).
 
 ## Next
-1. Vignesh reviews the new VO scripts and generates the 30 clips (named V1-01… / V2-01…).
+1. Vignesh generates the new VO in 3 parts per video (split listed in `docs/vo-scripts-v3-ai-only.md`).
 2. Vignesh shares the new visual approach.
 3. Measure the new clips, make new timings, then design the new decks to match.
 
