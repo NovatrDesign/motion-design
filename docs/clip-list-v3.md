@@ -61,12 +61,17 @@ Found 22 Dec 2026 by YouTube search from the cloud session. **I can't play video
 | V2_22_midjourney | Midjourney | https://youtu.be/hwc5ilqnfFE | ArchViz | 3:36 | Concept images appearing |
 | V2_23_chatgpt | ChatGPT images | https://youtu.be/Y4ehj6hiL6U | ReRender | 0:28 | Render made from a prompt |
 
-## Stock clips (still open)
+## Stock clips (Vignesh picks these)
 
-Pexels and Pixabay block automated access from the cloud, so I couldn't search them. Needed (about 8):
-- Construction site, wide shot (V1 intro, V2 intro)
-- Architects / engineers working at screens (V1 intro)
-- Phone with chat messages, emails, printed drawings on a desk (V1 traditional coordination)
-- Spreadsheet on a laptop (V1 Excel)
-- Facility manager checking a ceiling light / equipment (V1 ceiling light, V2 COBie)
-- Site meeting with a tablet (V1 closing, V2 closing)
+Pexels and Pixabay block automated access from the cloud, so Vignesh picks these by hand. 5–15 s each; landscape, 1080p or higher.
+
+| File name | Used in | What to find | Search words |
+|---|---|---|---|
+| ST_01_site_wide | V1 intro, V2 intro | Construction site, wide / drone shot | construction site aerial |
+| ST_02_office_screens | V1 intro | Architects / engineers working at screens | architect computer office |
+| ST_03_phone_drawings | V1 traditional coordination | Phone with chat messages, printed drawings on a desk | blueprints desk phone |
+| ST_04_spreadsheet | V1 Excel | Spreadsheet on a laptop | spreadsheet laptop |
+| ST_05_facility_manager | V1 ceiling light, V2 COBie | Technician checking a ceiling light or equipment | technician ceiling light |
+| ST_06_site_tablet | V1 closing, V2 closing | Site meeting with a tablet | construction tablet engineer |
+| ST_07_engineers_site | V2 intro | Engineers in hard hats on site | engineers hard hat site |
+| ST_08_plant_room | V2 COBie | Mechanical / plant room, pipes and equipment | mechanical room pipes |

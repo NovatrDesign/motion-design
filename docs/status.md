@@ -5,7 +5,7 @@ Newest first. Update after every piece of work.
 ## 22 Dec 2026: clips found
 - Searched YouTube for every tool in both videos. List with links, channels, lengths and what to grab: **`docs/clip-list-v3.md`** (24 clips for Video 1, 23 for Video 2, backups included; official vendor channels where they exist).
 - I can't play videos, and YouTube started blocking video pages after many requests, so "what to grab" comes from titles, not timestamps. Vignesh skims and grabs 5–15 s of each, saved with the file names in the list.
-- Stock clips still open: Pexels/Pixabay block automated access. Options: a free Pexels API key, or Vignesh picks them (list of ~8 needed is in the doc).
+- Stock clips: **Vignesh picks them himself** (8 clips, with file names and search words, in the doc).
 - No decks built. Waiting for go-ahead.
 
 ## 22 Dec 2026: new visual style, studying the references
