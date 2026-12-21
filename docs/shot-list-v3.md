@@ -1,6 +1,6 @@
 # Shot list v3 (draft): fully AI-voiced, light look, more real video
 
-Status: **draft, 22 Dec 2026.** YouTube links still to find (needs Chrome on Vignesh's computer). No decks built yet: wait for go-ahead.
+Status: **draft, 22 Dec 2026.** YouTube links: see `docs/clip-list-v3.md`. No decks built yet: wait for go-ahead.
 
 **Style base:** the light explainer look from Figma pages Video 01–07: lavender gradient + dot grid, Figtree headings (key words in purple #7A5AF8), Catways handwritten lead-ins, purple speech-bubble tags, photo grids with captions.
 
