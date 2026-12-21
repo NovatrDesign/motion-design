@@ -11,7 +11,7 @@ Newest first. Update after every piece of work.
 - **Decision: light look (Video 01–07) is the base.**
 - Draft shot list (what each section shows, where to find clips): `docs/shot-list-v3.md`.
 - **Wait for Vignesh's go-ahead before creating any decks.**
-- Access asked for: his computer connected to this session (for Chrome and the video folder), or links/files shared another way.
+- Access: Chrome can't connect to a cloud session directly. Instead, a new personal environment **motion-design** (approved 22 Dec) lets this session reach YouTube, Pexels, Pixabay and Unsplash itself (plus Figma). YouTube search tested: works.
 
 ## 21 Dec 2026: NEW APPROACH: fully AI-voiced, trainer removed
 - Vignesh: the mix of trainer audio and AI VO doesn't sound good. **The trainer is removed completely (audio and video).** Both videos become 100% AI voiceover. The visual style will also change (details to come).
