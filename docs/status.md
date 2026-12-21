@@ -2,6 +2,14 @@
 
 Newest first. Update after every piece of work.
 
+## 22 Dec 2026: round 2: clips full-screen with overlays, source line on every clip
+- Vignesh's feedback: make clips full-screen with text/graphics over them; use the clip-box (PiP) style less; add the video source as in his reference frame.
+- **24 frames now full-screen** (clip fills the frame, white text and glass pills on a dark fade from the left and bottom, white logo). Includes the two speech-bubble frames (V1_30 ACC, V2_20 Claude).
+- **18 frames keep the clip box**: ones with long lists, notes, grids or side-by-side comparisons.
+- **`Source: <channel>`** on every clip (42 clip frames), bottom-left as in the reference: Figtree Regular, white, 4% in, 86.7% down. Clip boxes get a soft dark fade behind it so it reads on light screens. Sources are each clip's YouTube channel (map in `figma/full-build-v3-clip-led/sources.json`).
+- Same sections (`1499:3025`, `1499:3026`); the rebuilt frames have new node ids, updated in `figma/full-build-v3-clip-led/README.md` (new 'Clip look' column). Overviews re-exported.
+- Waiting for Vignesh's feedback.
+
 ## 22 Dec 2026: all 73 frames built (Video 1 + Video 2), following the v3 VO
 - Vignesh said "move ahead" after the sample. Built **every frame** in two new sections on page "Software Training Session": **Video 1** `1499:3025` (41 frames) and **Video 2** `1499:3026` (32 frames). Sample section and all old sections not touched.
 - **Follows the VO:** one frame per idea, in VO order. Each frame starts on the first word of its sentence; the time is in the frame name (`V1_nn · S · mm:ss.ss · title`).
