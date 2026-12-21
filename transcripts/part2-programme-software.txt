@@ -1,0 +1,40 @@
+0:00: Hello. 
+ 0:00: In this video we will be talking about the different softwares which are covered in the main core curriculum that we have. 
+ 0:06: So the first phase where we understand the BIM fundamentals and cause the impact, we are going to learn or test Weitt as the main fundamental tool. 
+ 0:15: You will understand how the different, you know, different wet files can be interlinked with each other, how they can be coordinated with the site coordinates. 
+ 0:26: What I mean by site coordinator. 
+ 0:27: It is definitely there's a latitude and longitude coordinate system for elevation as well, so all that information also needs to be embedded to the model as well. 
+ 0:36: So that's where the Autodesk debit, you know, is the main tool that we are going to learn in this phase. 
+ 0:42: Then in the phase two, which is about setting up the coordinated BIM projects and create models and develop data-driven workflows, we are going to use AD Webit again, the primary software that we have. 
+ 0:54: We're also going to use EF tools and Pitt to understand how we can automate some of the functions that we are trying to utilise in a wet environment for doing the modelling because by the end of this phase you will be a model master where you have already left the 2D blind and will be working on building the modelling the 3D parts. 
+ 1:16: So over here Auditors debit, you know, builds the major chunk of what you need to develop. 
+ 1:22: Then in the phase 3 that we have, we are going to transform the BIM models into the coordinated documentation and client ready delivers. 
+ 1:31: It's where you will be delivering the construction documentation. 
+ 1:34: So over here we will be working on Autodesk Weit again, as I mentioned, Autodesk Weitt is the main focus software that everybody should be aware about because that will actually, that actually does the purpose in the industry for 90% of the work that you're going to do in the. 
+ 1:49: Next 5-10 years of your professional experience, but at the same time there will be other tools that you will be learning for second is model checker for doing the QC of the models and the QC of all the different elements that you're going to do in Aus Webbit. 
+ 2:04: The third is Divutes 1 and Divutes ProSheets. 
+ 2:08: So Divutes is, basically, as I mentioned, it's an automation tool to fasten up your documentation process if you are building, for example, a G+. 
+ 2:17: 10 structure you have 100 drawings instead of, you know, putting in, maybe 2 or 3 days of working in it you can automate that entire process and get a cartoon set delivered in maybe 10 minutes. 
+ 2:29: So that's where divutes one help divutes pro sheet, for example, your, client wants, the PDF of the draw, the DWG of the, DWG, and different other formats so you don't have to export each and every file and then you don't even have to manually. 
+ 2:45: name those files. 
+ 2:46: You can do this entire process with the help of automation, with the help of diverts pro sheets as a tool. 
+ 2:51: So these are the tools that you're going to use in the phase 3. 
+ 2:54: Now, as part of the phase 4, we are going to collaborate with the cross domain, basically different stakeholders. 
+ 3:01: So over here again, Adesk Vivet is one of the tools, and the second tool that we are majorly going to learn is Audit desk Nevis work, which will help you understand how the clash detection is done of different. 
+ 3:11: Disciplines. 
+ 3:12: The third rule that we're going to learn is, format data management, which is required as a CD, common data environment where all the stakeholders of the project come to work on a single, single source of truth. 
+ 3:24: Then you're going to work on, formal design collaboration, how the collaboration with different stakeholders works, like how you're going to send out files, how we're going to receive the file with the different stakeholders. 
+ 3:35: Then the fourth would be orders model, coordination, which is utilised. 
+ 3:39: to find out early clashes which you don't have to be dependent on, never spoke completely, but for early clashes you can identify directly to model coordination and also do coordination in the model. 
+ 3:50: For example, the structural person has moved, 2 columns or 2 left by 200. 
+ 3:55: So it will be very difficult for you to identify that. 
+ 3:58: But it because it's a single source of truth, the moment they move those columns, you will also see in drawings, but you still need something for, you know, to get a note. 
+ 4:06: Notification that this has been moved so model coordination helps where the engineer can tag, you know, put a tag that this has been moved and it can tag all the stakeholders. 
+ 4:16: So all the stakeholders in the entire project will get the notification, OK, this column has been moved. 
+ 4:20: So that's the purpose of, using a former model coordination. 
+ 4:24: So this is what we have in the phase 4. 
+ 4:27: Then in phase 5, which is your capstone project, majorly you'll be working on learning of this wet and Nevis work. 
+ 4:34: As the main primary tool and also the rendering tools which you might have learned in phase three, it could be, it could be different softwares. 
+ 4:42: It could be the D5 or it could be Endscape that you're going to learn, you know, to create vendor that can be easily shared with the client or, you know, submitted as a part of the portfolio as well. 
+ 4:54: So that's it. 
+ 4:55: that's how many softwares and how we cover different softwares and the different phases of the entire course. 

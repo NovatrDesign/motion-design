@@ -1,0 +1,326 @@
+0:00: Hello everyone. 
+ 0:01: In this video we will be talking about the AC software ecosystem. 
+ 0:05: So it's a practical guide to understand what are BIM and what are the non-BIM workflows across different project stages. 
+ 0:12: So the first thing that we are going to talk about is what exactly is the difference between BIM versus non-BIM, and the second part would be the project stages. 
+ 0:21: And then we will be talking about the different softwares which are part of different project stages. 
+ 0:26: So let's get started. 
+ 0:27: The first thing that we have is defining the workflows. 
+ 0:30: What exactly is BIM workflow and what exactly is a non-BIM workflow? 
+ 0:34: I will actually talk about the non-BIM workflow. 
+ 0:37: You have been hearing about people using AutoC for the past maybe 40, 50 years. 
+ 0:42: And we have seen everybody around us working in Autoca for some purpose, maybe, you know, doing construction documentation, doing concept designs, any kind of a work, but what exactly is, is something that makes a difference, a fundamental difference between BIM and non-BIM. 
+ 0:58: So if I talk about AutoC, if you select any single element or line in AutoCAD, I guess everybody might have worked or you know be aware about the AutoCA in the AC industry. 
+ 1:10: So when we select one or two elements or maybe two lines in AutoCAD, if I select it and I see the properties of it. 
+ 1:18: What it actually shows me, it just shows me that these are the two lines that have been drawn. 
+ 1:23: But at the same time, if I select a wall in a BIM environment, maybe in a vivid model, what I see is the moment I select a wall, because even two walls make up a wall, there's no lines that are drawn in BIM, but it actually you draw walls, windows as a single element. 
+ 1:41: When you select a wall, what you see is the length of the wall. 
+ 1:44: The volume of the wall, what are the materials embedded in it, what are the different quantity of bricks used in? 
+ 1:51: So any metadata that we have can be seen in the BIM environment as well, because as we all know that the data is right now has to be embedded into each and every property so that it makes life easier. 
+ 2:04: Another example of a BIM and non-BIM workflow could be if I just tell you in a layman terms. 
+ 2:10: Have you seen, like, you know, when we buy, pretty expensive motorcycles or pretty expensive cars like Lamborghini, a Porsche, or Mercedes? 
+ 2:21: What happens if there's a problem in the car, what you have to do is you have to just take it to the service centre, and what they do is they plug in a laptop to the car, right? 
+ 2:30: And the moment they connect the laptop to the car, you can see every single thing that's there in the car. 
+ 2:36: You can see the entire 3D model of the car. 
+ 2:38: You can see where the problems are coming from, and you know, every single element of the car can be visible on the screen itself, and that's exactly BIM does for the buildings as well. 
+ 2:49: So whatever you can see, the entire building can be seen on the laptop with each and every property. 
+ 2:55: When I say property or the metadata. 
+ 2:56: For example, right now I'm sitting in this room, right? 
+ 3:00: There's a light, there's a ceiling light that's been over here. 
+ 3:03: So in a non-BI environment, I'm not, I won't be aware about it. 
+ 3:06: If I open a drawing, I will have to go through thousands, you know, pages of drawings or maybe Autocat files to look into where this room is and, you know, where the what light it is and what is the manufacturer light manufacturer. 
+ 3:19: But for that I might have to go to the 1000 pages of documentation. 
+ 3:23: At the same time, what happens in the BIM world is the moment I know, OK, this is a, this is a meeting room which is at the 6th floor, so what I have to do is I just have to tell my facility management person to open the BIM model and look for the light. 
+ 3:38: What he will do is he will open the laptop. 
+ 3:40: Go to the 6th floor, go to the meeting room and select the light. 
+ 3:43: The moment he selects the light, it will give him all the information. 
+ 3:47: What is, you know, the installation date? 
+ 3:49: Who, what was the supplier who has installed it? 
+ 3:52: What, who was the person who has actually supplied these lights, and what is the warranty period. 
+ 3:57: I can see all that information in one single go and actually there's a complete reduction of I would say 100 of time saved maybe you know the work if you have to flip through all the pages it might have taken him like hours of work for finding the. 
+ 4:13: Paperwork then, you know, correlating the paperwork, like for example, looking into the drawings, then going into what light it is. 
+ 4:20: So looking into the light specification, but at the same time because of BI, I was able to find out the light and all the details of the light maybe in less than 10 minutes. 
+ 4:29: So that's a possibility that can be reached with the help of BI. 
+ 4:33: So if I just put a description to it, non-BIA environment is 2D and 3D tools focused on geometry, drafting, and visual quality without an underlying information model because there is no information in it. 
+ 4:47: But at the same time, a BIM, it's a data-rich modelling. 
+ 4:51: A process using 3D object based models with embedded information shared through common data environment. 
+ 4:58: When I say common data environment is like everybody would have the same level of information as a person who is sitting in the room, I will also have the same information. 
+ 5:07: An architect, all the stakeholders can still have that information right on our phones as well. 
+ 5:14: Like I can simply go to my mobile phones and look into the data without even going to entire PDF. 
+ 5:19: So that's. 
+ 5:19: The difference between BIM environment and non-BIM workflows. 
+ 5:22: So the key tools that we have in, you know, in non-BIM that we have, you, everybody in the AC industry would have heard about is AutoCA, Sketchup, Rhino, 3DS Max. 
+ 5:33: But at the same time, the key tools that have been used in the BIM environment is basically Wevit, ICCA, Civil 3D, Techla, and Nevis work. 
+ 5:41: We will talk about the purpose of different softwares, but you know, I will tell you Wevit Autodesk Wevit is one of the biggest. 
+ 5:48: Tool that's being used in the BIM industry and almost 80% or 90% of firms around the globe uses Audit desk Vivit to accomplish a BIM workflow in the AC industry. 
+ 6:00: What exactly is the typical outcome of a non-BIM workflow? 
+ 6:03: It's typical outcome would be a 2D doing a concept massing. 
+ 6:07: But what is the exactly outcome of a 3D model? 
+ 6:09: It's a coordinated model. 
+ 6:11: When I say a coordinated model, I will just give you another example of it, right? 
+ 6:15: When we actually. 
+ 6:16: Draw things in a non-bin workflow, then there, there is a probability of a lot of issues as well. 
+ 6:22: When I say issues, the common issue that I will, I can talk about is, you know, we might have, everybody might have hear about that while taking your car to a vamp whenever there's a new building, a lot of building which is being built by, you know, old traditional architects faces a clear height of the vamp. 
+ 6:40: Why? 
+ 6:41: Because there's a structural element, then they are firefighting. 
+ 6:44: Fire protection pipes that are also going, so all those things are not embedded into a single layer of drawings. 
+ 6:51: That's why the clear height of a ramp has always been our biggest issue in the traditional way of architecture or engineering in the non-BIEM workflow. 
+ 7:01: But with the help of BIEM workflow, because everybody is working on the same model and also not just working on the same model, they're working on a 3D model. 
+ 7:09: So the moment I can just cut a section or you know. 
+ 7:13: I can visualise everything in a 3D space similar to, you know, maybe walking the way I'm walking right now into any kind of a building. 
+ 7:21: I can similarly walk into any kind of a model in a 3 in a, in my laptop or computer as well. 
+ 7:27: So that's also a possibility. 
+ 7:29: So that's another example, you know, you can just, so if there's a construction of RAM, you'll just have to create a section which takes like 30 seconds, and you can visualise every, all everything that's there. 
+ 7:41: Even if it's like a beam going over there, even fire protection pipe is going over there, so that's exactly that. 
+ 7:48: It's a coordinated model. 
+ 7:49: You can see everything in a 3D environment. 
+ 7:52: And another would be like for example, as an MEP engineer, you know, MEP engineers always face an issue that they're not able to visualise the space which architects have designed because sometimes architects just make too complicated spaces because when they follow a non non-BIm world. 
+ 8:09: What happens is it's just too many lines overlapping lines which they're not able to understand as a design intent. 
+ 8:15: But at a contrary to that in a BIM environment, what they can do is they can simply go to a 3D view and visualise that entire space and then put those MEP services accordingly. 
+ 8:26: So that's how the entire BIM and non-BIM workflows are segregated. 
+ 8:31: Now continuing to it, before we get into different softwares, I will just talk briefly about what is the project life cycle. 
+ 8:38: And so the entire project life cycle is, you know, divided into five broader stages. 
+ 8:44: The first one is initialization. 
+ 8:46: What I mean is initiation is like, for example, I want to build up a building, a G + 10 floor building, right? 
+ 8:54: So I need to have first a concept level information. 
+ 8:57: What exactly is concept level information like what would be the shape of the building, a conceptual shape of the building would like how the different entrances would look like, what if it's a, you know, a circular building, if it's a rectangular building, if it's a square building, as for the different local standards as well. 
+ 9:13: So that's the massing of the building. 
+ 9:15: The second is design. 
+ 9:17: When I say design, it's basically the detailed modelling. 
+ 9:19: Once you have a clarity about that, OK, I'm going to build a G + 10 floor rectangular building with 5 entrances. 
+ 9:27: Once I have that clarity, then I get into the detailed modelling. 
+ 9:29: When I say detailed modelling, you know, we then, build up what, how the entrances will look like, where the lobby would come, where the office spaces would come, where the meeting rooms would come. 
+ 9:39: So all those kind of detailed drawings and also embedding information, not just. 
+ 9:44: In architects, but also like where the HVAC systems will be placed, where the electrical panels would be placed, and what would the structure system would like if it would be sub columns or if it would be, you know, all category of structural modelling how it would look like depending on the soil that's there in the site. 
+ 10:05: So that's detailed modelling where we end up building the construction level or maybe detail level drawings which can be utilised for the construction and then. 
+ 10:13: The third level is analysis. 
+ 10:15: We do a chalk checks and automation where, for example, we look into the analysis of the building on the basis of that, you know, if the, if the strength of the building would be, sufficient enough structurally as well. 
+ 10:28: So that's the third part. 
+ 10:30: Then the 4th is construction, so which is coordinated and 4D model. 
+ 10:33: When I say coordinated, the, the example that I talked about, you know, all the, all the stakeholders, all the services coming together, for example, there could. 
+ 10:42: Be ceiling. 
+ 10:43: There could be MEP pipes. 
+ 10:44: There could be electrical pipes, and there could be drainage pipes, and there would be sections that we look out for the corridors to understand how the different, you know, services would look like if you're getting the clear heights in the corridor, if you're getting clear heights in the ramp. 
+ 10:58: So that coordination will needs to happen. 
+ 11:00: Another part would be clash detection. 
+ 11:02: Like, for example, we have, the architect put her, put a, you know, a lift or staircase somewhere, and at the same place the MEB. 
+ 11:11: People have put their pipes and the clearance of the staircase is being compromised because of those pipes. 
+ 11:17: So those kind of clashes or, those kind of clashes can be identified. 
+ 11:22: For example, there's a beam going over there. 
+ 11:24: MEP people have put their pipes as well. 
+ 11:26: So the pipe and the column would be clashing at those places. 
+ 11:29: So those kind of construction coordination is also required. 
+ 11:32: That's the 4th part. 
+ 11:34: And the 5th is handover. 
+ 11:35: Now we have created such data which models that needs to be handed over to the. 
+ 11:40: Facility people who would be, you know, doing the facility management of the building. 
+ 11:44: So like, for example, the same example that I mentioned about the light, you know, who was the supplier of the light, who installed it, when is the, what's the guarantee period of it, and what's like, who, who, what was the company name, manufacturer name, all those kind of details have been embedded into the models that needs to be handed over to the asset management people as well. 
+ 12:05: Then, in terms of, so this is how the broader five stages look. 
+ 12:10: Now we will be talking about the different softwares that are utilised in different stages. 
+ 12:14: See, in a non-BIM workflow, we, the entire non-BIM workflow stopped at the construction documentation. 
+ 12:21: That's it. 
+ 12:22: There's no further requirement of drawings or models because there are no models. 
+ 12:26: So the drawings ended up helping us through the construction. 
+ 12:29: But if you look at the BIM workflows, the entire models are utilised in the entire life cycle of the project. 
+ 12:35: It's not just like one or 23 stages, but the entire life cycle of the. 
+ 12:38: The Project, the BIM contributes in some or other way. 
+ 12:42: Now if we talk about the softwares, we will get started with the initiation or the concept level over here. 
+ 12:49: So in the BIM software that we use at this stage is basically the former site design. 
+ 12:54: So Auditors former is one single software which is a suite of different features or different softwares embedded into it. 
+ 13:02: A few of them is former site design, former data management, form a model coordination. 
+ 13:08: And there are other form of build as well, but in the concept level we utilise former site design, which is a cloud concept tool which do sunlight analysis, wind analysis, noise analysis, microclimate analysis of the masking option. 
+ 13:24: And the best part of it is that it also links to the Vivit or the BIM models that you're going to use. 
+ 13:30: So it's not like that you're building something in the conceptual level stage, and that's not going to be utilised, but the model that you're going to develop in the concept stage will be further developed and continue developing in the future stages as well. 
+ 13:43: That's how the BIM workflow, it's, it's interconnected with each other. 
+ 13:47: Why, you know, the BIM workflow, this matters because it's helpful for the early site feasibility. 
+ 13:53: Which could avoid costly late design, changes. 
+ 13:57: Then it also help us to understand what are the different, iterations or the masking options which we can build. 
+ 14:03: Like, for example, in AutoCAD, what you will have to do is first you will have to build, you know, 2D, 2D AutoCAD drawings. 
+ 14:10: Then you will have to send out to a 3D person who will develop 3D masking options. 
+ 14:13: But with the help of former site design, you can quickly iterate different options on the single platform itself. 
+ 14:20: Then the design freedom is highest and the change. 
+ 14:23: Just becomes steepest at the concept level and also because it's a web-based platform there's a very high level of AI that's getting integrated to it as well. 
+ 14:35: Right now it's still limited, but because Auditor is putting a lot of money and time in developing Auditors former site design, so you will see that the incorporation of AI is going to be 10x in maybe next 6 months itself. 
+ 14:48: So these, so Auditis, former site design is one of the softwares that we. 
+ 14:53: Used in the concept. 
+ 14:53: Other non-BIM softwares are Wine on Grasshopper, Sketchup, and Autocat. 
+ 14:58: These are kind of non-BIM softwares that are utilised to do this stage. 
+ 15:02: Now we will get into the detailed design. 
+ 15:05: So in the detailed design, one of the biggest software that's utilised is Webit. 
+ 15:08: Everybody might have heard about it. 
+ 15:10: Autodesk Weitt is one of the biggest software that actually makes BIM possible in the industry. 
+ 15:15: It's been utilised for 80 to 90% of the projects in the entire world, and what it does is it actually brings all architecture. 
+ 15:22: Engineers, everybody on the single platform to develop all kind of, you know, the detailing, the massing, detailing, construction documentation on one single platform itself. 
+ 15:33: You don't have to open different softwares or different files. 
+ 15:36: You can just open one single file as an architect and you can do detailed documentation modelling. 
+ 15:42: You can, you know, make staircases, floors, finishes, ceilings, anything that you can think of roofs, everything will be embedded into one single file. 
+ 15:52: As a 3D database model and for example if you have to cut a section, you just have to take 2 seconds and you will be able to cut a section of the building. 
+ 16:00: But at the non-BIM, what, what will happen is in the non-BI you will maybe end up investing 4 to 5 hours just creating a preliminary section that you're able to create in 30 seconds in a BI environment in a wet. 
+ 16:13: So and there are other tools as well, which is archit. 
+ 16:17: Architect is another one which is utilised, but only, you know, 5 to 7. 
+ 16:22: Percent of the companies in the world are currently using RCCAT. 
+ 16:25: Then there's Civil 3D. 
+ 16:26: Civil 3D is utilised for horizontal, BI, basically, you know, tunnels, highways. 
+ 16:33: So that is utilised for Civil 3D. 
+ 16:35: And then we have Techla structures. 
+ 16:36: Techla structure is used for steel, majorly for steel modelling, though there's a feature that you can model concrete modelling as well, but it is majorly used for the steel modelling with fabrication ready outputs entirely. 
+ 16:48: So why the BIM at this stage? 
+ 16:50: It's because. 
+ 16:51: You will be provided with coordinated discipline models in one single platform. 
+ 16:55: You don't have to go anywhere, which is where the former data management tool is auto utilised. 
+ 17:00: Former data management is where everybody uploads their model and then synchronise and keep on working with the live model. 
+ 17:06: You don't have to ask for the model from a different stakeholder as an architect, I don't have to ask MEP person to send their models or send their drawings as it happens in a non-BIM workflow. 
+ 17:16: But in the BIM workflow, because everybody is in formal data management, so all the. 
+ 17:21: Information is being developed in one single platform and everybody can, everybody can have a live access of what other person is working on. 
+ 17:30: So for example, if a structural engineer changes a column, the moment they changes a column and share the package with the architects and VP, the people get those information and they can update their drawings accordingly or have that, you know, coordination. 
+ 17:44: Then plans, sections, schedules can be generated right from the model. 
+ 17:47: You don't have to create anything separately. 
+ 17:50: One single. 
+ 17:51: File you can create plans, sections and schedules. 
+ 17:53: Then you can do early class checks in formal design collaboration. 
+ 17:57: You don't even have to be dependent on any other tool. 
+ 17:59: The moment you upload your, you know, webbit models into former data management, you can use former design collaboration to check if there's any clashes in the early stages of the project as well. 
+ 18:10: Then you can extract quantities, you know, schedules, what are the different quantities of any kind of element, that will be acquired directly from webit itself and. 
+ 18:20: The most important part is a change in the model updates every view. 
+ 18:24: The thing that I was talking about, if you, if, if the civil or the structural person changes the column or increases the number of columns, the moment he changes it within maybe 10 to 15 minutes itself, every other stakeholders working on that project will be able to get that information which initially in a non-BI workflow it could have taken weeks of time to get that information and weeks of time to coordinate that information, but over here the moment may be struggling. 
+ 18:50: Engineer changes it in the format data management. 
+ 18:52: He can just tag all the stakeholders of the project that this column has been updated. 
+ 18:56: So as an architect, I can already see that the column, the updated column layout. 
+ 19:01: I will also get a notification from the structural person that this has been updated, and it's all automated. 
+ 19:07: He's not going to write a mail. 
+ 19:08: He's just going to put a tag in a former data management tool, and you will get notification by yourself. 
+ 19:14: Now talking about the third stage, which is engineering analysis and automation. 
+ 19:18: So over here like 2. 
+ 19:19: Tools kit e tabs and start pro, which are utilised for the structural analysis because once you have the structural models ready, you still need to run analysis to make sure that it's working on structurally. 
+ 19:30: It could be done in stage one and stage 2 as well, but stage 3 is a critical part of the final go ahead. 
+ 19:35: It needs to be redone so that you get the analysis or the complete information about, you know, the structural analysis of the building is being done. 
+ 19:45: And then also additionally, we do a lot of automation with the help of. 
+ 19:49: Dynamo. 
+ 19:50: What Dynamo does is it automates a lot of things which we are going to we already automate a lot of processes in terms of non-BIM to BIM. 
+ 19:59: I can tell you there's complete reduction to 50 to 60% of time when you work on a BIM environment from a non-BIM work environment, but with the help of automation tool you can even further automate some of your tasks which are, you have to repeat it again and again. 
+ 20:13: For example, room data sheets, door door numbering, for example, door numbing is one of the biggest. 
+ 20:18: This task which takes at least 3 or 4 days to get it done in a wet environment, but with the help of Dynamo with a single Dynamo script, you can get it done within within 5 minutes. 
+ 20:29: So it's not just you can reduce your time from non-BIM to BIM, but in the BIM workflows as well there are different tools which helps you in automating your work in making things faster. 
+ 20:40: Then in terms of stage 4 where we have the coordination construction, so we use tools like NevisWork. 
+ 20:46: Neviswork is used for class detection. 
+ 20:48: It used for federated discipline model. 
+ 20:51: What, what I mean by federated models is federated model is a model which has which has information of all the stakeholders, architects, civil, mechanical, electrical, plumbing, firefighting, any other stakeholders who are working in the model, the federated model will have all the information. 
+ 21:07: Then these are used to define the clash detection. 
+ 21:09: The clash detection, the example that I mentioned, like if a column and a pipe is clashing in the model, it will automatically prompt you that these two elements are clashing. 
+ 21:18: You have to rectify it so that these changes don't then further delay when it's happened in the site. 
+ 21:25: They don't face these issues in the site, and majority of the issues can then be, you know, sorted right in the model itself rather than once they identified inside, then there will be a delay of the project as well. 
+ 21:36: Then we have a desk former, as I mentioned, you know, it, it actually works for throughout the different stages, as I mentioned, site design was part of the concept, former management, form. 
+ 21:47: Former, former data management design collaboration, but part of stage 2, stage 3, stage 4. 
+ 21:53: Then it continues for further stages as well. 
+ 21:55: But there's design collaboration, then model coordination as well. 
+ 21:58: And then there's also former RFIs. 
+ 22:00: You can also, you know, send out RFIs directly to former itself or transmitter. 
+ 22:05: Initially what architects or engineers used to do is they used to print out, you know, the transmitters, and put in the drawing numbers or put it in an Excel, but that doesn't happen anymore. 
+ 22:14: You can just directly, send out an automated. 
+ 22:17: It transmitted with the help of former itself. 
+ 22:19: Then, just, similar to Nevisburg, we also have Synchro 4D which actually gets attached to the Primaware P6 software which helps with the scheduling of the work. 
+ 22:31: For example, right now a G+ 10 floor structure is being built. 
+ 22:35: How would you know that in the 4th floor you required this quantity of cement or this quantity of bricks? 
+ 22:40: All the quantities are extracted through Synco or Nevis work as a tool so that you. 
+ 22:46: You have all the quantities at the right time. 
+ 22:49: You don't, you know, just if you need like, 5000 or 10,000 bags of cement for the entire day, you don't just ask the supplier to give you 10,000 for today or maybe for next 10 days. 
+ 23:00: You just need 500 bags. 
+ 23:01: So you just get those 500 quantities only on the site itself so that everything is organised well and you can also keep a track of how the project is progressing so that by the end you don't realise, OK, this has been delayed because then with the help of P6 everything. 
+ 23:16: Can be scheduled and organised well. 
+ 23:18: Why this matters. 
+ 23:20: So as I mentioned, like 3D clashes according to the federated model before they re site with 4D, it builds sequence which can be visually shown so that the logistics conflict doesn't happen. 
+ 23:32: And CD is where like because all the stakeholders are working in the same common data environment, so everything gets approved while on the go. 
+ 23:40: Now in terms of other things that also part of the BIM workflow that I mentioned that you know, There are different productivity stacks as well for all the different stages. 
+ 23:50: When I say productivity stacks the same way that I talked about Dynamo, there are different other tools which can actually make your work smarter and deliver faster. 
+ 23:58: There could be dilutes. 
+ 24:00: When I say divutes, for example, you want to build a cartoon package. 
+ 24:04: When I say cartoon package, it's like a construction package that you're going to build for G + 10 floor building. 
+ 24:10: There will be 40 or 50 or hundreds of, you know, floor plans. 
+ 24:14: So you can't again. 
+ 24:15: Bag and drop each and every sheet. 
+ 24:17: So what you do is you use these tools that dutes which automate this process. 
+ 24:21: And you know, for example, if you build, if you want to have 120 sheets of floor plans, it will, if you do it one by one in a BIEM workflow, it will take you maybe 4 to 5 hours. 
+ 24:30: But with the help of dutes as a tool, it can be done within 10 minutes. 
+ 24:34: So that's the difference or that's the help that you get from these tools like divwoods. 
+ 24:38: Other would be, pi and EF tools which actually helps you to automate these processes even further, and you can automate. 
+ 24:45: or build your own build your own custom tools as well, for example, that you realise that I automate this. 
+ 24:52: I keep on, doing this process again and again in different projects so you can automate that or build up a tool out of it with the help of pirate and EF tools. 
+ 25:02: And then definitely with everything that comes in place, the quality checks is one of the biggest part of any part of the, project that you're delivering. 
+ 25:09: So model checker A disc model checker is one of the tools that helps you in doing quality check of the different. 
+ 25:15: Models as well in a BI world and then as we continue they are like then handovers open data and scheduling over there as I mentioned so they are MS Project or P6 as a you know softwares which helps you in scheduling. 
+ 25:28: Then there are Kobe and IFC. 
+ 25:30: Kobe is a tool which helps you doing an asset management. 
+ 25:33: When I say asset management, the example that I mentioned, you know, the lighting, the light that I talked about having all the metadata, what's the manufacturer name, when, what is the warranty when it was installed, all that information. 
+ 25:44: Comes with the tool that's called COI. 
+ 25:47: It is a standard data format for structured information that ended, that can be handed over to the facility management people. 
+ 25:54: Then we have already a standem. 
+ 25:56: What is already a standem right now? 
+ 25:58: if I'm sitting in this room, there will be a temperature, right, the temperature of the room, or, you know, the HVAC. 
+ 26:03: What is the temperature if it's 24, 26, if I'm present in the room, still the AC is switched on. 
+ 26:09: Does that is sustainable? 
+ 26:10: No. 
+ 26:11: So with the help of, auto tandem and, IoT Internet of things you can, you know, you can just link your entire building with the model as well. 
+ 26:22: Remember the same example that I talked about for the expensive car. 
+ 26:26: The moment they put a USB to the laptop, they connect the laptop, you can see everything that's going into the, in the car on your screen itself. 
+ 26:34: Same thing happens with the building. 
+ 26:36: For example, if in this room right now I'm sitting, maybe I, I just move out of this room for another 4 hours, then what happens? 
+ 26:42: There has to be a facility manager who. 
+ 26:44: Maybe switches off the electricity of this entire floor because nobody is present, you know, sustainable method of using or CO2 sensors if the amount of CO2 is pretty high in this entire floor. 
+ 26:55: So I need to also make sure that all those things are maintained, but at the same time I can't go to each and every floor to check the sensors. 
+ 27:02: I can consolidate all that information and with the help of Auto disc tandem see it on my single laptop. 
+ 27:08: So rather than being dependent on 10 or 15 people, I as a single person would. 
+ 27:13: Able to manage this entire building. 
+ 27:15: I mean, in terms of the information. 
+ 27:17: So key takeaways would be KOI data comes from the model plus contractors. 
+ 27:22: Then MS projects suit smaller or design phase schedules. 
+ 27:26: A well structured BIM handover can lower facility management costs. 
+ 27:31: For example, if every, every information is very well structured, then definitely the facility management of this entire building can be optimised. 
+ 27:39: For example, the HVAC systems. 
+ 27:41: I know between 6. 
+ 27:43: a.m. to 10:00 p.m. Only a few people are there in the entire, unit, floor, so I can optimise the HVAC system. 
+ 27:51: I can lower, maybe, maybe I can switch off, one out of three HVAC that's running because I don't need the full capacity of HVAC depending on the amount of people that's there in the building. 
+ 28:02: So a very well structured BIM models can actually help us to decrease the cost of the facility management while we talk about different softwares which are utilised in the BIM workflow different. 
+ 28:13: there's an important need to have something which can communicate the information well when I talk about the information I talked about, you know, the visualisation and the vending part as well because that's how you communicate with the client as well because client don't understand models and he doesn't want to get into the models because he's depending on us for that but he also at the same time he also needs to understand what would the building will look like once it's constructed, how the. 
+ 28:42: Hard would look like, how the spaces would look like, how the interiors of the room would look like. 
+ 28:46: So that's delivered with the help of visualisation and rendering over here, different tools actually helps us. 
+ 28:53: So, for some examples are, the real term, real time rending, which is basically the moment you keep on working with the model, it keeps on getting, you know, rendered as well. 
+ 29:03: So for that there are tools called Escape, Twin motion, Lumian, and Dy which are linked directly to Wevit and Sketchup. 
+ 29:11: For example. 
+ 29:12: Escape runs as a plug-in twin motion Lumian D5 sync live as standalone apps as well. 
+ 29:18: So what's, why, why that's required? 
+ 29:21: Because it gives you instant feedback on the design. 
+ 29:23: It's we are already walkthrough for the client when I mentioned, you know, I, I can, I can just give a, EXE format to the client, and he can actually walk through the entire model. 
+ 29:33: He can just look in the vending of the facade. 
+ 29:36: He can get into the building the same way the individual will be utilising that building and also. 
+ 29:41: We can view the updates that are happening to the BIM models. 
+ 29:45: They definitely won't understand the BIM models because that that comes with a lot of technicalities, but they will understand the walkthroughs with the VR glasses on, and they can get the feedback if there's any design changes. 
+ 29:57: Then definitely they are, this is how the real-time, vending works. 
+ 30:01: But at the same time there are high fidelity vending options which is done by 3D Max, which is more realistic, which is utilised for the marketing purposes, which is. 
+ 30:12: photorealistic outcomes with outputs which are required for approvals and marketing, as I mentioned, they can find control over the lighting and the materials. 
+ 30:20: They can exactly, you know, tell you, like, for example, if a if the building has been built G+10 structure, if the photographer takes the photo, they can actually match that kind of a photo as well. 
+ 30:32: So it is actually highly used for high-end architectural vendors. 
+ 30:37: So now we will just conclude it by talking about the. 
+ 30:41: Key takeaways, so BIM embedded data in models. 
+ 30:45: So CDs such as a former data management, make it single source of growth. 
+ 30:50: When I say so data which models like all the metadata that we have, no, you know, similar to like we use Uber Ola, right? 
+ 30:59: They have our locations. 
+ 31:00: They know the locations of the drivers. 
+ 31:03: They know what is the difference between us and the drivers, and accordingly they can, you know, map the driver to us, right? 
+ 31:10: Similar. 
+ 31:10: The way the data is a king right now. 
+ 31:13: So BIM actually helps us in getting the construction data embedded to the model and at the same time it also enables all the stakeholders of that of of the project work on the same single platform which will be the single source of growth. 
+ 31:29: So there, there's a very so that the miscommunication can be avoided in the project. 
+ 31:34: Non-BIM tools, those still remains essential. 
+ 31:38: Like for example in, You know, the high fidelity vending, it's, it's actually acquired, but it's not actually makes things possible easier. 
+ 31:48: It actually doesn't help in making the construction faster and easier with AI incorporation. 
+ 31:54: The more and more the industry will be moving towards the data which BI tools, the same way that I mentioned about that Aus format has been developed to a very great extent, so we will see a possibility of AI being incorporated to each and every stage with the help of auditor. 
+ 32:10: Forma or maybe with the help of Autodesk Wevet while we can right now we can automate a lot of, you know, things with AI as well. 
+ 32:18: For example, we can incorporate cloud code to Weitt and see if there's overlap of text in the drawings or not. 
+ 32:25: Some of the examples, the right tool also depends on the different stages. 
+ 32:30: for example, the rhino as a tool, it can help in the concept stage, but it's not a good tool for doing construction documentation. 
+ 32:38: That's why A. 
+ 32:39: Where it has actually taken away a long lead in the industry because it helps you in getting things delivered to the client in all the different stages, as I mentioned, the concept you can utilise former site design directly linked to WebIt and Webbit can continually do all the informational asset management. 
+ 32:57: So all the stages of, you know, the construction project can be delivered with the help of auditors Weitt. 
+ 33:03: Then the automation tools like Dynamo, Pyrewad, Diwoods, they cut the repetitive. 
+ 33:09: Annual work in wetbase and we are already saving like 30% of the time by utilising BI tools, but you can even further do like 20 or 30%, you know, benefit with the by utilising these tools and with the help of structured data handover with the help of Kobe and 4D scheduling, it bridges the gap between design, construction, and operations. 
+ 33:32: So thank you so much. 
+ 33:33: so we talked about the different softwares we utilise in the different stages of the construction project. 

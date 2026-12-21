@@ -1,0 +1,69 @@
+P1_01|S|00:00|1133:1659|Title (no speaker)
+P1_02|A|00:05|1133:1669|Intro lower third
+P1_03|B|00:12|1133:1676|Agenda
+P1_04|C|00:27|1133:1700|Section 01 · Defining the workflows
+P1_05|B|00:58|1133:1713|Lines vs objects (AutoCAD vs Revit properties)
+P1_06|A|02:04|1133:1779|Analogy lower third · car diagnostics
+P1_07|B|02:30|1133:1786|Car ↔ building
+P1_08|B|02:56|1133:1822|Ceiling light lookup
+P1_09|C|04:33|1133:1868|Definitions · non-BIM vs BIM
+P1_10|B|04:58|1133:1903|CDE hub
+P1_11|C|05:22|1135:1668|Key tools wall
+P1_12|B|05:41|1135:1695|Revit share (80–90%)
+P1_13|B|06:00|1135:1710|Typical outputs
+P1_14|B|06:15|1135:1736|Ramp clear height section
+P1_15|B|07:52|1135:1778|MEP · lines vs 3D
+P1_16|C|08:31|1135:1849|Section 02 · Project lifecycle
+P1_17|C|08:44|1135:1876|Lifecycle · Stage 1 Initiation
+P1_18|C|09:15|1135:1916|Lifecycle · Stage 2 Design
+P1_19|C|10:13|1135:1957|Lifecycle · Stage 3 Analysis
+P1_20|C|10:30|1135:1998|Lifecycle · Stage 4 Construction
+P1_21|C|11:34|1135:2039|Lifecycle · Stage 5 Handover
+P1_22|B|12:05|1135:2080|BIM spans the lifecycle (chart)
+P1_23|C|12:42|1136:1680|Software · Stage 1 opener
+P1_24|B|12:49|1136:1721|Tool card · Forma Site Design
+P1_25|B|13:47|1136:1742|Cost of change curve
+P1_26|B|14:03|1136:1764|Massing options without hand-offs + AI note
+P1_27|C|14:53|1136:1803|Non-BIM concept tools
+P1_28|C|15:02|1136:1817|Software · Stage 2 opener
+P1_29|B|15:05|1136:1863|Tool card · Revit
+P1_30|B|15:52|1136:1884|Section · 30 s vs 4–5 h
+P1_31|C|16:13|1136:1898|Archicad · Civil 3D · Tekla
+P1_32|B|16:48|1136:1912|Forma Data Management
+P1_33|B|17:44|1136:1966|One model, many outputs
+P1_34|B|18:20|1136:2015|Column change flow (weeks → minutes)
+P1_35|C|19:14|1137:1692|Software · Stage 3 opener
+P1_36|B|19:18|1137:1732|ETABS · STAAD.Pro
+P1_37|B|19:45|1137:1756|Dynamo · door numbering
+P1_38|C|20:40|1137:1789|Software · Stage 4 opener
+P1_39|B|20:46|1137:1835|Navisworks · federated model
+P1_40|B|21:09|1137:1893|Clash · pipe vs column
+P1_41|C|21:36|1137:1924|Forma across stages
+P1_42|B|22:00|1137:1962|RFIs and transmittals
+P1_43|B|22:19|1137:1986|SYNCHRO 4D + P6
+P1_44|B|23:18|1137:2027|Why coordination matters
+P1_45|C|23:40|1137:2045|Productivity stack
+P1_46|B|23:58|1137:2099|DiRoots · ProSheets
+P1_47|B|24:38|1138:1704|pyRevit · EF-Tools
+P1_48|B|25:02|1138:1727|Model Checker
+P1_49|C|25:15|1138:1776|Software · Stage 5 opener
+P1_50|B|25:28|1138:1820|COBie · asset data
+P1_51|B|25:55|1138:1883|Tandem · digital twin
+P1_52|B|27:17|1138:1916|Handover takeaways
+P1_53|C|28:02|1138:1956|Visualisation opener
+P1_54|B|28:53|1138:1972|Real-time rendering
+P1_55|B|29:57|1138:2005|High-fidelity rendering
+P1_56|C|30:37|1138:2026|Key takeaway 1
+P1_57|C|31:34|1138:2055|Key takeaway 2
+P1_58|C|32:25|1138:2084|Key takeaway 3
+P1_59|C|33:03|1138:2113|Key takeaway 4
+P1_60|C|33:15|1138:2142|Key takeaway 5
+P1_61|A|33:25|1138:2171|Outro lower third
+P2_01|A|00:00|1139:1719|Part 2 intro lower third
+P2_02|C|00:04|1139:1726|Programme software matrix
+P2_03|B|00:15|1139:1811|Phase 1 · BIM fundamentals
+P2_04|B|00:42|1139:1867|Phase 2 · Coordinated models and data
+P2_05|B|01:22|1139:1899|Phase 3 · Documentation and delivery
+P2_06|B|02:54|1139:1938|Phase 4 · Cross-domain collaboration
+P2_07|B|04:27|1139:1998|Phase 5 · Capstone project
+P2_08|A|04:54|1139:2027|Outro lower third

@@ -1,0 +1,30 @@
+#,Type,VO clip,Timeline in,Timeline out,Duration (s),Source file,Source in,Source out,What is said,Existing deck frames covering this
+1,Trainer,,00:00.00,00:01.06,1.06,C1534___C1535_audio.mp3 (Part 1 recording),00:00.03,00:01.09,"""Hello everyone."" (trainer greets)",
+2,Voiceover,V2-01,00:01.51,00:37.67,36.16,V2-01.mp3,,,"Intro: beyond the core curriculum, specialised roles","NEW frame (voiceover, no trainer on screen)"
+3,Voiceover,V2-02,00:38.57,00:58.58,20.01,V2-02.mp3,,,ETABS and STAAD.Pro,"NEW frame (voiceover, no trainer on screen)"
+4,Trainer,,00:59.03,01:08.67,9.64,C1534___C1535_audio.mp3 (Part 1 recording),19:19.96,19:29.60,ETABS and STAAD Pro: once the structural model is ready you still need to run analysis,P1_36 ETABS · STAAD.Pro
+5,Trainer,,01:08.67,01:22.15,13.48,C1534___C1535_audio.mp3 (Part 1 recording),16:35.00,16:48.48,"Tekla Structures: mainly steel, fabrication-ready outputs",P1_31 Archicad · Civil 3D · Tekla
+6,Voiceover,V2-03,01:22.60,01:39.43,16.83,V2-03.mp3,,,"Tekla: detailed RC and steel models, drawings and schedules","NEW frame (voiceover, no trainer on screen)"
+7,Trainer,,01:39.88,01:50.03,10.15,C1534___C1535_audio.mp3 (Part 1 recording),16:24.85,16:35.00,"Civil 3D: horizontal BIM, tunnels, highways",P1_31 Archicad · Civil 3D · Tekla
+8,Voiceover,V2-04,01:50.48,02:06.38,15.9,V2-04.mp3,,,"Civil 3D: alignments, corridors, terrain","NEW frame (voiceover, no trainer on screen)"
+9,Voiceover,V2-05,02:07.28,02:38.79,31.51,V2-05.mp3,,,"Primavera, Bexel Manager, 4D and 5D","NEW frame (voiceover, no trainer on screen)"
+10,Trainer,,02:39.24,03:51.07,71.83,C1534___C1535_audio.mp3 (Part 1 recording),22:19.86,23:31.69,"Synchro 4D with Primavera P6: 500 bags of cement, why 4D matters",P1_43 SYNCHRO 4D + P6; P1_44 Why coordination matters
+11,Voiceover,V2-06,03:51.52,04:11.24,19.73,V2-06.mp3,,,COBie explained,"NEW frame (voiceover, no trainer on screen)"
+12,Trainer,,04:11.69,06:51.29,159.6,C1534___C1535_audio.mp3 (Part 1 recording),25:28.81,28:08.41,"COBie and IFC, the light example, Autodesk Tandem + IoT, well-structured handover lowers FM cost",P1_50 COBie · asset data; P1_51 Tandem · digital twin; P1_52 Handover takeaways; P1_53 Visualisation opener
+13,Voiceover,V2-07,06:51.74,07:07.01,15.27,V2-07.mp3,,,Automation: Dynamo,"NEW frame (voiceover, no trainer on screen)"
+14,Trainer,,07:07.46,07:58.01,50.55,C1534___C1535_audio.mp3 (Part 1 recording),19:49.77,20:40.32,Dynamo: door numbering from 3-4 days to 5 minutes,P1_37 Dynamo · door numbering
+15,Trainer,,07:58.01,08:21.84,23.83,C1534___C1535_audio.mp3 (Part 1 recording),24:38.21,25:02.04,pyRevit and EF-Tools: build your own custom tools,P1_47 pyRevit · EF-Tools
+16,Trainer,,08:21.84,08:33.72,11.88,C1534___C1535_audio.mp3 (Part 1 recording),32:13.59,32:25.47,AI in Revit today: e.g. Claude Code checking text overlaps in drawings,P1_57 Key takeaway 2
+17,Voiceover,V2-08,08:34.17,08:54.49,20.32,V2-08.mp3,,,Claude AI for Revit; Speckle,"NEW frame (voiceover, no trainer on screen)"
+18,Voiceover,V2-09,08:55.39,09:09.80,14.41,V2-09.mp3,,,Enscape: real-time rendering of Revit models,"NEW frame (voiceover, no trainer on screen)"
+19,Trainer,,09:10.25,09:22.50,12.25,C1534___C1535_audio.mp3 (Part 1 recording),29:10.81,29:23.06,Enscape runs as a plug-in; others as standalone apps; instant design feedback,P1_54 Real-time rendering
+20,Voiceover,V2-10,09:22.95,09:41.23,18.28,V2-10.mp3,,,"AgaCAD, Environment (landscape)","NEW frame (voiceover, no trainer on screen)"
+21,Voiceover,V2-11,09:42.13,09:49.15,7.02,V2-11.mp3,,,Emerging tools: Autodesk Forma,"NEW frame (voiceover, no trainer on screen)"
+22,Trainer,,09:49.60,11:43.50,113.9,C1534___C1535_audio.mp3 (Part 1 recording),12:54.56,14:48.46,"Forma suite, Site Design: sun/wind/noise analysis, links to Revit, quick massing options, AI coming",P1_24 Tool card · Forma Site Design; P1_25 Cost of change curve; P1_26 Massing options without hand-offs + AI note
+23,Trainer,,11:43.50,12:01.66,18.16,C1534___C1535_audio.mp3 (Part 1 recording),31:54.23,32:12.39,Industry moving toward data; AI in every stage via Forma and Revit,P1_57 Key takeaway 2
+24,Voiceover,V2-12,12:02.11,12:17.73,15.62,V2-12.mp3,,,"xFigura, ChatGPT, Midjourney","NEW frame (voiceover, no trainer on screen)"
+25,Voiceover,V2-13,12:18.63,12:58.80,40.17,V2-13.mp3,,,"Software by domain: Architecture, Civil/Structural, MEP","NEW frame (voiceover, no trainer on screen)"
+26,Voiceover,V2-14,12:59.70,13:31.41,31.71,V2-14.mp3,,,"3D, 4D, 5D, 6D BIM","NEW frame (voiceover, no trainer on screen)"
+27,Voiceover,V2-15,13:32.31,14:04.07,31.75,V2-15.mp3,,,Closing summary,"NEW frame (voiceover, no trainer on screen)"
+28,Trainer,,14:04.52,14:42.24,37.72,C1534___C1535_audio.mp3 (Part 1 recording),32:25.47,33:03.19,"The right tool depends on the stage: Rhino for concept, Revit across all stages",P1_58 Key takeaway 3
+29,Trainer,,14:42.24,14:43.02,0.78,C1534___C1535_audio.mp3 (Part 1 recording),33:32.23,33:33.01,"""Thank you so much.""",

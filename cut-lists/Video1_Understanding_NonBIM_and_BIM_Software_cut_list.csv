@@ -1,0 +1,39 @@
+#,Type,VO clip,Timeline in,Timeline out,Duration (s),Source file,Source in,Source out,What is said,Existing deck frames covering this
+1,Trainer,,00:00.00,00:01.06,1.06,C1534___C1535_audio.mp3 (Part 1 recording),00:00.03,00:01.09,"""Hello everyone."" (trainer greets)",
+2,Voiceover,V1-01,00:01.51,00:43.01,41.5,V1-01.mp3,,,"Intro: why BIM, the three things this session covers","NEW frame (voiceover, no trainer on screen)"
+3,Voiceover,V1-02,00:43.91,01:12.14,28.23,V1-02.mp3,,,"Non-BIM software: AutoCAD, 2D drafting, manual updates","NEW frame (voiceover, no trainer on screen)"
+4,Trainer,,01:12.59,01:21.93,9.34,C1534___C1535_audio.mp3 (Part 1 recording),14:04.03,14:13.37,"In AutoCAD you first build 2D drawings, then send to a 3D person for massing",P1_26 Massing options without hand-offs + AI note
+5,Voiceover,V1-03,01:22.38,01:44.87,22.48,V1-03.mp3,,,"SketchUp: conceptual modelling, geometry only","NEW frame (voiceover, no trainer on screen)"
+6,Trainer,,01:45.32,01:56.24,10.92,C1534___C1535_audio.mp3 (Part 1 recording),05:22.65,05:33.57,"Key non-BIM tools: AutoCAD, SketchUp, Rhino, 3ds Max",P1_11 Key tools wall
+7,Voiceover,V1-04,01:56.69,02:09.93,13.24,V1-04.mp3,,,Lumion and V-Ray for visualisation,"NEW frame (voiceover, no trainer on screen)"
+8,Trainer,,02:10.38,02:44.87,34.49,C1534___C1535_audio.mp3 (Part 1 recording),30:02.41,30:36.90,High-fidelity rendering (3ds Max) for marketing and approvals,P1_55 High-fidelity rendering
+9,Voiceover,V1-05,02:45.32,03:09.06,23.74,V1-05.mp3,,,Photoshop and Excel,"NEW frame (voiceover, no trainer on screen)"
+10,Voiceover,V1-06,03:09.96,03:23.89,13.93,V1-06.mp3,,,"Traditional coordination: email, WhatsApp, Drive, MS Project, overlays","NEW frame (voiceover, no trainer on screen)"
+11,Trainer,,03:24.34,03:33.21,8.87,C1534___C1535_audio.mp3 (Part 1 recording),22:05.45,22:14.32,Architects used to print transmittals and log drawing numbers in Excel,P1_42 RFIs and transmittals
+12,Voiceover,V1-07,03:33.66,03:54.40,20.74,V1-07.mp3,,,These tools create gaps; BIM is a data-rich digital representation,"NEW frame (voiceover, no trainer on screen)"
+13,Trainer,,03:54.85,08:19.01,264.16,C1534___C1535_audio.mp3 (Part 1 recording),00:58.49,05:22.65,"AutoCAD lines vs Revit walls, car diagnostics analogy, ceiling-light FM lookup, BIM vs non-BIM definitions, CDE",P1_05 Lines vs objects (AutoCAD vs Revit properties); P1_06 Analogy lower third · car diagnostics; P1_07 Car ↔ building; P1_08 Ceiling light lookup; P1_09 Definitions · non-BIM vs BIM; P1_10 CDE hub
+14,Voiceover,V1-08,08:19.46,08:49.53,30.07,V1-08.mp3,,,"One model, many outputs; key BIM software; Revit intro","NEW frame (voiceover, no trainer on screen)"
+15,Trainer,,08:49.98,09:53.40,63.42,C1534___C1535_audio.mp3 (Part 1 recording),15:10.27,16:13.69,"Revit: 80-90% of projects, one file for everything, section in 30 s vs 4-5 hours",P1_29 Tool card · Revit; P1_30 Section · 30 s vs 4–5 h
+16,Voiceover,V1-09,09:53.85,10:20.13,26.29,V1-09.mp3,,,"Revit across architecture, structure and MEP; views and schedules update","NEW frame (voiceover, no trainer on screen)"
+17,Trainer,,10:20.58,12:51.24,150.66,C1534___C1535_audio.mp3 (Part 1 recording),06:00.11,08:30.77,Non-BIM outcome vs coordinated model; ramp clear-height example; MEP engineers seeing the space in 3D,P1_13 Typical outputs; P1_14 Ramp clear height section; P1_15 MEP · lines vs 3D
+18,Voiceover,V1-10,12:51.69,13:08.90,17.21,V1-10.mp3,,,Navisworks brings discipline models together,"NEW frame (voiceover, no trainer on screen)"
+19,Trainer,,13:09.35,13:39.95,30.6,C1534___C1535_audio.mp3 (Part 1 recording),11:01.95,11:32.55,"Clash examples: pipes under a staircase, pipe vs column",P1_20 Lifecycle · Stage 4 Construction
+20,Trainer,,13:39.95,14:30.05,50.1,C1534___C1535_audio.mp3 (Part 1 recording),20:46.20,21:36.30,"Navisworks: clash detection, federated model, fix in the model not on site",P1_39 Navisworks · federated model; P1_40 Clash · pipe vs column
+21,Voiceover,V1-11,14:30.50,14:55.96,25.46,V1-11.mp3,,,ACC (with Forma Data Management / Design Collaboration names),"NEW frame (voiceover, no trainer on screen)"
+22,Trainer,,14:56.41,17:19.12,142.71,C1534___C1535_audio.mp3 (Part 1 recording),16:51.06,19:13.77,"One platform: live model, column change shared, plans/sections/schedules from model, early clash checks, quantities, tag and notify","P1_32 Forma Data Management; P1_33 One model, many outputs; P1_34 Column change flow (weeks → minutes)"
+23,Voiceover,V1-12,17:19.57,17:36.55,16.98,V1-12.mp3,,,"Twinmotion, core curriculum, Architecture pathway","NEW frame (voiceover, no trainer on screen)"
+24,Trainer,,17:37.00,18:41.59,64.59,C1534___C1535_audio.mp3 (Part 1 recording),28:56.68,30:01.27,"Real-time rendering: Enscape, Twinmotion, Lumion, D5; client walkthrough (EXE) and VR",P1_54 Real-time rendering; P1_55 High-fidelity rendering
+25,Trainer,,18:41.59,19:40.01,58.42,C1534___C1535_audio.mp3 (Part 1 recording),23:39.79,24:38.21,"Productivity stack: DiRoots, 120 sheets in 10 minutes",P1_45 Productivity stack; P1_46 DiRoots · ProSheets
+26,Trainer,,19:40.01,19:54.65,14.64,C1534___C1535_audio.mp3 (Part 1 recording),25:02.04,25:16.68,Model Checker for quality checks,P1_48 Model Checker
+27,Voiceover,V1-13,19:55.10,20:16.36,21.26,V1-13.mp3,,,"Glyph AI, Plannerly, Trimble Connect","NEW frame (voiceover, no trainer on screen)"
+28,Voiceover,V1-14,20:17.26,20:50.23,32.97,V1-14.mp3,,,Traditional project vs the same project in BIM,"NEW frame (voiceover, no trainer on screen)"
+29,Trainer,,20:50.68,21:18.16,27.48,C1534___C1535_audio.mp3 (Part 1 recording),12:14.45,12:41.93,Non-BIM stops at construction documents; BIM serves the whole life cycle,P1_22 BIM spans the lifecycle (chart)
+30,Trainer,,21:18.16,22:30.80,72.64,C1534___C1535_audio.mp3 (Part 1 recording),30:41.59,31:54.23,"Takeaways: BIM embeds data, CDE = single source of truth (Uber/Ola analogy), non-BIM tools still essential",P1_56 Key takeaway 1; P1_57 Key takeaway 2
+31,Voiceover,V1-15,22:31.25,22:38.23,6.99,V1-15.mp3,,,How you will learn these tools: five phases,"NEW frame (voiceover, no trainer on screen)"
+32,Trainer,,22:38.68,23:26.53,47.85,C1536_audio.mp3 (Part 2 recording),00:06.74,00:54.59,"Phase 1: Revit fundamentals, site coordinates; Phase 2: coordinated BIM projects in Revit",P2_02 Programme software matrix; P2_03 Phase 1 · BIM fundamentals; P2_04 Phase 2 · Coordinated models and data
+33,Voiceover,V1-16,23:26.98,23:34.13,7.14,V1-16.mp3,,,Phase 2: EF-Tools,"NEW frame (voiceover, no trainer on screen)"
+34,Trainer,,23:34.58,26:07.90,153.32,C1536_audio.mp3 (Part 2 recording),01:16.73,03:50.05,"Phase 3: documentation, Model Checker, DiRoots One / ProSheets; Phase 4: Navisworks, Forma Data Management, Design Collaboration, Model Coordination",P2_04 Phase 2 · Coordinated models and data; P2_05 Phase 3 · Documentation and delivery; P2_06 Phase 4 · Cross-domain collaboration
+35,Trainer,,26:07.90,26:14.40,6.5,C1536_audio.mp3 (Part 2 recording),04:20.19,04:26.69,"""That's the purpose of Model Coordination. This is what we have in Phase 4.""",P2_06 Phase 4 · Cross-domain collaboration
+36,Voiceover,V1-17,26:14.85,26:22.42,7.57,V1-17.mp3,,,"Phase 5 capstone: Revit, Navisworks, Twinmotion","NEW frame (voiceover, no trainer on screen)"
+37,Voiceover,V1-18,26:23.32,27:02.12,38.8,V1-18.mp3,,,Summary of the tools + teaser for Part 2,"NEW frame (voiceover, no trainer on screen)"
+38,Trainer,,27:02.57,27:03.35,0.78,C1534___C1535_audio.mp3 (Part 1 recording),33:32.23,33:33.01,"""Thank you so much.""",
