@@ -2,6 +2,11 @@
 
 Newest first. Update after every piece of work.
 
+## 22 Dec 2026: round 2b: Claude frame fixed, overlay fades stretched
+- **V2_20 Claude AI for Revit:** the two "You" prompts floated over both the chat and the Revit panel, which looked like typing into Revit. Both prompts now sit in the Claude chat panel (left) as sent messages, with two numbered labels: "1 You ask Claude in the chat" and "2 Claude works in your Revit model".
+- **All overlay fades stretched** (75 layers): the left fade reaches further right and fades out more gently; bottom/top fades and the clip-box source fade start earlier. No more visible edge on frames like V1_22.
+- Overviews re-exported. Waiting for Vignesh's feedback.
+
 ## 22 Dec 2026: round 2: clips full-screen with overlays, source line on every clip
 - Vignesh's feedback: make clips full-screen with text/graphics over them; use the clip-box (PiP) style less; add the video source as in his reference frame.
 - **24 frames now full-screen** (clip fills the frame, white text and glass pills on a dark fade from the left and bottom, white logo). Includes the two speech-bubble frames (V1_30 ACC, V2_20 Claude).

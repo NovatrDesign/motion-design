@@ -21,6 +21,8 @@ All 73 frames for Video 1 (41) and Video 2 (32), built in Figma from the v3 VO (
 - **Source line on every clip**, placed as in the reference frame: `Source: <channel>`, Figtree Regular, white, bottom-left of the clip (4% in from the left, centred at 86.7% of the height; 34 px on a full-screen clip, scaled down in a clip box). Layer name `SOURCE (keep on export)`. In a clip box there is a soft dark fade (`source scrim`) behind it so it reads on light screens.
 - Sources come from each video's YouTube channel (official Autodesk files = Autodesk). The map (still name → source) is in `sources.json` here.
 - Speech-bubble frames (V1_30 ACC, V2_20 Claude) are also full-screen now.
+- **V2_20 (Claude AI for Revit):** the clip shows two panels (Claude chat on the left, Revit on the right). Both prompts now sit in the chat panel as sent messages, and two numbered labels explain the panels: "1 You ask Claude in the chat", "2 Claude works in your Revit model".
+- Overlay fades were stretched (round 2b): left fade now runs to 88% of the width (was 72%), bottom and top fades start earlier, the clip-box source fade starts halfway down.
 - The `CLIP_LABEL` on full-screen frames is white; still hide it before export.
 
 ## Known issues
