@@ -2,6 +2,14 @@
 
 Newest first. Update after every piece of work.
 
+## 22 Dec 2026: handoff steps 1–4 done on the PC (branch `local/aec-video`)
+- **Tools:** ffmpeg 9.1 was already installed. No Python on the PC.
+- **Clips:** 31 videos in `D:\AEC-Video\softwares yt downloads\` (27 YouTube + 2 official Navisworks + 2 official Revit). All looked at (contact sheets), **45 picks** of 4–15 s, with in/out times and the VO line each sits under: **`docs/clip-inventory.md`**. One still per pick: `figma/clip-stills/` (45 JPGs, 8 MB).
+- Note: the two files in the `navisworks/` folder are really a Revit schedules video and an ACC issues video; both are used for Revit and ACC.
+- **Gaps:** Revit wall + Properties (lines vs wall), Revit section cut, and all 5 supporting tools (EF-Tools, Model Checker, Glyph AI, Plannerly, Trimble Connect) have no clip. ETABS and Dynamo clips are weak. Excel, coordination, ceiling light and COBie stay FRAMEs.
+- **VO:** the 6 files were in `Downloads\VO final\`. Copied to `audio/vo_v3/V1_P1.mp3` … `V2_P3.mp3`. Video 1 = **11:12**, Video 2 = **9:47**. Section start times in **`docs/vo-timings-v3.md`** are **estimates (±2–3 s)**: word share snapped to pauses, since no alignment tool was available.
+- Not done: Figma. Waiting for Vignesh's go-ahead on the 4–5 frame sample.
+
 ## 22 Dec 2026: clips and VO are on Vignesh's PC; working locally on a branch
 - Clips (YouTube + official Navisworks/Revit videos) and the 6 VO files are on Vignesh's PC in `D:\AEC-Video`. Stock video is on hold.
 - The cloud session couldn't open that folder: the PC (CDADMIN) refused the Remote Control connection with `claude_code_other_account`.
