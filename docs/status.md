@@ -8,6 +8,8 @@ Newest first. Update after every piece of work.
 - Looked at pages Video 01–09. Two looks:
   - **Light explainer (Video 01–07):** soft lavender gradient with a faint dot grid; Figtree headings (dark #1D2939, purple #7A5AF8 highlights); a handwritten accent font (**Catways**) for lead-in lines ("Let's simplify this."); purple speech-bubble pills; photo grids with captions; icon lists; one illustrated character; lots of one-idea "statement" frames.
   - **Dark premium (Video 08–09):** near-black #0F0F0F, full-bleed 3D renders and photos, large white titles.
+- **Decision: light look (Video 01–07) is the base.**
+- Draft shot list (what each section shows, where to find clips): `docs/shot-list-v3.md`.
 - **Wait for Vignesh's go-ahead before creating any decks.**
 - Access asked for: his computer connected to this session (for Chrome and the video folder), or links/files shared another way.
 

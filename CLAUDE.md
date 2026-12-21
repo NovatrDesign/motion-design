@@ -21,6 +21,8 @@ This repo holds Novatr's **AEC Software training videos** project: the brief, tr
 | Course content (source of truth) | `brief/brief.md` (text of the .docx) |
 | Timing the decks must follow | `cut-lists/*.csv` (also tables in HANDOFF §7) |
 | VO scripts (current: fully AI-voiced, no trainer) | `docs/vo-scripts-v3-ai-only.md` (HANDOFF §6 = old trainer-mix version) |
+| Shot list for the v3 videos (clips, stock, frames) | `docs/shot-list-v3.md` |
+| Visual style reference (v3) | Figma pages "Video 01"–"Video 07" (light look) |
 | v2 deck frame ids (to reuse) | HANDOFF §9 (not `scripts/rows.txt`, which is an older draft) |
 | After Effects plan | HANDOFF §8.2 and `docs/edit-handoff-2dec.md` |
 
