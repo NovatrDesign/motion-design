@@ -2,6 +2,14 @@
 
 Newest first. Update after every piece of work.
 
+## 21 Dec 2026: NEW APPROACH: fully AI-voiced, trainer removed
+- Vignesh: the mix of trainer audio and AI VO doesn't sound good. **The trainer is removed completely (audio and video).** Both videos become 100% AI voiceover. The visual style will also change (details to come).
+- Wrote new VO scripts for both videos: `docs/vo-scripts-v3-ai-only.md`.
+  - Based on the brief. Kept a few of the trainer's best examples, now spoken by the VO: lines vs walls, the ceiling light, a section in 30 s, clashes found on site, the column change, 500 bags of cement, door numbering in 5 minutes.
+  - Video 1: 16 clips (V1-01…V1-16), about 1,600 words ≈ 10.7 min. Video 2: 14 clips (V2-01…V2-14), about 1,340 words ≈ 8.9 min.
+  - Includes the voice prompt (Phalguni, same settings as before) and a pronunciation list.
+- **Now out of date** (kept for reference only): the stitched MP3s, the cut lists, `scripts/build.py`, the old 33 VO clips and the v3 Figma decks (they were timed to the trainer cut).
+
 ## 21 Dec 2026: cut the "talked about Dynamo" line from Video 1
 - Vignesh chose to cut it. Removed **18:52.20 → 19:00.30 (8.10 s)** from the stitched Video 1 MP3 (source Part 1, 23:50.40 → 23:58.50): "When I say productivity stacks the same way that I talked about Dynamo, there are different other tools which can actually make your work smarter and deliver faster."
 - Now it reads: "…different productivity stacks for all the different stages. / There could be DiRoots…". Join checked with a speech aligner: about 0.15 s of natural pause, no clipped words.
@@ -58,13 +66,11 @@ Newest first. Update after every piece of work.
 - Not yet listened to: the full stitched audio (Vignesh was asked to on 10 Dec).
 
 ## Next
-1. Vignesh reviews the full decks (img numbers in `figma/full-build-round1/`).
-2. Apply feedback rounds.
-3. After Effects timing map (HANDOFF §8.2): frame → in/out times, mode, PiP position.
+1. Vignesh reviews the new VO scripts and generates the 30 clips (named V1-01… / V2-01…).
+2. Vignesh shares the new visual approach.
+3. Measure the new clips, make new timings, then design the new decks to match.
 
 ## Open questions for Vignesh
-- Has anyone listened to the full stitched audio? Any cuts to fix?
 - Camera file paths and frame rate.
 - Output folder and delivery spec (assumed 4K H.264 MP4).
 - Music (none planned)?
-- Trainer's name and title for a lower third.
