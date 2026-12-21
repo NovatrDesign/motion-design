@@ -2,6 +2,15 @@
 
 Newest first. Update after every piece of work.
 
+## 22 Dec 2026: new visual style, studying the references
+- Vignesh finished the new VO (3 parts per video). Not uploaded to the repo yet.
+- New direction: follow the style of the Figma pages **Video 01–09**, keep it animated ("interactive"), use **less graphics and more real video** (software clips from the vendors' YouTube channels, plus stock video). Vignesh downloads the clips to a local folder.
+- Looked at pages Video 01–09. Two looks:
+  - **Light explainer (Video 01–07):** soft lavender gradient with a faint dot grid; Figtree headings (dark #1D2939, purple #7A5AF8 highlights); a handwritten accent font (**Catways**) for lead-in lines ("Let's simplify this."); purple speech-bubble pills; photo grids with captions; icon lists; one illustrated character; lots of one-idea "statement" frames.
+  - **Dark premium (Video 08–09):** near-black #0F0F0F, full-bleed 3D renders and photos, large white titles.
+- **Wait for Vignesh's go-ahead before creating any decks.**
+- Access asked for: his computer connected to this session (for Chrome and the video folder), or links/files shared another way.
+
 ## 21 Dec 2026: NEW APPROACH: fully AI-voiced, trainer removed
 - Vignesh: the mix of trainer audio and AI VO doesn't sound good. **The trainer is removed completely (audio and video).** Both videos become 100% AI voiceover. The visual style will also change (details to come).
 - Wrote new VO scripts for both videos: `docs/vo-scripts-v3-ai-only.md`.
