@@ -22,7 +22,7 @@ All 73 frames for Video 1 (41) and Video 2 (32), built in Figma from the v3 VO (
 - Sources come from each video's YouTube channel (official Autodesk files = Autodesk). The map (still name → source) is in `sources.json` here.
 - Speech-bubble frames (V1_30 ACC, V2_20 Claude) are also full-screen now.
 - **V2_20 (Claude AI for Revit):** the clip shows two panels (Claude chat on the left, Revit on the right). Both prompts now sit in the chat panel as sent messages, and two numbered labels explain the panels: "1 You ask Claude in the chat", "2 Claude works in your Revit model".
-- Overlay fades were stretched (round 2b): left fade now runs to 88% of the width (was 72%), bottom and top fades start earlier, the clip-box source fade starts halfway down.
+- Overlay fades are smooth (round 2c): each fade eases out over a wide band (many gradient stops on an S-curve), so there is no visible edge. The dark area stays about where it was: the left fade is gone by 82% of the width, bottom fades start at 52% of the height.
 - The `CLIP_LABEL` on full-screen frames is white; still hide it before export.
 
 ## Known issues

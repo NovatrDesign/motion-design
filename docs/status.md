@@ -2,6 +2,10 @@
 
 Newest first. Update after every piece of work.
 
+## 22 Dec 2026: round 2c: overlay fades made smooth
+- Vignesh: the 2b change pushed the dark overlay further in; he wanted the **transition** softer so it does not look like a line. Fixed: every fade (75 layers) now eases out gradually over a wide band (S-curve with 9–13 stops). The dark area is back to about where it was (left fade ends at 82% of the width).
+- Overviews re-exported. Waiting for feedback.
+
 ## 22 Dec 2026: round 2b: Claude frame fixed, overlay fades stretched
 - **V2_20 Claude AI for Revit:** the two "You" prompts floated over both the chat and the Revit panel, which looked like typing into Revit. Both prompts now sit in the Claude chat panel (left) as sent messages, with two numbered labels: "1 You ask Claude in the chat" and "2 Claude works in your Revit model".
 - **All overlay fades stretched** (75 layers): the left fade reaches further right and fades out more gently; bottom/top fades and the clip-box source fade start earlier. No more visible edge on frames like V1_22.
