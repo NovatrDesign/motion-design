@@ -2,6 +2,19 @@
 
 Newest first. Update after every piece of work.
 
+## 21 Dec 2026: deck sample blocked (Figma view-only)
+- Tried to start the v3 sample. Figma refused: the connector's account (**Tejasv Mohan**) has **view-only** access to the file. Nothing was changed in Figma.
+- Found: the v2 frames were regrouped into new sections **"Vid Part 1"** `1186:65` and **"Vid part 2"** `1186:66` (same frames, same node ids). The v2 section `1132:1659` now holds only its title and the kit frame.
+- Sample plan, ready to build once edit access is given:
+  - **Video 1, rows 1–13 (00:00 → 03:55), 13 frames.**
+    - Reused, re-timed: title (from P1_01), key non-BIM tools (P1_11 without the BIM row), high-fidelity rendering (P1_55), transmittals (P1_42), lines vs objects (P1_05).
+    - New, VO in mode S: intro with the 3 questions, AutoCAD, SketchUp, Lumion and V-Ray, Photoshop and Excel, traditional coordination, scattered tools → BIM.
+    - New, trainer in mode C: AutoCAD → 3D hand-off.
+  - **Video 2, rows 1–8 (00:00 → 02:06), 8 frames.**
+    - Reused: title, ETABS/STAAD.Pro in mode B (P1_36, new subtitle), Tekla + Civil 3D in mode C (P1_31 without Archicad; the current tool highlighted).
+    - New, VO in mode S: "beyond the core", ETABS/STAAD.Pro, Tekla, Civil 3D.
+  - New sections go below "Vid part 2", at y 26700.
+
 ## 21 Dec 2026: moved to a new account; repo set up
 - Read the handoff and the full bundle. Everything matches the handoff:
   - Stitched audio: Video 1 = 27:03.4, Video 2 = 14:43.1 (checked with ffprobe).
@@ -14,7 +27,7 @@ Newest first. Update after every piece of work.
 - Not yet listened to: the full stitched audio (Vignesh was asked to on 10 Dec).
 
 ## Next
-1. Vignesh to confirm the Figma account can edit, and say go for the v3 decks.
+1. **Give tejasv.mohan@novatr.com edit access** to the Figma file (or connect a Figma account that can edit).
 2. Build a sample (4–5 trainer frames + 4–5 VO frames per video) in new sections "v3 · Video 1 deck" / "v3 · Video 2 deck".
 3. Review rounds → full build → After Effects timing map.
 
