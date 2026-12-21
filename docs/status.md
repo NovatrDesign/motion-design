@@ -2,6 +2,21 @@
 
 Newest first. Update after every piece of work.
 
+## 21 Dec 2026: full decks built (round 1), waiting for Vignesh's feedback
+- Vignesh approved the sample ("Approve and build rest").
+- **Video 1:** 53 frames, 00:00 → 27:03, section `1450:2977`. **Video 2:** 34 frames, 00:00 → 14:43, section `1450:2979`.
+- Frame list, node ids, screenshots and img-numbered overview sheets: `figma/full-build-round1/`.
+- **Reused v2 frames** (29 in Video 1, 15 in Video 2) were copied and re-timed. Changes to match the brief:
+  - Removed the lifecycle "Stage" pills and the "0X/05" counters on the takeaways.
+  - Phase matrix: "EF-Tools + pyRevit" → "EF-Tools"; "D5 Render / Enscape" → "Twinmotion".
+  - Phase 2: removed the pyRevit chip.
+  - Productivity stack: core tools only (DiRoots One, ProSheets, EF-Tools, Model Checker).
+  - P1_20 reused as "Clashes found on site". Outro texts updated.
+- **New VO frames** (22, all mode S, no trainer):
+  - Video 1: Navisworks, ACC and Twinmotion explainers; Revit across domains; Glyph AI / Plannerly / Trimble Connect; traditional vs BIM workflow; five phases; Phase 2 and Phase 5; summary.
+  - Video 2: built mock-ups for Primavera/Bexel (Gantt), COBie (asset register), Dynamo (node graph), Claude AI (chat panel) + Speckle (hub); Enscape and Forma explainers; AgaCAD + Environment; AI concepts (prompt → images); software by domain; 3D–6D; closing.
+- **Audio issue to check:** Video 1 at 18:41, the trainer says "the same way that I talked about Dynamo", but Dynamo only comes up in Video 2.
+
 ## 21 Dec 2026: deck sample built (round 0), waiting for Vignesh's feedback
 - Vignesh gave the Figma account edit access.
 - Built two sample sections under "Vid part 2": **v3 · Video 1 deck · SAMPLE** `1450:2977` (13 frames, 00:00 → 03:55) and **v3 · Video 2 deck · SAMPLE** `1450:2979` (8 frames, 00:00 → 02:06).
@@ -35,9 +50,9 @@ Newest first. Update after every piece of work.
 - Not yet listened to: the full stitched audio (Vignesh was asked to on 10 Dec).
 
 ## Next
-1. Vignesh reviews the sample (img numbers in `figma/sample-round0/`).
-2. Apply feedback, then build the rest of both decks.
-3. Review rounds → full build → After Effects timing map.
+1. Vignesh reviews the full decks (img numbers in `figma/full-build-round1/`).
+2. Apply feedback rounds.
+3. After Effects timing map (HANDOFF §8.2): frame → in/out times, mode, PiP position.
 
 ## Open questions for Vignesh
 - Has anyone listened to the full stitched audio? Any cuts to fix?
@@ -45,3 +60,4 @@ Newest first. Update after every piece of work.
 - Output folder and delivery spec (assumed 4K H.264 MP4).
 - Music (none planned)?
 - Trainer's name and title for a lower third.
+- The "talked about Dynamo" line at Video 1, 18:41: cut it, or leave it?
