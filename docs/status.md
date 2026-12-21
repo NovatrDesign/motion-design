@@ -2,6 +2,14 @@
 
 Newest first. Update after every piece of work.
 
+## 21 Dec 2026: deck sample built (round 0), waiting for Vignesh's feedback
+- Vignesh gave the Figma account edit access.
+- Built two sample sections under "Vid part 2": **v3 · Video 1 deck · SAMPLE** `1450:2977` (13 frames, 00:00 → 03:55) and **v3 · Video 2 deck · SAMPLE** `1450:2979` (8 frames, 00:00 → 02:06).
+- Frame list, node ids and screenshots: `figma/sample-round0/`.
+- New reusable layout, the **"tool explainer"** for VO frames: a big image, a "Used for" card, and a grey bar with "Limitation" or "Traditionally". Used for AutoCAD, SketchUp, Tekla and Civil 3D.
+- Photoshop and Excel were built as editable mock-ups (a Photoshop window with a layers panel, and a quantity takeoff sheet), so no new images were needed.
+- The v2 frames were not changed; the reused ones are copies.
+
 ## 21 Dec 2026: deck sample blocked (Figma view-only)
 - Tried to start the v3 sample. Figma refused: the connector's account (**Tejasv Mohan**) has **view-only** access to the file. Nothing was changed in Figma.
 - Found: the v2 frames were regrouped into new sections **"Vid Part 1"** `1186:65` and **"Vid part 2"** `1186:66` (same frames, same node ids). The v2 section `1132:1659` now holds only its title and the kit frame.
@@ -27,8 +35,8 @@ Newest first. Update after every piece of work.
 - Not yet listened to: the full stitched audio (Vignesh was asked to on 10 Dec).
 
 ## Next
-1. **Give tejasv.mohan@novatr.com edit access** to the Figma file (or connect a Figma account that can edit).
-2. Build a sample (4–5 trainer frames + 4–5 VO frames per video) in new sections "v3 · Video 1 deck" / "v3 · Video 2 deck".
+1. Vignesh reviews the sample (img numbers in `figma/sample-round0/`).
+2. Apply feedback, then build the rest of both decks.
 3. Review rounds → full build → After Effects timing map.
 
 ## Open questions for Vignesh
