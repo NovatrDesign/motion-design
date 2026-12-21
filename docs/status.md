@@ -2,6 +2,12 @@
 
 Newest first. Update after every piece of work.
 
+## 22 Dec 2026: Figma sample built (clip-led look), waiting for Vignesh's feedback
+- Vignesh said go. Built 5 sample frames in a new section **"v3 · SAMPLE (clip-led look) · 22 Dec"** `1498:3025` (page "Software Training Session", y 47 800). Old sections not touched.
+- Frames: Navisworks statement, Navisworks CLIP ("used for" pills), clash comparison (on site vs in design), ACC speech bubbles over the clip, AI tools 3-clip grid.
+- Real clip stills from `figma/clip-stills/`, each with a `CLIP_LABEL` (file + in/out) to hide on export.
+- Screenshots (img1–img5) and node ids: `figma/sample-v3-clip-led/`.
+
 ## 22 Dec 2026: handoff steps 1–4 done on the PC (branch `local/aec-video`)
 - **Tools:** ffmpeg 9.1 was already installed. No Python on the PC.
 - **Clips:** 31 videos in `D:\AEC-Video\softwares yt downloads\` (27 YouTube + 2 official Navisworks + 2 official Revit). All looked at (contact sheets), **45 picks** of 4–15 s, with in/out times and the VO line each sits under: **`docs/clip-inventory.md`**. One still per pick: `figma/clip-stills/` (45 JPGs, 8 MB).
