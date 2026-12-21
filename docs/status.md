@@ -2,6 +2,13 @@
 
 Newest first. Update after every piece of work.
 
+## 22 Dec 2026: clips and VO are on Vignesh's PC; working locally on a branch
+- Clips (YouTube + official Navisworks/Revit videos) and the 6 VO files are on Vignesh's PC in `D:\AEC-Video`. Stock video is on hold.
+- The cloud session couldn't open that folder: the PC (CDADMIN) refused the Remote Control connection with `claude_code_other_account`.
+- So Vignesh works locally on branch **`local/aec-video`** (made from `claude/busy-goldberg-aaxio8`). It gets merged back **only after his explicit approval**.
+- On the local branch: don't commit full-size videos (GitHub refuses files over 100 MB). Commit small previews, still frames and notes instead; the full files stay in `D:\AEC-Video` for After Effects.
+- Before deck creation, still needed: the 6 VO files measured, clip trim points chosen, how video goes into Figma (suggested: still frame + trim label; real video added in After Effects), and the go-ahead for a 4–5 frame sample.
+
 ## 22 Dec 2026: clips found
 - Searched YouTube for every tool in both videos. List with links, channels, lengths and what to grab: **`docs/clip-list-v3.md`** (24 clips for Video 1, 23 for Video 2, backups included; official vendor channels where they exist).
 - I can't play videos, and YouTube started blocking video pages after many requests, so "what to grab" comes from titles, not timestamps. Vignesh skims and grabs 5–15 s of each, saved with the file names in the list.
