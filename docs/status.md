@@ -7,6 +7,7 @@ Newest first. Update after every piece of work.
 - The cloud session couldn't open that folder: the PC (CDADMIN) refused the Remote Control connection with `claude_code_other_account`.
 - So Vignesh works locally on branch **`local/aec-video`** (made from `claude/busy-goldberg-aaxio8`). It gets merged back **only after his explicit approval**.
 - On the local branch: don't commit full-size videos (GitHub refuses files over 100 MB). Commit small previews, still frames and notes instead; the full files stay in `D:\AEC-Video` for After Effects.
+- Handoff for the local session: **`docs/handoff-local-aec-video.md`** (what to do, in order; git rules; a paste-ready start prompt).
 - Before deck creation, still needed: the 6 VO files measured, clip trim points chosen, how video goes into Figma (suggested: still frame + trim label; real video added in After Effects), and the go-ahead for a 4–5 frame sample.
 
 ## 22 Dec 2026: clips found
