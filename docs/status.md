@@ -2,6 +2,15 @@
 
 Newest first. Update after every piece of work.
 
+## 22 Dec 2026: all 73 frames built (Video 1 + Video 2), following the v3 VO
+- Vignesh said "move ahead" after the sample. Built **every frame** in two new sections on page "Software Training Session": **Video 1** `1499:3025` (41 frames) and **Video 2** `1499:3026` (32 frames). Sample section and all old sections not touched.
+- **Follows the VO:** one frame per idea, in VO order. Each frame starts on the first word of its sentence; the time is in the frame name (`V1_nn · S · mm:ss.ss · title`).
+- **Timing is now sentence-aligned** (about ±1 s; V2-14 about ±2 s): every script sentence matched to a pause in the audio. `docs/vo-timings-v3.md` rewritten with the new section times plus a table of all 73 frames.
+- 46 clip stills placed (plus the 6 in the copied sample frames). Long list frames have a hidden `CUES` layer with the time each item is spoken.
+- Fixed: the Revit cathedral still was an interview shot; re-grabbed at 1:28 and the clip in-point moved to 1:27 (`docs/clip-inventory.md`).
+- Frame list with node ids and overviews: **`figma/full-build-v3-clip-led/`**.
+- Waiting for Vignesh's feedback round.
+
 ## 22 Dec 2026: Figma sample built (clip-led look), waiting for Vignesh's feedback
 - Vignesh said go. Built 5 sample frames in a new section **"v3 · SAMPLE (clip-led look) · 22 Dec"** `1498:3025` (page "Software Training Session", y 47 800). Old sections not touched.
 - Frames: Navisworks statement, Navisworks CLIP ("used for" pills), clash comparison (on site vs in design), ACC speech bubbles over the clip, AI tools 3-clip grid.

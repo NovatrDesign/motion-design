@@ -56,7 +56,7 @@ How picks were made: contact sheet per clip (1 frame every 3/5/10 s), then 1 fra
 | V1-04 | V1_07 3ds Max.mp4 | 2:13 | 2:25 | Viewport of a city scene with a "BUILD X" sign | "…tools like 3ds Max" | V1-04_3dsmax_viewport |
 | V1-05 | V1_08 Photoshop.mp4 | 2:25 | 2:40 | Bedroom render brightened with Curves | "enhance renders… improve lighting" | V1-05_photoshop_render-edit |
 | V1-08 | navisworks/capture-material-quantities…mp4 | 0:03 | 0:15 | Revit 3D view + door/window schedules side by side | "Schedules and quantities are extracted from it" | V1-08_revit_schedules-3d |
-| V1-09 | revit/video.mp4 | 1:25 | 1:33 | Revit model of the cathedral (new structure in red) | "Autodesk Revit… parametric 3D modelling" | V1-09_revit_cathedral-model |
+| V1-09 | revit/video.mp4 | 1:27 | 1:33 | Revit model of the cathedral (new structure in red) | "Autodesk Revit… parametric 3D modelling" | V1-09_revit_cathedral-model |
 | V1-09 | navisworks/run-seamless…mp4 | 1:00 | 1:06 | Revit MEP model (ducts, pipes) with issue panel | "MEP engineers… HVAC, plumbing…" | V1-09_revit_mep-model |
 | V1-09 | navisworks/run-seamless…mp4 | 1:30 | 1:45 | Revit model: blue walls, orange structure | "every element is connected to the model" | V1-09_revit_arch-structure-model |
 | V1-10 | V1_15 Navisworks.mp4 | 1:05 | 1:20 | Federated model: steel frame + building in a city | "brings all these discipline models together" | V1-10_navisworks_federated-model |
