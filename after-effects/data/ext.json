@@ -21,11 +21,10 @@
   "montage": false
  },
  "V1_03|V1-01_revit-casestudy2_architect-screens": {
-  "in": 65,
-  "out": 78.45,
-  "T": 13.45,
+  "in": 0,
+  "out": 15.67,
   "loop": false,
-  "montage": true
+  "file": "D:/AEC-Video/softwares yt downloads/_ae/V1_03 Autodesk studio (cropped edit).mp4"
  },
  "V1_05|V1-02_autocad_floorplan": {
   "in": 28,
@@ -262,5 +261,10 @@
   "loop": false,
   "in": 136.6,
   "out": 145
+ },
+ "V1_40|V1-16_revit-casestudy_final-render": {
+  "in": 226.4,
+  "out": 235.4,
+  "loop": false
  }
 }

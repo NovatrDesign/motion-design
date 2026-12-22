@@ -55,3 +55,9 @@ Project: `D:\AEC-Video\AfterFX\sales training vid_v2.aep` (kept on the PC, not i
 - **V2_06 STAAD.Pro:** the recording has black borders that move when it zooms. The clip now uses 69.3 to 91.5 s, where the zoom is steady, cropped to the picture (`data/crops.json`).
 - **V1_02 and V1_11 3ds Max:** the clip opened with about 3 s of an unrelated render with black bars. It now starts at 136.6 s, on the 3ds Max viewport, and is cropped so the clip's own caption no longer sits under our source label.
 - `scripts/borders.js` checks every clip for black borders, one frame per second.
+
+## Round 9
+- **V1_03 Autodesk studio footage:** zoomed in 118% from the top left, so the burned-in subtitles and logo fall outside the frame. The clip is now a short local edit, `softwares yt downloads/_ae/V1_03 Autodesk studio (cropped edit).mp4`, made from 67.10-76.90 s and 79.05-84.98 s of `revit/video (1).mp4` (crop 1624x914 at 0,0). It leaves out the close-up of the face, which the crop would have cut.
+- **V2_32 Autodesk courtyard footage:** same crop, through `data/crops.json`.
+- **V1_40:** starts at 226.4 s, so it opens on the cathedral and not on the end of an interview shot.
+- `ext.json` entries can now carry `file` to swap the source clip.

@@ -2,6 +2,9 @@
 
 Newest first. Update after every piece of work.
 
+## 22 Dec 2026: AE round 9: subtitles cropped out of Autodesk footage
+- V1_03 and V2_32 zoomed and cropped so the footage's own subtitles are out of frame. V1_40 opens on the cathedral. Video 1 exported locally to `D:\AEC-Video\Exports` (too large for GitHub). Backup: `sales training vid_v2 (before round 9).aep`.
+
 ## 22 Dec 2026: AE round 8: black borders in clips
 - STAAD.Pro (V2_06) cropped to fill its frame. 3ds Max (V1_02, V1_11) no longer opens with a letterboxed render. All other clips checked. Backup: `sales training vid_v2 (before round 8).aep`.
 

@@ -10,7 +10,7 @@ for(const V of ['V1','V2']){const m=require(B+'map_'+V+'.json');const fr=frames.
  const vo=[1,2,3].map(i=>'D:/AEC-Video/VO final/vid'+V[1]+'/vid'+V[1]+'_part'+i).map(f=>fs.existsSync(f+' (novatr fixed).wav')?f+' (novatr fixed).wav':f+'.mp3');
  const res=m.res.map(r=>{const id=r.name.split(' · ')[0];const f=fr.find(x=>x.name.split(' · ')[0]===id);
   for(const L of r.L){if(L.k!=='video')continue;const k=ALIAS[L.key]||L.key;const p=picks[k];if(!p){miss.push(V+' '+id+' '+L.key);continue;}
-   L.file=p.file;L.in=p.in;L.out=p.out;const x=EXT[id+'|'+L.key];if(x){L.in=x.in;L.out=x.out;L.loop=!!x.loop;}const cr=CROPS[id+'|'+L.key];if(cr)L.crop=cr;}
+   L.file=p.file;L.in=p.in;L.out=p.out;const x=EXT[id+'|'+L.key];if(x){L.in=x.in;L.out=x.out;L.loop=!!x.loop;if(x.file)L.file=x.file;}const cr=CROPS[id+'|'+L.key];if(cr)L.crop=cr;}
   for(const L of r.L)if(L.file&&L.k!=='video')L.file=B+L.file;
   return {id,cues:CUES[id]||null,greys:GREYS[id]||null,covers:COVERS[id]||null,scrimX:SCRIMS[id]||1,t:f.t,name:r.name,full:r.full,L:r.L};}).sort((a,b)=>a.t-b.t);
  const voDur=vo.map(f=>+cp.execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',f]).toString().trim());out[V]={vo,voDur,frames:res};}
