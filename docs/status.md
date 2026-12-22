@@ -2,6 +2,9 @@
 
 Newest first. Update after every piece of work.
 
+## 22 Dec 2026: AE round 5: clip text hidden on V1_05
+- The AutoCAD clip's left-panel menu text is covered with a patch in the panel's own navy, so it no longer clashes with the overlay. Backup: `sales training vid_v2 (before round 5).aep`.
+
 ## 22 Dec 2026: AE round 4: grey shadow on grey tiles, fade to white before outro
 - Grey (traditional) tiles now lift with a plain grey shadow instead of the purple glow. The end of each video fades to white and then up into the outro slate. Backup: `sales training vid_v2 (before round 4).aep`.
 

@@ -239,6 +239,15 @@ function buildFrame(fr, D, gfxFold, bgItem) {
             var members = [];
             if (e.sh) members.push(rectLayer(comp, e, "shadow", {}));
             var vl = clipLayer(comp, e, D); members.push(vl);
+            // cover burned-in text in the clip with a patch in the clip's own background colour
+            if (fr.covers) for (var cv = 0; cv < fr.covers.length; cv++) {
+                var C = fr.covers[cv]; if (C.key !== e.key) continue;
+                var so = comp.layers.addSolid([C.c[0] / 255, C.c[1] / 255, C.c[2] / 255], "clip text cover", W, H, 1, D);
+                var mk = so.property("ADBE Mask Parade").addProperty("ADBE Mask Atom");
+                var ms = new Shape(); ms.vertices = [[C.x - 50, C.y - 50], [C.x + C.w, C.y - 50], [C.x + C.w, C.y + C.h + 50], [C.x - 50, C.y + C.h + 50]]; ms.closed = true;
+                mk.property("ADBE Mask Shape").setValue(ms);
+                mk.property("ADBE Mask Feather").setValue([C.feather, C.feather]);
+            }
             if (e.sw > 0 && e.sc) members.push(rectLayer(comp, e, "frame stroke", { stroke: true }));
             var isFull = e.w >= 1900;
             cur = isFull ? null : { members: members };

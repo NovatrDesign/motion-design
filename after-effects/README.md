@@ -35,3 +35,6 @@ Project: `D:\AEC-Video\AfterFX\sales training vid_v2.aep` (kept on the PC, not i
 ## Round 4
 - **Grey tiles get a grey shadow only, no purple glow.** This applies to the "traditional" cards, the V1_14 tool cards and the V1_34 traditional-workflow steps (`data/greys.json`). The lift is the same: 8 px and 102%. The shadow is soft, neutral, 6 px down and at most 22% opacity.
 - **Ending.** After the last VO word, the main video fades to white over 0.5 s, holds white for 0.15 s, and then the outro fades up from white over 0.5 s.
+
+## Round 5
+- **V1_05 AutoCAD:** the clip's own menu text in its left panel (Units, Walls, Doors & Windows…) clashed with our overlay text. It's now hidden under a "clip text cover" solid in the panel's exact colour (RGB 15,33,61, sampled from the clip), so it blends into the panel. The cover runs from x 0 to 485, stays inside the panel edge for the whole 4% push-in, and sits under the gradient overlays. It's set in `data/covers.json`, so any other clip can get one the same way.
