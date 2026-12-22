@@ -1,0 +1,234 @@
+// Builds "sales training vid_v2.aep" from the Figma export (build/data.jsx + build/assets).
+// Run: AfterFX.exe -r "D:\AEC-Video\AfterFX\scripts\build.jsx"
+(function () {
+var ROOT = "D:/AEC-Video/AfterFX/";
+var LOG = new File(ROOT + "build/build_log.txt");
+LOG.open("w");
+function log(s) { LOG.writeln(s); }
+try {
+$.evalFile(new File(ROOT + "build/data.jsx"));
+
+// ---- settings ----
+var FPS = 30, W = 1920, H = 1080;
+var XFADE = 0.5;          // cross-fade between frames (s)
+var IN_DUR = 0.6;         // unit entrance length (s)
+var IN_START = 0.25;      // first unit starts this long into the frame
+var STAGGER = 0.12;       // gap between unit entrances
+var RISE = 36;            // px the units rise while fading in
+var MIN_RATE = 0.6;       // slowest clip playback speed
+var PUSH = 1.04;          // slow push-in on full-screen clips
+
+// ---- project ----
+var p = app.project;
+if (p && p.file && p.file.name !== "probe.aep" && p.dirty) { log("ABORT: open project has unsaved changes: " + p.file.fsName); LOG.close(); return; }
+if (p) p.close(CloseOptions.DO_NOT_SAVE_CHANGES);
+app.newProject();
+p = app.project;
+app.beginSuppressDialogs();
+p.bitsPerChannel = 8;
+
+function folder(name, parent) { var f = p.items.addFolder(name); if (parent) f.parentFolder = parent; return f; }
+var fMain = folder("01 Main comps"), fFrames = folder("02 Frame comps"), fClips = folder("03 Clips"),
+    fGfx = folder("04 Graphics"), fAudio = folder("05 Voiceover");
+
+var cache = {};
+function imp(path, fold) {
+    if (cache[path]) return cache[path];
+    var f = new File(path);
+    if (!f.exists) throw new Error("missing file: " + path);
+    var it = p.importFile(new ImportOptions(f));
+    it.parentFolder = fold;
+    cache[path] = it;
+    return it;
+}
+
+// ---- easing helpers ----
+function easeKeys(prop, outInfl, inInfl) {
+    var n = prop.numKeys, dims = 1;
+    if (prop.propertyValueType === PropertyValueType.TwoD) dims = 2;
+    if (prop.propertyValueType === PropertyValueType.ThreeD) dims = 3;
+    if (prop.isSpatial) dims = 1;
+    for (var k = 1; k <= n; k++) {
+        var ei = [], eo = [];
+        for (var d = 0; d < dims; d++) { ei.push(new KeyframeEase(0, inInfl)); eo.push(new KeyframeEase(0, outInfl)); }
+        prop.setTemporalEaseAtKey(k, ei, eo);
+    }
+}
+function enter(layers, t0, posLayer) {
+    // fade + rise; posLayer (optional) carries the movement for the group
+    for (var i = 0; i < layers.length; i++) {
+        var op = layers[i].property("ADBE Transform Group").property("ADBE Opacity");
+        op.setValueAtTime(t0, 0); op.setValueAtTime(t0 + IN_DUR * 0.8, 100);
+        easeKeys(op, 30, 80);
+    }
+    var mv = posLayer ? [posLayer] : layers;
+    for (var j = 0; j < mv.length; j++) {
+        var pos = mv[j].property("ADBE Transform Group").property("ADBE Position");
+        var v = pos.value;
+        pos.setValueAtTime(t0, [v[0], v[1] + RISE]); pos.setValueAtTime(t0 + IN_DUR, [v[0], v[1]]);
+        easeKeys(pos, 25, 85);
+    }
+}
+
+// ---- rounded-rect mask (in layer space) ----
+function rrShape(x0, y0, x1, y1, r) {
+    var k = 0.5523 * r, s = new Shape();
+    s.vertices = [[x0 + r, y0], [x1 - r, y0], [x1, y0 + r], [x1, y1 - r], [x1 - r, y1], [x0 + r, y1], [x0, y1 - r], [x0, y0 + r]];
+    s.inTangents = [[-k, 0], [0, 0], [0, -k], [0, 0], [k, 0], [0, 0], [0, k], [0, 0]];
+    s.outTangents = [[0, 0], [k, 0], [0, 0], [0, k], [0, 0], [-k, 0], [0, 0], [0, -k]];
+    s.closed = true;
+    return s;
+}
+function hex(c) { return [parseInt(c.substr(1, 2), 16) / 255, parseInt(c.substr(3, 2), 16) / 255, parseInt(c.substr(5, 2), 16) / 255]; }
+function rectLayer(comp, v, name, opts) {
+    var sl = comp.layers.addShape(); sl.name = name;
+    var g = sl.property("ADBE Root Vectors Group");
+    var inset = opts.stroke ? v.sw / 2 : 0;
+    var rc = g.addProperty("ADBE Vector Shape - Rect");
+    rc.property("ADBE Vector Rect Size").setValue([v.w - inset * 2, v.h - inset * 2]);
+    rc.property("ADBE Vector Rect Roundness").setValue(Math.max(0, v.r - inset));
+    if (opts.stroke) {
+        var st = g.addProperty("ADBE Vector Graphic - Stroke");
+        st.property("ADBE Vector Stroke Color").setValue(hex(v.sc));
+        st.property("ADBE Vector Stroke Width").setValue(v.sw);
+    } else {
+        var fl = g.addProperty("ADBE Vector Graphic - Fill");
+        fl.property("ADBE Vector Fill Color").setValue([0, 0, 0]);
+        var ds = sl.property("ADBE Effect Parade").addProperty("ADBE Drop Shadow");
+        ds.property("ADBE Drop Shadow-0002").setValue(45 * 2.55);  // opacity
+        ds.property("ADBE Drop Shadow-0003").setValue(180);        // direction
+        ds.property("ADBE Drop Shadow-0004").setValue(14);         // distance
+        ds.property("ADBE Drop Shadow-0005").setValue(40);         // softness
+    }
+    sl.property("ADBE Transform Group").property("ADBE Position").setValue([v.x + v.w / 2, v.y + v.h / 2]);
+    return sl;
+}
+
+// ---- clip layer ----
+function clipLayer(comp, v, D) {
+    var item = imp(v.file, fClips);
+    var L = comp.layers.add(item);
+    L.name = v.key;
+    if (L.hasAudio) L.audioEnabled = false;
+    var sw = item.width, sh = item.height;
+    var s = Math.max(v.w / sw, v.h / sh) * 100;
+    var tr = L.property("ADBE Transform Group");
+    tr.property("ADBE Anchor Point").setValue([sw / 2, sh / 2]);
+    tr.property("ADBE Position").setValue([v.x + v.w / 2, v.y + v.h / 2]);
+    var full = v.w >= 1900;
+    if (full) {
+        var sc = tr.property("ADBE Scale");
+        sc.setValueAtTime(0, [s, s]); sc.setValueAtTime(D, [s * PUSH, s * PUSH]);
+        easeKeys(sc, 33, 33);
+    } else {
+        tr.property("ADBE Scale").setValue([s, s]);
+        var f = s / 100, vw = v.w / f, vh = v.h / f, x0 = (sw - vw) / 2, y0 = (sh - vh) / 2;
+        var m = L.property("ADBE Mask Parade").addProperty("ADBE Mask Atom");
+        m.property("ADBE Mask Shape").setValue(rrShape(x0, y0, x0 + vw, y0 + vh, v.r / f));
+    }
+    // time remap: play the picked window, never slower than MIN_RATE, then hold
+    L.timeRemapEnabled = true;
+    var trm = L.property("ADBE Time Remapping");
+    var win = v.out - v.in, rate = Math.max(MIN_RATE, Math.min(1, win / D));
+    var playT = Math.min(D, win / rate);
+    var endSrc = Math.min(item.duration - 1 / FPS, v.in + playT * rate);
+    trm.setValueAtKey(1, v["in"]);
+    trm.setValueAtTime(playT, endSrc);
+    for (var kk = trm.numKeys; kk >= 1; kk--) if (trm.keyTime(kk) > playT + 0.001) trm.removeKey(kk);
+    L.outPoint = D;
+    return L;
+}
+function imgLayer(comp, e) {
+    var it = imp(e.file, e._fold);
+    var L = comp.layers.add(it);
+    L.name = e.n;
+    L.property("ADBE Transform Group").property("ADBE Position").setValue([e.p[5] + e.p[3] / 2, e.p[6] + e.p[4] / 2]);
+    return L;
+}
+
+// ---- build one frame comp ----
+function buildFrame(fr, D, gfxFold, bgItem) {
+    var comp = p.items.addComp(fr.name.replace(/ · S · [0-9:.]+ · /, " · "), W, H, 1, D, FPS);
+    comp.parentFolder = fFrames;
+    if (!fr.full) { var bg = comp.layers.add(bgItem); bg.name = "background"; bg.moveToEnd(); }
+    var units = [], groups = [], cur = null;
+    for (var i = 0; i < fr.L.length; i++) {
+        var e = fr.L[i]; e._fold = gfxFold;
+        if (e.k === "video") {
+            var members = [];
+            if (e.sh) members.push(rectLayer(comp, e, "shadow", {}));
+            var vl = clipLayer(comp, e, D); members.push(vl);
+            if (e.sw > 0 && e.sc) members.push(rectLayer(comp, e, "frame stroke", { stroke: true }));
+            var isFull = e.w >= 1900;
+            cur = isFull ? null : { members: members };
+            if (cur) groups.push(cur);
+            continue;
+        }
+        var L = imgLayer(comp, e);
+        if ((e.k === "sscrim" || e.k === "source") && cur) { cur.members.push(L); continue; }
+        cur = null;
+        if (e.k === "unit") { units.push(L); groups.push({ unit: L }); }
+        // scrim / source / logo on full frames stay still
+    }
+    // layers were added bottom-up order reversed: fix stacking so L order = bottom -> top
+    // (comp.layers.add puts each new layer on top, so order is already correct)
+    var t = IN_START;
+    for (var g = 0; g < groups.length; g++) {
+        var G = groups[g];
+        if (G.unit) { enter([G.unit], t); }
+        else {
+            var nl = comp.layers.addNull(D); nl.name = "pip group"; nl.enabled = false;
+            nl.property("ADBE Transform Group").property("ADBE Position").setValue([W / 2, H / 2]);
+            for (var m = 0; m < G.members.length; m++) G.members[m].parent = nl;
+            enter(G.members, t, nl);
+        }
+        t += STAGGER;
+    }
+    return comp;
+}
+
+// ---- videos ----
+var bgItem = imp(ROOT + "build/atlas/bg.png", fGfx);
+var names = { V1: "Video 1", V2: "Video 2" };
+for (var V in DATA) {
+    var d = DATA[V];
+    var gf = folder(names[V], fGfx), ff = folder(names[V], fFrames);
+    var oldFrames = fFrames; fFrames = ff;
+    // VO
+    var vo = [], total = 0;
+    for (var a = 0; a < d.vo.length; a++) { var it = imp(d.vo[a], fAudio); vo.push(it); total += it.duration; }
+    var main = p.items.addComp(names[V] + " · Main", W, H, 1, total, FPS);
+    main.parentFolder = fMain;
+    var frs = d.frames;
+    for (var i = 0; i < frs.length; i++) {
+        var t0 = frs[i].t, t1 = (i + 1 < frs.length) ? frs[i + 1].t : total;
+        var last = (i + 1 === frs.length);
+        var D = (t1 - t0) + (last ? 0 : XFADE);
+        var fc = buildFrame(frs[i], D, gf, bgItem);
+        var lay = main.layers.add(fc);
+        lay.startTime = t0;
+        if (i > 0) {
+            var op = lay.property("ADBE Transform Group").property("ADBE Opacity");
+            op.setValueAtTime(t0, 0); op.setValueAtTime(t0 + XFADE, 100);
+            easeKeys(op, 60, 60);
+        }
+        log(V + " " + frs[i].id + " t=" + t0.toFixed(2) + " D=" + D.toFixed(2) + " layers=" + fc.numLayers);
+    }
+    var at = 0;
+    for (var b = 0; b < vo.length; b++) {
+        var al = main.layers.add(vo[b]); al.startTime = at; al.name = "VO part " + (b + 1); at += vo[b].duration;
+        al.moveToEnd();
+    }
+    fFrames = oldFrames;
+    log(V + " total " + total.toFixed(2) + "s");
+}
+app.endSuppressDialogs(false);
+var out = new File(ROOT + "sales training vid_v2.aep");
+p.save(out);
+log("SAVED " + out.fsName);
+} catch (err) {
+    log("ERROR line " + err.line + ": " + err.toString());
+    try { app.endSuppressDialogs(false); } catch (e2) {}
+}
+LOG.close();
+})();
