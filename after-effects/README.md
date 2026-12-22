@@ -61,3 +61,8 @@ Project: `D:\AEC-Video\AfterFX\sales training vid_v2.aep` (kept on the PC, not i
 - **V2_32 Autodesk courtyard footage:** same crop, through `data/crops.json`.
 - **V1_40:** starts at 226.4 s, so it opens on the cathedral and not on the end of an interview shot.
 - `ext.json` entries can now carry `file` to swap the source clip.
+
+## Round 10
+Text built into the footage removed from five clips in Video 2.
+- **V2_09 Civil 3D, V2_22 Enscape, V2_23 AgaCAD, V2_25 and V2_26 Forma:** each clip is now a local edit made only from caption-free or cropped stretches of the same source. `scripts/edits.js` lists the exact times and crops, and writes the files to `softwares yt downloads/_ae/... (clean edit v2).mp4`. Each edit is slowed slightly to outlast its frame, because a shorter one freezes at the end.
+- **V2_20 Claude AI for Revit:** same footage, cropped to 1654x930 at 130,0, so its caption strip is out of frame.

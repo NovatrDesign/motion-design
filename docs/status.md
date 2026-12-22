@@ -2,6 +2,9 @@
 
 Newest first. Update after every piece of work.
 
+## 22 Dec 2026: AE round 10: captions removed from five Video 2 clips
+- Civil 3D, Claude AI for Revit, Enscape, AgaCAD and Forma no longer show the text built into their footage. Both videos export locally to `D:\AEC-Video\Exports`. Backup: `sales training vid_v2 (before round 10).aep`.
+
 ## 22 Dec 2026: AE round 9: subtitles cropped out of Autodesk footage
 - V1_03 and V2_32 zoomed and cropped so the footage's own subtitles are out of frame. V1_40 opens on the cathedral. Video 1 exported locally to `D:\AEC-Video\Exports` (too large for GitHub). Backup: `sales training vid_v2 (before round 9).aep`.
 

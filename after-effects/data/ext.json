@@ -160,11 +160,10 @@
   "montage": true
  },
  "V2_09|V2-04_civil3d_corridor-plan": {
-  "in": 97,
-  "out": 105.8,
-  "T": 16.64,
-  "loop": true,
-  "montage": true
+  "in": 0,
+  "out": 19.62,
+  "loop": false,
+  "file": "D:/AEC-Video/softwares yt downloads/_ae/V2_09 Civil 3D (clean edit v2).mp4"
  },
  "V2_10|V2-05_primavera_gantt": {
   "in": 108,
@@ -195,18 +194,16 @@
   "montage": false
  },
  "V2_22|V2-10_enscape_revit-live": {
-  "in": 6,
-  "out": 23.14,
-  "T": 17.14,
+  "in": 0,
+  "out": 20.16,
   "loop": false,
-  "montage": true
+  "file": "D:/AEC-Video/softwares yt downloads/_ae/V2_22 Enscape (clean edit v2).mp4"
  },
  "V2_23|V2-10_agacad_door-marks": {
-  "in": 90,
-  "out": 103.3,
-  "T": 13.3,
+  "in": 0,
+  "out": 15.64,
   "loop": false,
-  "montage": false
+  "file": "D:/AEC-Video/softwares yt downloads/_ae/V2_23 AgaCAD (clean edit v2).mp4"
  },
  "V2_24|V2-10_environment_landscape": {
   "in": 39,
@@ -216,18 +213,16 @@
   "montage": false
  },
  "V2_25|V2-11_forma_analysis": {
-  "in": 51,
-  "out": 67.63,
-  "T": 16.63,
+  "in": 0,
+  "out": 19.51,
   "loop": false,
-  "montage": true
+  "file": "D:/AEC-Video/softwares yt downloads/_ae/V2_25 Forma analysis (clean edit v2).mp4"
  },
  "V2_26|V2-11_forma_massing-to-revit": {
-  "in": 81,
-  "out": 91.1,
-  "T": 11.41,
+  "in": 0,
+  "out": 13.48,
   "loop": false,
-  "montage": false
+  "file": "D:/AEC-Video/softwares yt downloads/_ae/V2_26 Forma massing (clean edit v2).mp4"
  },
  "V2_27|V2-11_xfigura_sketch-to-render": {
   "in": 153,
