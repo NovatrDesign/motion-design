@@ -196,7 +196,7 @@ for (var V in DATA) {
     var oldFrames = fFrames; fFrames = ff;
     // VO
     var vo = [], total = 0;
-    for (var a = 0; a < d.vo.length; a++) { var it = imp(d.vo[a], fAudio); vo.push(it); total += it.duration; }
+    for (var a = 0; a < d.vo.length; a++) { var it = imp(d.vo[a], fAudio); vo.push(it); total += d.voDur[a]; }
     var main = p.items.addComp(names[V] + " · Main", W, H, 1, total, FPS);
     main.parentFolder = fMain;
     var frs = d.frames;
@@ -216,7 +216,7 @@ for (var V in DATA) {
     }
     var at = 0;
     for (var b = 0; b < vo.length; b++) {
-        var al = main.layers.add(vo[b]); al.startTime = at; al.name = "VO part " + (b + 1); at += vo[b].duration;
+        var al = main.layers.add(vo[b]); al.startTime = at; al.outPoint = at + d.voDur[b]; al.name = "VO part " + (b + 1); at += d.voDur[b];
         al.moveToEnd();
     }
     fFrames = oldFrames;

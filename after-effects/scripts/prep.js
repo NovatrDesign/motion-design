@@ -13,7 +13,7 @@ for(const V of ['V1','V2']){const m=require(B+'map_'+V+'.json');const fr=frames.
    L.file=p.file;L.in=p.in;L.out=p.out;}
   for(const L of r.L)if(L.file&&L.k!=='video')L.file=B+L.file;
   return {id,t:f.t,name:r.name,full:r.full,L:r.L};}).sort((a,b)=>a.t-b.t);
- out[V]={vo,frames:res};}
+ const voDur=vo.map(f=>+cp.execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',f]).toString().trim());out[V]={vo,voDur,frames:res};}
 // probe clips
 for(const k in picks){const f=picks[k].file;if(probe[f])continue;try{probe[f]=cp.execFileSync('ffprobe',['-v','error','-select_streams','v:0','-show_entries','stream=width,height,r_frame_rate:format=duration','-of','csv=p=0',f]).toString().trim().replace(/\r?\n/,' | ');}catch(e){probe[f]='ERR'}}
 console.log('missing',miss);console.log(probe);

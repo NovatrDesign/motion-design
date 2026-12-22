@@ -3,7 +3,7 @@
 Newest first. Update after every piece of work.
 
 ## 22 Dec 2026: After Effects project built (both videos)
-- New AE project **`D:\AEC-Video\AfterFX\sales training vid_v2.aep`**: `Video 1 · Main` (11:12) and `Video 2 · Main` (9:51), each with its 3 VO parts joined, one precomp per Figma frame, the source clips muted and timed to the picks, and eased fade-and-rise entrances with 0.5 s cross-fades.
+- New AE project **`D:\AEC-Video\AfterFX\sales training vid_v2.aep`**: `Video 1 · Main` (11:12) and `Video 2 · Main` (9:47), each with its 3 VO parts joined, one precomp per Figma frame, the source clips muted and timed to the picks, and eased fade-and-rise entrances with 0.5 s cross-fades.
 - Figma layers exported as transparent PNGs (text baked in, since Catways is not installed for AE). The AV1 ChatGPT clip was converted to H.264 for AE.
 - Build scripts and check stills are in `after-effects/`. Waiting for feedback.
 
