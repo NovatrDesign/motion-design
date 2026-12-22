@@ -2,6 +2,9 @@
 
 Newest first. Update after every piece of work.
 
+## 22 Dec 2026: AE round 8: black borders in clips
+- STAAD.Pro (V2_06) cropped to fill its frame. 3ds Max (V1_02, V1_11) no longer opens with a letterboxed render. All other clips checked. Backup: `sales training vid_v2 (before round 8).aep`.
+
 ## 22 Dec 2026: AE round 7: Novatr's pronunciation and late or early frames
 - All 7 "Novatr's" in the voiceover replaced with the corrected recording. 10 frames moved to match the voiceover: V1_37 to V1_41, V2_06 to V2_08, V2_30 and V2_31. Backup: `sales training vid_v2 (before round 7).aep`.
 

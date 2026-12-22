@@ -145,10 +145,12 @@ function clipLayer(comp, v, D) {
     var L = comp.layers.add(item);
     L.name = v.key;
     if (L.hasAudio) L.audioEnabled = false;
-    var sw = item.width, sh = item.height;
+    // v.crop = [x, y, w, h]: use only this part of the clip (cuts off black borders in the recording)
+    var cx = v.crop ? v.crop[0] : 0, cy = v.crop ? v.crop[1] : 0;
+    var sw = v.crop ? v.crop[2] : item.width, sh = v.crop ? v.crop[3] : item.height;
     var s = Math.max(v.w / sw, v.h / sh) * 100;
     var tr = L.property("ADBE Transform Group");
-    tr.property("ADBE Anchor Point").setValue([sw / 2, sh / 2]);
+    tr.property("ADBE Anchor Point").setValue([cx + sw / 2, cy + sh / 2]);
     tr.property("ADBE Position").setValue([v.x + v.w / 2, v.y + v.h / 2]);
     var full = v.w >= 1900;
     if (full) {
@@ -157,7 +159,7 @@ function clipLayer(comp, v, D) {
         easeKeys(sc, 33, 33);
     } else {
         tr.property("ADBE Scale").setValue([s, s]);
-        var f = s / 100, vw = v.w / f, vh = v.h / f, x0 = (sw - vw) / 2, y0 = (sh - vh) / 2;
+        var f = s / 100, vw = v.w / f, vh = v.h / f, x0 = cx + (sw - vw) / 2, y0 = cy + (sh - vh) / 2;
         var m = L.property("ADBE Mask Parade").addProperty("ADBE Mask Atom");
         m.property("ADBE Mask Shape").setValue(rrShape(x0, y0, x0 + vw, y0 + vh, v.r / f));
     }

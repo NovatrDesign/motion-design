@@ -50,3 +50,8 @@ Project: `D:\AEC-Video\AfterFX\sales training vid_v2.aep` (kept on the PC, not i
 - **"Novatr's" pronunciation:** all 7 places now use the new recording, fitted to the pitch, length and level of the original sentence (`scripts/novatr-splice.js`). Video 1: 0:53, 4:52, 7:28, 9:40, 10:49. Video 2: 0:08, 0:38.
 - The corrected files are `VO final/vid1/vid1_part1-3 (novatr fixed).wav` and `VO final/vid2/vid2_part1 (novatr fixed).wav`. They are the same length as the originals, which are untouched.
 - **Timing:** sentence times are now fitted across each whole part (`scripts/align2.js`, `data/sentences.json`). V1_37 to V1_41, V2_06 to V2_08, V2_30 and V2_31 start at new times. Card highlights use the same timing.
+
+## Round 8
+- **V2_06 STAAD.Pro:** the recording has black borders that move when it zooms. The clip now uses 69.3 to 91.5 s, where the zoom is steady, cropped to the picture (`data/crops.json`).
+- **V1_02 and V1_11 3ds Max:** the clip opened with about 3 s of an unrelated render with black bars. It now starts at 136.6 s, on the 3ds Max viewport, and is cropped so the clip's own caption no longer sits under our source label.
+- `scripts/borders.js` checks every clip for black borders, one frame per second.

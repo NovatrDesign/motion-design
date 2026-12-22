@@ -14,10 +14,10 @@
   "montage": false
  },
  "V1_02|V1-04_3dsmax_viewport": {
-  "in": 133,
+  "loop": false,
+  "in": 136.6,
   "out": 145.96,
   "T": 12.96,
-  "loop": false,
   "montage": false
  },
  "V1_03|V1-01_revit-casestudy2_architect-screens": {
@@ -133,8 +133,8 @@
   "montage": false
  },
  "V2_06|V2-02_staad_tower-model": {
-  "in": 60,
-  "out": 79.44,
+  "in": 69.3,
+  "out": 91.5,
   "T": 19.44,
   "loop": false,
   "montage": false
@@ -257,5 +257,10 @@
   "T": 18.63,
   "loop": false,
   "montage": true
+ },
+ "V1_11|V1-04_3dsmax_viewport": {
+  "loop": false,
+  "in": 136.6,
+  "out": 145
  }
 }
