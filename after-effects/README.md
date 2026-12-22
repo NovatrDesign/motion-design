@@ -45,3 +45,8 @@ Project: `D:\AEC-Video\AfterFX\sales training vid_v2.aep` (kept on the PC, not i
 - **Exception:** "Cross-domain collaboration" (V1_38) is only two words and too wide for its card, so it stays on two lines.
 - **Longer gradient** on V2_07, V1_18 and V2_22, so the longer lines stay readable (`data/scrims.json`, After Effects only).
 - `scripts/patch_layers.js` swaps re-exported layers into the maps, so only the changed frames need exporting.
+
+## Round 7
+- **"Novatr's" pronunciation:** all 7 places now use the new recording, fitted to the pitch, length and level of the original sentence (`scripts/novatr-splice.js`). Video 1: 0:53, 4:52, 7:28, 9:40, 10:49. Video 2: 0:08, 0:38.
+- The corrected files are `VO final/vid1/vid1_part1-3 (novatr fixed).wav` and `VO final/vid2/vid2_part1 (novatr fixed).wav`. They are the same length as the originals, which are untouched.
+- **Timing:** sentence times are now fitted across each whole part (`scripts/align2.js`, `data/sentences.json`). V1_37 to V1_41, V2_06 to V2_08, V2_30 and V2_31 start at new times. Card highlights use the same timing.

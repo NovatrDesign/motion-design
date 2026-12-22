@@ -1,0 +1,2259 @@
+{
+ "V1_P1": [
+  {
+   "sec": "V1-01",
+   "t": 0,
+   "text": "Hello, and welcome.",
+   "cl": [
+    0,
+    0.44
+   ],
+   "end": 1.31
+  },
+  {
+   "sec": "V1-01",
+   "t": 1.63,
+   "text": "Before we start understanding BIM software, let's first look at the software traditionally used in the Architecture, Civil Engineering and MEP industries.",
+   "cl": [
+    1.63,
+    4.2,
+    8.38
+   ],
+   "end": 10.75
+  },
+  {
+   "sec": "V1-01",
+   "t": 11.17,
+   "text": "As an architect or engineer, you may already know tools like AutoCAD, SketchUp, 3ds Max and Excel.",
+   "cl": [
+    11.17,
+    13,
+    15.57,
+    16.48
+   ],
+   "end": 18.16
+  },
+  {
+   "sec": "V1-01",
+   "t": 18.65,
+   "text": "For years, they have been used for drafting, modelling, visualisation, quantity estimation and project planning.",
+   "cl": [
+    18.65,
+    19.24,
+    21.23,
+    22.07,
+    23.24
+   ],
+   "end": 25.43
+  },
+  {
+   "sec": "V1-01",
+   "t": 25.93,
+   "text": "But as construction projects become larger and more complex, managing multiple drawings, revisions, disciplines and project information separately becomes challenging.",
+   "cl": [
+    25.93,
+    29.68,
+    31.44,
+    32.33
+   ],
+   "end": 36.13
+  },
+  {
+   "sec": "V1-01",
+   "t": 36.61,
+   "text": "This is where Building Information Modelling, or BIM, comes into the picture.",
+   "cl": [
+    36.61,
+    39.19,
+    39.52
+   ],
+   "end": 40.78
+  },
+  {
+   "sec": "V1-01",
+   "t": 41.23,
+   "text": "In this session, we'll answer three questions.",
+   "cl": [
+    41.23,
+    42.08
+   ],
+   "end": 43.66
+  },
+  {
+   "sec": "V1-01",
+   "t": 44.07,
+   "text": "First, what are the commonly used non-BIM software tools?",
+   "cl": [
+    44.07,
+    44.73
+   ],
+   "end": 47.95
+  },
+  {
+   "sec": "V1-01",
+   "t": 48.42,
+   "text": "Second, which BIM tools are used in the industry, and what do you learn in Novatr's core curriculum?",
+   "cl": [
+    48.42,
+    49.33,
+    51.65
+   ],
+   "end": 54.46
+  },
+  {
+   "sec": "V1-01",
+   "t": 54.95,
+   "text": "And third, how are BIM tools changing traditional workflows?",
+   "cl": [
+    54.95,
+    55.73
+   ],
+   "end": 58.66
+  },
+  {
+   "sec": "V1-02",
+   "t": 59.22,
+   "text": "Let's start with traditional non-BIM software.",
+   "cl": [
+    59.22
+   ],
+   "end": 61.79
+  },
+  {
+   "sec": "V1-02",
+   "t": 62.39,
+   "text": "AutoCAD is one of the most commonly used tools in the architecture and construction industry.",
+   "cl": [
+    62.39
+   ],
+   "end": 67.44
+  },
+  {
+   "sec": "V1-02",
+   "t": 67.87,
+   "text": "It is mainly used for 2D drafting and technical documentation: floor plans, elevations, sections, structural drawings, electrical and plumbing layouts, and construction details.",
+   "cl": [
+    67.87,
+    72,
+    73,
+    73.95,
+    74.86,
+    76.17,
+    78.03
+   ],
+   "end": 79.31
+  },
+  {
+   "sec": "V1-02",
+   "t": 79.72,
+   "text": "For example, an architect can use AutoCAD to prepare a building's floor plan, while a civil engineer uses it to create structural drawings.",
+   "cl": [
+    79.72,
+    80.48,
+    84.42
+   ],
+   "end": 87.61
+  },
+  {
+   "sec": "V1-02",
+   "t": 88.04,
+   "text": "And when a 3D view is needed, these drawings are often handed to someone else, who builds a separate model.",
+   "cl": [
+    88.04,
+    89.92,
+    92.43
+   ],
+   "end": 93.87
+  },
+  {
+   "sec": "V1-02",
+   "t": 94.32,
+   "text": "The limitation is that, in a 2D workflow, each drawing is maintained separately.",
+   "cl": [
+    94.32,
+    95.76,
+    97.04
+   ],
+   "end": 99.02
+  },
+  {
+   "sec": "V1-02",
+   "t": 99.35,
+   "text": "So when the design changes, every affected drawing has to be updated by hand.",
+   "cl": [
+    99.35,
+    101.11
+   ],
+   "end": 103.89
+  },
+  {
+   "sec": "V1-03",
+   "t": 104.51,
+   "text": "SketchUp is mainly used for 3D conceptual modelling and massing.",
+   "cl": [
+    104.51
+   ],
+   "end": 108.57
+  },
+  {
+   "sec": "V1-03",
+   "t": 109.05,
+   "text": "Architects and interior designers use it to develop early design concepts, create building massing, visualise spaces and present preliminary ideas.",
+   "cl": [
+    109.05,
+    113.5,
+    114.99
+   ],
+   "end": 117.98
+  },
+  {
+   "sec": "V1-03",
+   "t": 118.36,
+   "text": "However, a SketchUp model is mostly geometry.",
+   "cl": [
+    118.36,
+    118.92
+   ],
+   "end": 121.33
+  },
+  {
+   "sec": "V1-03",
+   "t": 121.72,
+   "text": "It doesn't carry the integrated information, schedules and documentation that a BIM model does.",
+   "cl": [
+    121.72,
+    124.28
+   ],
+   "end": 127.18
+  },
+  {
+   "sec": "V1-04",
+   "t": 127.64,
+   "text": "For visualisation, architects use rendering tools such as Lumion and V-Ray.",
+   "cl": [
+    127.64,
+    128.85
+   ],
+   "end": 132.33
+  },
+  {
+   "sec": "V1-04",
+   "t": 132.72,
+   "text": "They create realistic images of buildings, interiors and landscapes, so a client can see what a proposed space may look like.",
+   "cl": [
+    132.72,
+    135.3,
+    136.87
+   ],
+   "end": 140.02
+  },
+  {
+   "sec": "V1-04",
+   "t": 140.41,
+   "text": "For high-end marketing images and approvals, teams have also used tools like 3ds Max.",
+   "cl": [
+    140.41,
+    143.18
+   ],
+   "end": 146.03
+  },
+  {
+   "sec": "V1-04",
+   "t": 146.43,
+   "text": "Each of these usually needs the design to be rebuilt or exported into a separate file before it can be rendered.",
+   "cl": [
+    146.43
+   ],
+   "end": 152.65
+  },
+  {
+   "sec": "V1-05",
+   "t": 153.13,
+   "text": "Photoshop is used for presentation work and post-processing.",
+   "cl": [
+    153.13
+   ],
+   "end": 156.57
+  },
+  {
+   "sec": "V1-05",
+   "t": 156.82,
+   "text": "Architects use it to enhance renders, add backgrounds, improve lighting effects, create collages and prepare presentation boards.",
+   "cl": [
+    156.82,
+    159.16,
+    160.18,
+    161.79
+   ],
+   "end": 164.54
+  },
+  {
+   "sec": "V1-05",
+   "t": 164.93,
+   "text": "Excel is widely used for quantity calculations, estimation, project tracking and scheduling.",
+   "cl": [
+    164.93,
+    168.04,
+    168.74
+   ],
+   "end": 170.72
+  },
+  {
+   "sec": "V1-05",
+   "t": 171.31,
+   "text": "Quantity takeoffs are often kept in separate spreadsheets, where quantities are calculated and updated manually from the drawings.",
+   "cl": [
+    171.31,
+    174.62
+   ],
+   "end": 178.43
+  },
+  {
+   "sec": "V1-06",
+   "t": 178.85,
+   "text": "Apart from design tools, teams also rely on email and WhatsApp to share drawings, Google Drive and Dropbox to store files, MS Project and Excel for scheduling, and manual drawing overlays and checklists for coordination.",
+   "cl": [
+    178.85,
+    180.4,
+    184.24,
+    186.96,
+    189.5
+   ],
+   "end": 192.68
+  },
+  {
+   "sec": "V1-06",
+   "t": 193.23,
+   "text": "Not long ago, architects printed transmittals and logged every drawing number in a spreadsheet.",
+   "cl": [
+    193.23,
+    193.88
+   ],
+   "end": 198.47
+  },
+  {
+   "sec": "V1-06",
+   "t": 198.97,
+   "text": "These tools still have practical uses.",
+   "cl": [
+    198.97
+   ],
+   "end": 201.06
+  },
+  {
+   "sec": "V1-06",
+   "t": 201.44,
+   "text": "But when project information is spread across so many platforms, it leads to version-control issues and coordination gaps.",
+   "cl": [
+    201.44,
+    205.18
+   ],
+   "end": 208.51
+  }
+ ],
+ "V1_P2": [
+  {
+   "sec": "V1-07",
+   "t": 0,
+   "text": "Now let's understand how BIM changes this.",
+   "cl": [
+    0
+   ],
+   "end": 2.51
+  },
+  {
+   "sec": "V1-07",
+   "t": 2.94,
+   "text": "Building Information Modelling is not simply about creating a 3D model.",
+   "cl": [
+    2.94
+   ],
+   "end": 6.83
+  },
+  {
+   "sec": "V1-07",
+   "t": 7.23,
+   "text": "It is about creating an intelligent, data-rich digital representation of a building or infrastructure project.",
+   "cl": [
+    7.23,
+    9.28
+   ],
+   "end": 13.6
+  },
+  {
+   "sec": "V1-07",
+   "t": 13.97,
+   "text": "Here's a simple way to see the difference.",
+   "cl": [
+    13.97
+   ],
+   "end": 15.88
+  },
+  {
+   "sec": "V1-07",
+   "t": 16.27,
+   "text": "In AutoCAD, if you select a wall, you are really selecting two lines.",
+   "cl": [
+    16.27,
+    16.95,
+    18.16
+   ],
+   "end": 20.36
+  },
+  {
+   "sec": "V1-07",
+   "t": 20.65,
+   "text": "They have a length and a layer, but nothing more.",
+   "cl": [
+    20.65,
+    22.34
+   ],
+   "end": 23.08
+  },
+  {
+   "sec": "V1-07",
+   "t": 23.48,
+   "text": "In a BIM tool, you select an actual wall.",
+   "cl": [
+    23.48,
+    24.33
+   ],
+   "end": 26.12
+  },
+  {
+   "sec": "V1-07",
+   "t": 26.47,
+   "text": "It knows its height, thickness, material, volume and even the bricks it needs.",
+   "cl": [
+    26.47,
+    27.74,
+    28.49,
+    29.15
+   ],
+   "end": 31.55
+  },
+  {
+   "sec": "V1-07",
+   "t": 31.97,
+   "text": "In a BIM environment, every component carries information like this: dimensions, materials, properties and quantities.",
+   "cl": [
+    31.97,
+    33.23,
+    36.05,
+    36.83,
+    37.53
+   ],
+   "end": 39.31
+  },
+  {
+   "sec": "V1-08",
+   "t": 39.71,
+   "text": "That information stays useful long after construction.",
+   "cl": [
+    39.71
+   ],
+   "end": 42.76
+  },
+  {
+   "sec": "V1-08",
+   "t": 43.16,
+   "text": "Imagine a facility manager who needs to replace one ceiling light.",
+   "cl": [
+    43.16
+   ],
+   "end": 46.65
+  },
+  {
+   "sec": "V1-08",
+   "t": 47.07,
+   "text": "With traditional drawings, they search through hundreds of pages to find who supplied it, and when it was installed.",
+   "cl": [
+    47.07,
+    48.45,
+    51.51
+   ],
+   "end": 52.77
+  },
+  {
+   "sec": "V1-08",
+   "t": 53.2,
+   "text": "With a BIM model, they click on the light, and the supplier, the installation date and the warranty are right there.",
+   "cl": [
+    53.2,
+    54.06,
+    55.32,
+    56.25
+   ],
+   "end": 59.3
+  },
+  {
+   "sec": "V1-08",
+   "t": 59.76,
+   "text": "And instead of creating every drawing separately, you build one coordinated model and generate multiple outputs from it.",
+   "cl": [
+    59.76,
+    62.54
+   ],
+   "end": 66.44
+  },
+  {
+   "sec": "V1-08",
+   "t": 66.82,
+   "text": "Floor plans and sections are generated from the model.",
+   "cl": [
+    66.82
+   ],
+   "end": 69.56
+  },
+  {
+   "sec": "V1-08",
+   "t": 69.91,
+   "text": "Schedules and quantities are extracted from it.",
+   "cl": [
+    69.91
+   ],
+   "end": 72.34
+  },
+  {
+   "sec": "V1-08",
+   "t": 72.74,
+   "text": "Disciplines are coordinated, clashes are found before construction, and teams collaborate through a common cloud platform, one single source of truth.",
+   "cl": [
+    72.74,
+    74.47,
+    76.72,
+    79.85
+   ],
+   "end": 81.67
+  },
+  {
+   "sec": "V1-08",
+   "t": 82.23,
+   "text": "Let's look at the key BIM software in Novatr's core curriculum.",
+   "cl": [
+    82.23
+   ],
+   "end": 85.55
+  },
+  {
+   "sec": "V1-09",
+   "t": 85.95,
+   "text": "The first is Autodesk Revit, used for parametric 3D modelling, documentation, scheduling and quantity extraction.",
+   "cl": [
+    85.95,
+    88.07,
+    90.41,
+    91.31
+   ],
+   "end": 93.36
+  },
+  {
+   "sec": "V1-09",
+   "t": 93.74,
+   "text": "It is used on most BIM projects today.",
+   "cl": [
+    93.74
+   ],
+   "end": 95.88
+  },
+  {
+   "sec": "V1-09",
+   "t": 96.34,
+   "text": "Revit works across all three domains.",
+   "cl": [
+    96.34
+   ],
+   "end": 98.5
+  },
+  {
+   "sec": "V1-09",
+   "t": 98.91,
+   "text": "Architects use it for 3D building models, walls, doors, windows, facades, families, and plans, elevations and sections.",
+   "cl": [
+    98.91,
+    102.47,
+    102.92,
+    103.37,
+    103.99,
+    104.61,
+    105.33,
+    106.04
+   ],
+   "end": 107.55
+  },
+  {
+   "sec": "V1-09",
+   "t": 107.97,
+   "text": "Civil and structural engineers use it for concrete modelling, structural elements, and reinforcement and steel.",
+   "cl": [
+    107.97,
+    111.23,
+    112.33
+   ],
+   "end": 113.81
+  },
+  {
+   "sec": "V1-09",
+   "t": 114.19,
+   "text": "And MEP engineers use it for HVAC, plumbing, electrical and fire protection systems.",
+   "cl": [
+    114.19,
+    116.93,
+    117.47
+   ],
+   "end": 119.75
+  },
+  {
+   "sec": "V1-09",
+   "t": 120.17,
+   "text": "The biggest advantage is that every element is connected to the model.",
+   "cl": [
+    120.17
+   ],
+   "end": 123.79
+  },
+  {
+   "sec": "V1-09",
+   "t": 124.19,
+   "text": "When the design changes, the related views and schedules update with it.",
+   "cl": [
+    124.19,
+    125.59
+   ],
+   "end": 128.08
+  },
+  {
+   "sec": "V1-09",
+   "t": 128.51,
+   "text": "Cutting a new section through a building can take hours of drafting in 2D.",
+   "cl": [
+    128.51
+   ],
+   "end": 132.32
+  },
+  {
+   "sec": "V1-09",
+   "t": 132.72,
+   "text": "In Revit, it takes about thirty seconds.",
+   "cl": [
+    132.72,
+    133.49
+   ],
+   "end": 135.07
+  },
+  {
+   "sec": "V1-10",
+   "t": 135.53,
+   "text": "The second tool is Autodesk Navisworks.",
+   "cl": [
+    135.53
+   ],
+   "end": 137.9
+  },
+  {
+   "sec": "V1-10",
+   "t": 138.35,
+   "text": "Large projects involve several disciplines working together.",
+   "cl": [
+    138.35
+   ],
+   "end": 141.34
+  },
+  {
+   "sec": "V1-10",
+   "t": 141.74,
+   "text": "The architect develops the building design, the structural engineer develops the structure, and the MEP engineer designs the HVAC, plumbing and electrical systems.",
+   "cl": [
+    141.74,
+    143.99,
+    146.47,
+    149.06
+   ],
+   "end": 150.75
+  },
+  {
+   "sec": "V1-10",
+   "t": 150.95,
+   "text": "Sometimes these systems overlap or conflict.",
+   "cl": [
+    150.95
+   ],
+   "end": 153.86
+  },
+  {
+   "sec": "V1-10",
+   "t": 154.27,
+   "text": "Navisworks brings all these discipline models together in one place.",
+   "cl": [
+    154.27
+   ],
+   "end": 158.25
+  },
+  {
+   "sec": "V1-10",
+   "t": 158.56,
+   "text": "It is used for model aggregation, clash detection, clash matrices, issue tracking, and construction sequencing and simulation.",
+   "cl": [
+    158.56,
+    160.56,
+    161.66,
+    162.96,
+    163.8
+   ],
+   "end": 166.25
+  },
+  {
+   "sec": "V1-10",
+   "t": 166.65,
+   "text": "For example, an HVAC duct may clash with a structural beam, or a pipe may run straight through a column.",
+   "cl": [
+    166.65,
+    167.63,
+    170.99
+   ],
+   "end": 173.12
+  },
+  {
+   "sec": "V1-10",
+   "t": 173.53,
+   "text": "In a traditional workflow, problems like these are often found on site, and fixing them means rework and delays.",
+   "cl": [
+    173.53,
+    175.14,
+    177.78
+   ],
+   "end": 180.35
+  },
+  {
+   "sec": "V1-10",
+   "t": 180.78,
+   "text": "With Navisworks, the clash is found during design, and fixed in the model.",
+   "cl": [
+    180.78,
+    181.81,
+    183.79
+   ],
+   "end": 185.11
+  },
+  {
+   "sec": "V1-10",
+   "t": 185.47,
+   "text": "Earlier, teams relied on manual drawing overlays and visual checks.",
+   "cl": [
+    185.47,
+    185.96
+   ],
+   "end": 189.39
+  },
+  {
+   "sec": "V1-10",
+   "t": 189.77,
+   "text": "Navisworks makes coordination systematic.",
+   "cl": [
+    189.77
+   ],
+   "end": 192.4
+  },
+  {
+   "sec": "V1-11",
+   "t": 192.85,
+   "text": "The third tool is Autodesk Construction Cloud, or ACC.",
+   "cl": [
+    192.85,
+    195.89
+   ],
+   "end": 196.68
+  },
+  {
+   "sec": "V1-11",
+   "t": 197.03,
+   "text": "It is a cloud platform where project teams in different locations access and coordinate the same project information.",
+   "cl": [
+    197.03
+   ],
+   "end": 203.59
+  },
+  {
+   "sec": "V1-11",
+   "t": 203.95,
+   "text": "It supports cloud worksharing, model collaboration, document management, team coordination and information sharing across stakeholders.",
+   "cl": [
+    203.95,
+    205.75,
+    207,
+    208.25
+   ],
+   "end": 212.06
+  },
+  {
+   "sec": "V1-11",
+   "t": 212.43,
+   "text": "Inside ACC, you'll also hear names like Forma Data Management, Forma Design Collaboration and Model Coordination.",
+   "cl": [
+    212.43,
+    213.44,
+    216.41
+   ],
+   "end": 219.59
+  },
+  {
+   "sec": "V1-11",
+   "t": 219.99,
+   "text": "For example, if a structural engineer moves a column, they tag the change in the shared model, and the architect and MEP engineer are notified straight away.",
+   "cl": [
+    219.99,
+    220.96,
+    223.24,
+    225.5
+   ],
+   "end": 228.92
+  },
+  {
+   "sec": "V1-11",
+   "t": 229.31,
+   "text": "What used to take weeks of emails and re-coordination now takes minutes.",
+   "cl": [
+    229.31
+   ],
+   "end": 233.75
+  },
+  {
+   "sec": "V1-12",
+   "t": 234.18,
+   "text": "The fourth tool is Twinmotion, used for real-time rendering and architectural visualisation.",
+   "cl": [
+    234.18,
+    236.3
+   ],
+   "end": 239.7
+  },
+  {
+   "sec": "V1-12",
+   "t": 240.08,
+   "text": "In Novatr's core curriculum, it is part of the Architecture pathway.",
+   "cl": [
+    240.08,
+    241.57
+   ],
+   "end": 243.64
+  },
+  {
+   "sec": "V1-12",
+   "t": 244.03,
+   "text": "It is used for architectural walkthroughs, interior and exterior visualisation, landscape presentation and real-time design presentations.",
+   "cl": [
+    244.03,
+    246.55,
+    248.79
+   ],
+   "end": 252.31
+  },
+  {
+   "sec": "V1-12",
+   "t": 252.67,
+   "text": "Instead of rebuilding the design in a separate rendering tool like Lumion or V-Ray, Twinmotion lets you visualise straight from the BIM model.",
+   "cl": [
+    252.67,
+    257.5
+   ],
+   "end": 260.6
+  }
+ ],
+ "V1_P3": [
+  {
+   "sec": "V1-13",
+   "t": 0,
+   "text": "Apart from these four, the curriculum introduces a few supporting tools and plugins.",
+   "cl": [
+    0,
+    1.4
+   ],
+   "end": 4.83
+  },
+  {
+   "sec": "V1-13",
+   "t": 5.24,
+   "text": "EF-Tools is a Revit add-in suite that speeds up modelling and documentation tasks, across Architecture, Civil and MEP.",
+   "cl": [
+    5.24,
+    10.28,
+    11.63
+   ],
+   "end": 12.84
+  },
+  {
+   "sec": "V1-13",
+   "t": 13.19,
+   "text": "Model Checker checks Revit models against predefined rules, for model audits and quality checks.",
+   "cl": [
+    13.19,
+    16.66
+   ],
+   "end": 18.7
+  },
+  {
+   "sec": "V1-13",
+   "t": 19.06,
+   "text": "Glyph AI is an AI assistant that helps automate the documentation of Revit models.",
+   "cl": [
+    19.06
+   ],
+   "end": 24.14
+  },
+  {
+   "sec": "V1-13",
+   "t": 24.57,
+   "text": "Plannerly is a web platform for BIM planning and writing BIM Execution Plans, or BEPs.",
+   "cl": [
+    24.57,
+    29.15
+   ],
+   "end": 30.08
+  },
+  {
+   "sec": "V1-13",
+   "t": 30.45,
+   "text": "And Trimble Connect is a cloud-based common data environment for sharing project information, used in the ISO 19650 capstone workflow.",
+   "cl": [
+    30.45,
+    35.35
+   ],
+   "end": 38.95
+  },
+  {
+   "sec": "V1-13",
+   "t": 39.39,
+   "text": "Together, these tools improve productivity, documentation, model quality and collaboration.",
+   "cl": [
+    39.39,
+    39.96,
+    42.02,
+    43.21
+   ],
+   "end": 45.24
+  },
+  {
+   "sec": "V1-14",
+   "t": 45.66,
+   "text": "Now let's connect everything.",
+   "cl": [
+    45.66
+   ],
+   "end": 47.1
+  },
+  {
+   "sec": "V1-14",
+   "t": 47.52,
+   "text": "Think about a traditional project.",
+   "cl": [
+    47.52
+   ],
+   "end": 49.18
+  },
+  {
+   "sec": "V1-14",
+   "t": 49.53,
+   "text": "The architect drafts in AutoCAD, models in SketchUp, renders in Lumion or V-Ray, and shares drawings over email or Google Drive.",
+   "cl": [
+    49.53,
+    51.63,
+    53.02,
+    54.59
+   ],
+   "end": 57.49
+  },
+  {
+   "sec": "V1-14",
+   "t": 57.97,
+   "text": "The structural and MEP engineers work on their own drawings separately.",
+   "cl": [
+    57.97
+   ],
+   "end": 61.64
+  },
+  {
+   "sec": "V1-14",
+   "t": 62.04,
+   "text": "Then the coordination team compares all these drawings to find conflicts.",
+   "cl": [
+    62.04
+   ],
+   "end": 66.03
+  },
+  {
+   "sec": "V1-14",
+   "t": 66.41,
+   "text": "The result is multiple files, repeated updates and coordination problems.",
+   "cl": [
+    66.41,
+    68.45
+   ],
+   "end": 70.91
+  },
+  {
+   "sec": "V1-14",
+   "t": 71.3,
+   "text": "Now the same project in BIM.",
+   "cl": [
+    71.3
+   ],
+   "end": 73.12
+  },
+  {
+   "sec": "V1-14",
+   "t": 73.52,
+   "text": "The architectural, structural and MEP models are built in Revit.",
+   "cl": [
+    73.52,
+    74.56
+   ],
+   "end": 77.3
+  },
+  {
+   "sec": "V1-14",
+   "t": 77.57,
+   "text": "They are coordinated in Navisworks to find clashes.",
+   "cl": [
+    77.57
+   ],
+   "end": 80.52
+  },
+  {
+   "sec": "V1-14",
+   "t": 80.85,
+   "text": "ACC keeps everyone on the same information.",
+   "cl": [
+    80.85
+   ],
+   "end": 83.73
+  },
+  {
+   "sec": "V1-14",
+   "t": 84.04,
+   "text": "Schedules and quantities come straight from the model, and Twinmotion handles visualisation.",
+   "cl": [
+    84.04,
+    87.06
+   ],
+   "end": 89.23
+  },
+  {
+   "sec": "V1-14",
+   "t": 89.63,
+   "text": "This doesn't mean traditional software disappears.",
+   "cl": [
+    89.63
+   ],
+   "end": 91.98
+  },
+  {
+   "sec": "V1-14",
+   "t": 92.33,
+   "text": "AutoCAD, Excel and other tools are still useful for specific tasks.",
+   "cl": [
+    92.33,
+    92.87
+   ],
+   "end": 96.59
+  },
+  {
+   "sec": "V1-14",
+   "t": 97,
+   "text": "The difference is that BIM creates an integrated, information-driven workflow, one that keeps working after the drawings are issued, through construction and into the building's whole life cycle.",
+   "cl": [
+    97,
+    99.78,
+    101.48,
+    104.6
+   ],
+   "end": 107.7
+  },
+  {
+   "sec": "V1-15",
+   "t": 108.11,
+   "text": "So how will you actually learn these tools?",
+   "cl": [
+    108.11
+   ],
+   "end": 110.52
+  },
+  {
+   "sec": "V1-15",
+   "t": 110.91,
+   "text": "In Novatr's core programme, you'll pick them up across five phases.",
+   "cl": [
+    110.91,
+    112.44
+   ],
+   "end": 114.59
+  },
+  {
+   "sec": "V1-15",
+   "t": 114.97,
+   "text": "In Phase 1, BIM fundamentals, you learn Revit, from the basics to setting up real-world site coordinates.",
+   "cl": [
+    114.97,
+    115.96,
+    117.2,
+    118.28
+   ],
+   "end": 121.37
+  },
+  {
+   "sec": "V1-15",
+   "t": 121.76,
+   "text": "In Phase 2, coordinated models and data, you build coordinated projects in Revit, and use EF-Tools to speed up repetitive work.",
+   "cl": [
+    121.76,
+    122.75,
+    124.74,
+    127.17
+   ],
+   "end": 129.74
+  },
+  {
+   "sec": "V1-15",
+   "t": 130.16,
+   "text": "In Phase 3, documentation and delivery, you turn models into drawings and deliverables, with Model Checker for quality checks and DiRoots tools for sheets and exports.",
+   "cl": [
+    130.16,
+    131.02,
+    132.74,
+    135.61
+   ],
+   "end": 140.35
+  },
+  {
+   "sec": "V1-15",
+   "t": 140.73,
+   "text": "In Phase 4, cross-domain collaboration, you coordinate disciplines with Navisworks and the Forma collaboration tools.",
+   "cl": [
+    140.73,
+    141.49,
+    143.02
+   ],
+   "end": 147.28
+  },
+  {
+   "sec": "V1-15",
+   "t": 147.46,
+   "text": "And in Phase 5, your capstone project, you bring Revit and Navisworks together, and present your work using Twinmotion.",
+   "cl": [
+    147.46,
+    148.55,
+    149.93,
+    152.4
+   ],
+   "end": 154.8
+  },
+  {
+   "sec": "V1-16",
+   "t": 155.15,
+   "text": "To summarise.",
+   "cl": [
+    155.15
+   ],
+   "end": 155.9
+  },
+  {
+   "sec": "V1-16",
+   "t": 156.19,
+   "text": "AutoCAD is traditionally used for 2D drafting, SketchUp for conceptual modelling, Lumion and V-Ray for rendering, and Excel for calculations and tracking.",
+   "cl": [
+    156.19,
+    159.36,
+    161.51,
+    163.65
+   ],
+   "end": 166.06
+  },
+  {
+   "sec": "V1-16",
+   "t": 166.46,
+   "text": "On the BIM side, Revit handles intelligent modelling and documentation, Navisworks handles coordination and clash detection, ACC supports cloud collaboration, and Twinmotion delivers real-time visualisation.",
+   "cl": [
+    166.46,
+    167.68,
+    170.95,
+    174.37,
+    176.71
+   ],
+   "end": 179.59
+  },
+  {
+   "sec": "V1-16",
+   "t": 179.99,
+   "text": "In Novatr's core BIM Professional Program, you learn how these tools work together across Architecture, Civil and MEP.",
+   "cl": [
+    179.99,
+    182.58,
+    186.35
+   ],
+   "end": 187.54
+  },
+  {
+   "sec": "V1-16",
+   "t": 187.84,
+   "text": "In the next session, we'll go beyond the core curriculum, and explore the advanced software used in specialised career pathways: structural analysis, automation, project management, sustainability, interior modelling and infrastructure.",
+   "cl": [
+    187.84,
+    188.94,
+    190.93,
+    195.06,
+    196.49,
+    197.48,
+    198.63,
+    199.84
+   ],
+   "end": 201.89
+  },
+  {
+   "sec": "V1-16",
+   "t": 202.33,
+   "text": "See you there.",
+   "cl": [
+    202.33
+   ],
+   "end": 203.15
+  }
+ ],
+ "V2_P1": [
+  {
+   "sec": "V2-01",
+   "t": 0,
+   "text": "Hello, and welcome back.",
+   "cl": [
+    0,
+    0.4
+   ],
+   "end": 1.51
+  },
+  {
+   "sec": "V2-01",
+   "t": 2.12,
+   "text": "In the previous session, we looked at the difference between traditional non-BIM software and the BIM tools in Novatr's core curriculum: Revit, Navisworks, Autodesk Construction Cloud and their supporting tools.",
+   "cl": [
+    2.12,
+    3.5,
+    9.83,
+    10.55,
+    11.57
+   ],
+   "end": 14.59
+  },
+  {
+   "sec": "V2-01",
+   "t": 15.15,
+   "text": "But the industry doesn't stop at modelling and coordination.",
+   "cl": [
+    15.15
+   ],
+   "end": 18.34
+  },
+  {
+   "sec": "V2-01",
+   "t": 18.9,
+   "text": "As you gain experience, you can move into specialised roles, like structural analysis, BIM automation, project management, interior modelling, infrastructure design, landscape modelling and sustainability.",
+   "cl": [
+    18.9,
+    20.38,
+    22.54,
+    24.13,
+    25.36,
+    26.64,
+    28,
+    29.44
+   ],
+   "end": 31.69
+  },
+  {
+   "sec": "V2-01",
+   "t": 32.27,
+   "text": "These roles need additional software and skills.",
+   "cl": [
+    32.27
+   ],
+   "end": 35.06
+  },
+  {
+   "sec": "V2-01",
+   "t": 35.62,
+   "text": "In this session, we'll explore the advanced software in Novatr's career pathways, where each tool is used, and which domain it belongs to.",
+   "cl": [
+    35.62,
+    36.59,
+    40.53,
+    41.9
+   ],
+   "end": 43.7
+  },
+  {
+   "sec": "V2-02",
+   "t": 44.29,
+   "text": "Let's begin with structural engineering.",
+   "cl": [
+    44.29
+   ],
+   "end": 46.24
+  },
+  {
+   "sec": "V2-02",
+   "t": 46.98,
+   "text": "Once a structural model is ready, it still has to be analysed and designed.",
+   "cl": [
+    46.98,
+    48.98
+   ],
+   "end": 51.31
+  },
+  {
+   "sec": "V2-02",
+   "t": 51.89,
+   "text": "ETABS is used for the analysis and design of building structures.",
+   "cl": [
+    51.89
+   ],
+   "end": 55.64
+  },
+  {
+   "sec": "V2-02",
+   "t": 56.18,
+   "text": "Structural engineers use it to analyse building frames, study structural behaviour, evaluate loads and responses, and support design decisions.",
+   "cl": [
+    56.18,
+    59.47,
+    61.27,
+    63.23
+   ],
+   "end": 65.01
+  },
+  {
+   "sec": "V2-02",
+   "t": 65.58,
+   "text": "For example, when designing a multi-storey building, engineers need to understand how the structure responds to different loads.",
+   "cl": [
+    65.58,
+    66.57,
+    68.84
+   ],
+   "end": 72.75
+  },
+  {
+   "sec": "V2-02",
+   "t": 73.25,
+   "text": "ETABS supports this analysis.",
+   "cl": [
+    73.25
+   ],
+   "end": 75.14
+  },
+  {
+   "sec": "V2-02",
+   "t": 75.81,
+   "text": "STAAD.Pro is another analysis and design tool, used for structural systems, steel and concrete design, and engineering calculations.",
+   "cl": [
+    75.81,
+    79.33,
+    81.13,
+    82.69
+   ],
+   "end": 84.53
+  },
+  {
+   "sec": "V2-02",
+   "t": 85.08,
+   "text": "Both belong to the Civil and Structural Engineering domain.",
+   "cl": [
+    85.08
+   ],
+   "end": 88.01
+  },
+  {
+   "sec": "V2-02",
+   "t": 88.64,
+   "text": "Traditionally, this work was done with tools like SAP2000 and spreadsheet-based hand calculations.",
+   "cl": [
+    88.64,
+    89.52
+   ],
+   "end": 94.96
+  },
+  {
+   "sec": "V2-03",
+   "t": 95.7,
+   "text": "Tekla is used for detailed structural modelling, especially reinforced concrete and steel.",
+   "cl": [
+    95.7,
+    98.6
+   ],
+   "end": 101.11
+  },
+  {
+   "sec": "V2-03",
+   "t": 101.7,
+   "text": "Engineers use it to create detailed 3D structural models, develop reinforcement and steel detailing, and generate fabrication-ready drawings and schedules.",
+   "cl": [
+    101.7,
+    105.39,
+    107.92
+   ],
+   "end": 111.14
+  },
+  {
+   "sec": "V2-03",
+   "t": 111.71,
+   "text": "Traditionally, much of this detailing was done in AutoCAD 2D drawings.",
+   "cl": [
+    111.71,
+    112.64
+   ],
+   "end": 115.94
+  },
+  {
+   "sec": "V2-03",
+   "t": 116.48,
+   "text": "Tekla brings a detailed, model-based approach.",
+   "cl": [
+    116.48,
+    117.89
+   ],
+   "end": 119.16
+  },
+  {
+   "sec": "V2-03",
+   "t": 119.64,
+   "text": "It belongs to the Civil and Structural Engineering domain.",
+   "cl": [
+    119.64
+   ],
+   "end": 122.39
+  },
+  {
+   "sec": "V2-04",
+   "t": 123.13,
+   "text": "Next is infrastructure design.",
+   "cl": [
+    123.13
+   ],
+   "end": 125
+  },
+  {
+   "sec": "V2-04",
+   "t": 125.55,
+   "text": "Civil 3D is an Autodesk tool used for roads and highways, alignments, corridors, infrastructure modelling, and site and terrain design.",
+   "cl": [
+    125.55,
+    129.82,
+    130.81,
+    131.72,
+    133.17
+   ],
+   "end": 134.62
+  },
+  {
+   "sec": "V2-04",
+   "t": 135.18,
+   "text": "You can think of it as horizontal BIM, for projects that spread across the land, like highways and tunnels.",
+   "cl": [
+    135.18,
+    137.31,
+    139.73
+   ],
+   "end": 141.3
+  },
+  {
+   "sec": "V2-04",
+   "t": 141.87,
+   "text": "For example, when designing a highway, engineers work with horizontal and vertical alignments, road corridors and terrain.",
+   "cl": [
+    141.87,
+    142.68,
+    144.38,
+    147.63
+   ],
+   "end": 149.23
+  },
+  {
+   "sec": "V2-04",
+   "t": 149.72,
+   "text": "Civil 3D supports all of this.",
+   "cl": [
+    149.72
+   ],
+   "end": 151.84
+  },
+  {
+   "sec": "V2-04",
+   "t": 152.4,
+   "text": "Traditionally, these plan and profile drawings were prepared in AutoCAD.",
+   "cl": [
+    152.4,
+    153.29
+   ],
+   "end": 156.38
+  },
+  {
+   "sec": "V2-04",
+   "t": 156.62,
+   "text": "Civil 3D belongs to the Civil Engineering and Infrastructure domain.",
+   "cl": [
+    156.62
+   ],
+   "end": 160.99
+  }
+ ],
+ "V2_P2": [
+  {
+   "sec": "V2-05",
+   "t": 0,
+   "text": "Now let's look at project planning and management.",
+   "cl": [
+    0
+   ],
+   "end": 2.5
+  },
+  {
+   "sec": "V2-05",
+   "t": 3.09,
+   "text": "Primavera is used to develop project schedules, track activities, monitor timelines and plan execution.",
+   "cl": [
+    3.09,
+    5.9,
+    7.18
+   ],
+   "end": 9.51
+  },
+  {
+   "sec": "V2-05",
+   "t": 9.93,
+   "text": "Bexel Manager extends this into model-based project management, with 4D and 5D BIM.",
+   "cl": [
+    9.93,
+    13.97
+   ],
+   "end": 15.77
+  },
+  {
+   "sec": "V2-05",
+   "t": 16.29,
+   "text": "4D connects the 3D model with time and the construction sequence.",
+   "cl": [
+    16.29
+   ],
+   "end": 20.27
+  },
+  {
+   "sec": "V2-05",
+   "t": 20.67,
+   "text": "5D connects the model with cost.",
+   "cl": [
+    20.67
+   ],
+   "end": 22.76
+  },
+  {
+   "sec": "V2-05",
+   "t": 23.17,
+   "text": "Together, they show a project manager how the work will progress over time, and how costs relate to each stage.",
+   "cl": [
+    23.17,
+    23.75,
+    27.56
+   ],
+   "end": 29.57
+  },
+  {
+   "sec": "V2-05",
+   "t": 30.01,
+   "text": "Traditionally, this was done with MS Project and Excel-based Gantt charts.",
+   "cl": [
+    30.01,
+    30.92
+   ],
+   "end": 34.3
+  },
+  {
+   "sec": "V2-05",
+   "t": 34.67,
+   "text": "These tools are relevant across Architecture, Civil and MEP project teams.",
+   "cl": [
+    34.67,
+    37.24
+   ],
+   "end": 39.08
+  },
+  {
+   "sec": "V2-06",
+   "t": 39.64,
+   "text": "Synchro is used for 4D construction simulation and planning.",
+   "cl": [
+    39.64
+   ],
+   "end": 43.26
+  },
+  {
+   "sec": "V2-06",
+   "t": 43.67,
+   "text": "It links the construction schedule to the 3D model, so the team can watch the building go up, step by step, before work starts on site.",
+   "cl": [
+    43.67,
+    46.96,
+    49.15,
+    49.84
+   ],
+   "end": 51.37
+  },
+  {
+   "sec": "V2-06",
+   "t": 51.8,
+   "text": "For example, if the fourth floor is being built today, the model shows exactly which elements are planned, and how much material they need.",
+   "cl": [
+    51.8,
+    52.7,
+    54.88,
+    57.73
+   ],
+   "end": 59.45
+  },
+  {
+   "sec": "V2-06",
+   "t": 59.88,
+   "text": "So instead of ordering ten thousand bags of cement up front, you order the five hundred you need today.",
+   "cl": [
+    59.88,
+    63.08
+   ],
+   "end": 65.3
+  },
+  {
+   "sec": "V2-06",
+   "t": 65.8,
+   "text": "Clashes in the sequence show up early, and everyone works from the same plan.",
+   "cl": [
+    65.8,
+    67.92
+   ],
+   "end": 69.98
+  },
+  {
+   "sec": "V2-07",
+   "t": 70.65,
+   "text": "Next is COBie, which stands for Construction Operations Building Information Exchange.",
+   "cl": [
+    70.65,
+    71.98
+   ],
+   "end": 75.83
+  },
+  {
+   "sec": "V2-07",
+   "t": 76.24,
+   "text": "It is a structured way to hand over asset information, like equipment details, asset IDs, locations and maintenance data, from construction to the operations and maintenance team.",
+   "cl": [
+    76.24,
+    79.77,
+    81.37,
+    82.01,
+    83.77
+   ],
+   "end": 86.97
+  },
+  {
+   "sec": "V2-07",
+   "t": 87.46,
+   "text": "Remember the ceiling light from the last session?",
+   "cl": [
+    87.46
+   ],
+   "end": 89.41
+  },
+  {
+   "sec": "V2-07",
+   "t": 89.87,
+   "text": "COBie is what makes that possible.",
+   "cl": [
+    89.87
+   ],
+   "end": 91.6
+  },
+  {
+   "sec": "V2-07",
+   "t": 92.09,
+   "text": "When the handover data is well structured, the facility manager can find the supplier, installation date and warranty in seconds, and running the building costs less.",
+   "cl": [
+    92.09,
+    94.49,
+    96.96,
+    99.75
+   ],
+   "end": 101.74
+  },
+  {
+   "sec": "V2-07",
+   "t": 102.15,
+   "text": "Traditionally, this information lived in manually maintained Excel asset registers.",
+   "cl": [
+    102.15,
+    102.99
+   ],
+   "end": 106.82
+  },
+  {
+   "sec": "V2-07",
+   "t": 107.25,
+   "text": "COBie is relevant to project management, facility management and sustainability.",
+   "cl": [
+    107.25,
+    109.49
+   ],
+   "end": 111.72
+  },
+  {
+   "sec": "V2-08",
+   "t": 112.43,
+   "text": "Let's now move to one of the fastest-growing areas in BIM: automation.",
+   "cl": [
+    112.43,
+    115.79
+   ],
+   "end": 116.45
+  },
+  {
+   "sec": "V2-08",
+   "t": 116.98,
+   "text": "Dynamo is a visual programming tool that works with Revit.",
+   "cl": [
+    116.98
+   ],
+   "end": 120.21
+  },
+  {
+   "sec": "V2-08",
+   "t": 120.63,
+   "text": "Instead of writing code, you connect nodes to automate repetitive modelling, generate parametric geometry, manage model data and automate documentation.",
+   "cl": [
+    120.63,
+    122.15,
+    125.06,
+    127.03
+   ],
+   "end": 129.8
+  },
+  {
+   "sec": "V2-08",
+   "t": 130.23,
+   "text": "For example, numbering every door in a large building by hand, room by room and level by level, can take three or four days.",
+   "cl": [
+    130.23,
+    131.12,
+    134.37,
+    136.4
+   ],
+   "end": 138.19
+  },
+  {
+   "sec": "V2-08",
+   "t": 138.61,
+   "text": "With a single Dynamo script, it takes about five minutes.",
+   "cl": [
+    138.61,
+    140.32
+   ],
+   "end": 141.8
+  },
+  {
+   "sec": "V2-08",
+   "t": 142.24,
+   "text": "Dynamo is relevant across Architecture, Civil and MEP.",
+   "cl": [
+    142.24,
+    144.73
+   ],
+   "end": 145.9
+  },
+  {
+   "sec": "V2-08",
+   "t": 146.31,
+   "text": "Traditionally, similar work was done with Grasshopper for Rhino, or Excel macros.",
+   "cl": [
+    146.31,
+    147.22,
+    150.1
+   ],
+   "end": 151.01
+  },
+  {
+   "sec": "V2-09",
+   "t": 151.63,
+   "text": "pyRevit is a Python-based extension for Revit.",
+   "cl": [
+    151.63
+   ],
+   "end": 154.37
+  },
+  {
+   "sec": "V2-09",
+   "t": 154.55,
+   "text": "It lets BIM professionals build their own custom tools and automate routine tasks, like model checks or documentation.",
+   "cl": [
+    154.55,
+    159.31
+   ],
+   "end": 161.38
+  },
+  {
+   "sec": "V2-09",
+   "t": 161.88,
+   "text": "It is part of the BIM Automation career pathway.",
+   "cl": [
+    161.88
+   ],
+   "end": 164.4
+  },
+  {
+   "sec": "V2-09",
+   "t": 164.94,
+   "text": "Claude AI for Revit, introduced through an automation masterclass, brings AI-assisted workflows inside Revit.",
+   "cl": [
+    164.94,
+    166.54,
+    169.27
+   ],
+   "end": 171.72
+  },
+  {
+   "sec": "V2-09",
+   "t": 172.19,
+   "text": "For example, you can ask it in plain language to rename a set of sheets, or to check drawings for overlapping text.",
+   "cl": [
+    172.19,
+    172.89,
+    176.13
+   ],
+   "end": 178.59
+  },
+  {
+   "sec": "V2-09",
+   "t": 179.09,
+   "text": "And Speckle is a web platform for exchanging model data between different design and engineering tools, without relying on manual DWG, PDF and Excel exports.",
+   "cl": [
+    179.09,
+    185.89,
+    187.85
+   ],
+   "end": 189.26
+  },
+  {
+   "sec": "V2-09",
+   "t": 189.48,
+   "text": "It is relevant across Architecture, Civil and MEP.",
+   "cl": [
+    189.48,
+    191.87
+   ],
+   "end": 193.15
+  }
+ ],
+ "V2_P3": [
+  {
+   "sec": "V2-10",
+   "t": 0,
+   "text": "Now, software for architects and interior designers.",
+   "cl": [
+    0,
+    0.59
+   ],
+   "end": 3.23
+  },
+  {
+   "sec": "V2-10",
+   "t": 3.8,
+   "text": "Enscape is used for real-time rendering inside Revit.",
+   "cl": [
+    3.8
+   ],
+   "end": 6.98
+  },
+  {
+   "sec": "V2-10",
+   "t": 7.39,
+   "text": "It lets you view and present your models in realistic environments, for interior visualisation, presentations, walkthroughs and design reviews.",
+   "cl": [
+    7.39,
+    11.18,
+    13.03,
+    14.03
+   ],
+   "end": 15.83
+  },
+  {
+   "sec": "V2-10",
+   "t": 16.29,
+   "text": "Every change you make in the model shows up instantly.",
+   "cl": [
+    16.29
+   ],
+   "end": 19.07
+  },
+  {
+   "sec": "V2-10",
+   "t": 19.66,
+   "text": "AgaCAD provides specialised tools that support Revit-based modelling and productivity.",
+   "cl": [
+    19.66
+   ],
+   "end": 24.34
+  },
+  {
+   "sec": "V2-10",
+   "t": 24.83,
+   "text": "Together, Enscape and AgaCAD make up the Interior Modelling career pathway.",
+   "cl": [
+    24.83,
+    25.4
+   ],
+   "end": 29.31
+  },
+  {
+   "sec": "V2-10",
+   "t": 29.73,
+   "text": "Traditionally, this work relied on SketchUp, V-Ray and 3ds Max.",
+   "cl": [
+    29.73,
+    30.81,
+    32.81
+   ],
+   "end": 34.22
+  },
+  {
+   "sec": "V2-10",
+   "t": 34.8,
+   "text": "Environment is a Revit add-in for landscape design, used to model planting and site elements.",
+   "cl": [
+    34.8,
+    37.81
+   ],
+   "end": 40.26
+  },
+  {
+   "sec": "V2-10",
+   "t": 40.67,
+   "text": "Earlier, this was done with AutoCAD site plans and Photoshop planting presentations.",
+   "cl": [
+    40.67,
+    41.13
+   ],
+   "end": 45.36
+  },
+  {
+   "sec": "V2-10",
+   "t": 45.8,
+   "text": "All three tools belong to the Architecture domain.",
+   "cl": [
+    45.8
+   ],
+   "end": 48.3
+  },
+  {
+   "sec": "V2-11",
+   "t": 48.85,
+   "text": "Let's look at emerging tools for early-stage design and AI-assisted workflows, starting with Autodesk Forma.",
+   "cl": [
+    48.85,
+    53.51
+   ],
+   "end": 55.33
+  },
+  {
+   "sec": "V2-11",
+   "t": 55.9,
+   "text": "Forma is a cloud platform for early-stage planning and environmental analysis.",
+   "cl": [
+    55.9
+   ],
+   "end": 60.5
+  },
+  {
+   "sec": "V2-11",
+   "t": 60.87,
+   "text": "It supports site planning, conceptual design, massing studies, and analysis of sun, wind and noise.",
+   "cl": [
+    60.87,
+    62.55,
+    63.77,
+    64.99,
+    66.38
+   ],
+   "end": 67.46
+  },
+  {
+   "sec": "V2-11",
+   "t": 67.86,
+   "text": "For example, an architect can compare several massing options and check their environmental impact, before detailed modelling begins, when changes are still cheap.",
+   "cl": [
+    67.86,
+    68.54,
+    73.56,
+    75.53
+   ],
+   "end": 77.08
+  },
+  {
+   "sec": "V2-11",
+   "t": 77.53,
+   "text": "The chosen design then carries straight into Revit.",
+   "cl": [
+    77.53
+   ],
+   "end": 80.26
+  },
+  {
+   "sec": "V2-11",
+   "t": 80.84,
+   "text": "Alongside Forma, the AI and visualisation pathways introduce xFigura, ChatGPT and Midjourney.",
+   "cl": [
+    80.84,
+    82.04,
+    85.89
+   ],
+   "end": 87.62
+  },
+  {
+   "sec": "V2-11",
+   "t": 88.08,
+   "text": "They help architects and interior designers explore design concepts and presentation directions using AI-generated visuals, where earlier this meant manual Photoshop collages and separate rendering work.",
+   "cl": [
+    88.08,
+    95.42
+   ],
+   "end": 100.09
+  },
+  {
+   "sec": "V2-11",
+   "t": 100.6,
+   "text": "Forma is relevant to Architecture and Civil pathways, including AI, sustainability, infrastructure and landscape.",
+   "cl": [
+    100.6,
+    104.23,
+    105.11,
+    106.24
+   ],
+   "end": 107.94
+  },
+  {
+   "sec": "V2-11",
+   "t": 108.41,
+   "text": "The AI tools belong mainly to the Architecture domain.",
+   "cl": [
+    108.41
+   ],
+   "end": 111.29
+  },
+  {
+   "sec": "V2-12",
+   "t": 111.79,
+   "text": "Let's quickly map these tools to domains.",
+   "cl": [
+    111.79
+   ],
+   "end": 113.94
+  },
+  {
+   "sec": "V2-12",
+   "t": 114.43,
+   "text": "Architecture professionals can explore Forma for early-stage design, Enscape and AgaCAD for interiors and visualisation, Environment for landscape, xFigura, ChatGPT and Midjourney for AI-assisted visuals, and Dynamo and pyRevit for automation.",
+   "cl": [
+    114.43,
+    118.75,
+    121.97,
+    123.92,
+    124.53,
+    128.04
+   ],
+   "end": 130.84
+  },
+  {
+   "sec": "V2-12",
+   "t": 131.39,
+   "text": "Civil and Structural professionals can explore ETABS, STAAD.Pro, Tekla, Civil 3D, Forma and Dynamo.",
+   "cl": [
+    131.39,
+    135.18,
+    135.84,
+    136.55,
+    137.68
+   ],
+   "end": 138.9
+  },
+  {
+   "sec": "V2-12",
+   "t": 139.48,
+   "text": "MEP professionals continue with Revit, Navisworks and ACC, and for advanced workflows can explore Dynamo, pyRevit, Primavera, Synchro, Bexel Manager and Speckle.",
+   "cl": [
+    139.48,
+    142.33,
+    143.91,
+    146.84,
+    147.68,
+    148.57,
+    149.45
+   ],
+   "end": 151.08
+  },
+  {
+   "sec": "V2-12",
+   "t": 151.53,
+   "text": "There isn't a separate MEP-only advanced pathway.",
+   "cl": [
+    151.53
+   ],
+   "end": 154.56
+  },
+  {
+   "sec": "V2-12",
+   "t": 154.77,
+   "text": "These tools come through the shared, all-domain workflows.",
+   "cl": [
+    154.77,
+    156.82
+   ],
+   "end": 158.05
+  },
+  {
+   "sec": "V2-13",
+   "t": 158.63,
+   "text": "Before we close, let's connect these tools to the dimensions of BIM.",
+   "cl": [
+    158.63,
+    159.51
+   ],
+   "end": 162.29
+  },
+  {
+   "sec": "V2-13",
+   "t": 162.49,
+   "text": "3D is the model itself, built mainly in Revit.",
+   "cl": [
+    162.49,
+    164.52
+   ],
+   "end": 165.99
+  },
+  {
+   "sec": "V2-13",
+   "t": 166.26,
+   "text": "4D adds time, with tools like Navisworks, Synchro and Bexel Manager simulating the construction sequence.",
+   "cl": [
+    166.26,
+    167.9,
+    169.5
+   ],
+   "end": 173.34
+  },
+  {
+   "sec": "V2-13",
+   "t": 173.58,
+   "text": "5D adds cost, through Revit schedules, BOQs and Bexel Manager.",
+   "cl": [
+    173.58,
+    174.75,
+    176.38
+   ],
+   "end": 178.41
+  },
+  {
+   "sec": "V2-13",
+   "t": 178.71,
+   "text": "And 6D adds asset information, where COBie supports a structured handover for operations and maintenance.",
+   "cl": [
+    178.71,
+    180.74
+   ],
+   "end": 185.23
+  },
+  {
+   "sec": "V2-13",
+   "t": 185.52,
+   "text": "These dimensions are simply different ways of using the same BIM information across a project's life cycle.",
+   "cl": [
+    185.52
+   ],
+   "end": 191.52
+  },
+  {
+   "sec": "V2-14",
+   "t": 191.78,
+   "text": "To summarise.",
+   "cl": [
+    191.78
+   ],
+   "end": 192.56
+  },
+  {
+   "sec": "V2-14",
+   "t": 192.81,
+   "text": "The core curriculum builds your foundation in modelling, documentation, coordination and collaboration.",
+   "cl": [
+    192.81,
+    196.03,
+    196.91
+   ],
+   "end": 198.79
+  },
+  {
+   "sec": "V2-14",
+   "t": 199.05,
+   "text": "The advanced pathways add specialised tools that move you toward focused roles, in structural engineering, infrastructure, project management, automation, interior modelling or sustainability.",
+   "cl": [
+    199.05,
+    203.68,
+    205.27,
+    206.39,
+    207.56,
+    208.28
+   ],
+   "end": 210.64
+  },
+  {
+   "sec": "V2-14",
+   "t": 210.94,
+   "text": "The goal isn't just to learn many software applications.",
+   "cl": [
+    210.94
+   ],
+   "end": 213.97
+  },
+  {
+   "sec": "V2-14",
+   "t": 214.1,
+   "text": "It's to understand where each tool fits in a project, what problem it solves, and how it makes construction more efficient, coordinated and data-driven.",
+   "cl": [
+    214.1,
+    217.65,
+    218.99,
+    221.66
+   ],
+   "end": 223.41
+  },
+  {
+   "sec": "V2-14",
+   "t": 223.73,
+   "text": "That is the real value of BIM, and why these skills matter more and more for architects, civil and MEP engineers.",
+   "cl": [
+    223.73,
+    225.5,
+    229.13
+   ],
+   "end": 230.92
+  },
+  {
+   "sec": "V2-14",
+   "t": 231.31,
+   "text": "Thank you for watching.",
+   "cl": [
+    231.31
+   ],
+   "end": 232.36
+  }
+ ]
+}

@@ -7,7 +7,7 @@ const picks={};for(const l of fs.readFileSync(W+'picks.tsv','utf8').trim().split
 const probe={};const miss=[];
 const out={};
 for(const V of ['V1','V2']){const m=require(B+'map_'+V+'.json');const fr=frames.filter(f=>f.v===V).sort((a,b)=>a.t-b.t);
- const vo=[1,2,3].map(i=>'D:/AEC-Video/VO final/vid'+V[1]+'/vid'+V[1]+'_part'+i+'.mp3');
+ const vo=[1,2,3].map(i=>'D:/AEC-Video/VO final/vid'+V[1]+'/vid'+V[1]+'_part'+i).map(f=>fs.existsSync(f+' (novatr fixed).wav')?f+' (novatr fixed).wav':f+'.mp3');
  const res=m.res.map(r=>{const id=r.name.split(' · ')[0];const f=fr.find(x=>x.name.split(' · ')[0]===id);
   for(const L of r.L){if(L.k!=='video')continue;const k=ALIAS[L.key]||L.key;const p=picks[k];if(!p){miss.push(V+' '+id+' '+L.key);continue;}
    L.file=p.file;L.in=p.in;L.out=p.out;const x=EXT[id+'|'+L.key];if(x){L.in=x.in;L.out=x.out;L.loop=!!x.loop;}}

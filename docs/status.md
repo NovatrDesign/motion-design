@@ -2,6 +2,9 @@
 
 Newest first. Update after every piece of work.
 
+## 22 Dec 2026: AE round 7: Novatr's pronunciation and late or early frames
+- All 7 "Novatr's" in the voiceover replaced with the corrected recording. 10 frames moved to match the voiceover: V1_37 to V1_41, V2_06 to V2_08, V2_30 and V2_31. Backup: `sales training vid_v2 (before round 7).aep`.
+
 ## 22 Dec 2026: AE round 6: no single words on the last line
 - 39 texts in 25 frames fixed in Figma (`1499:3025`, `1499:3026`) and in After Effects. The left gradient is longer on V2_07, V1_18 and V2_22 for readability. Backup: `sales training vid_v2 (before round 6).aep`.
 
