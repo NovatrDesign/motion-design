@@ -2,6 +2,9 @@
 
 Newest first. Update after every piece of work.
 
+## 22 Dec 2026: AE round 4: grey shadow on grey tiles, fade to white before outro
+- Grey (traditional) tiles now lift with a plain grey shadow instead of the purple glow. The end of each video fades to white and then up into the outro slate. Backup: `sales training vid_v2 (before round 4).aep`.
+
 ## 22 Dec 2026: AE round 3: card highlights, no frozen clips, outro
 - Cards and steps lift and glow subtly as the VO names them (18 frames). Clips that froze now play on in the same shot (checked by eye), and 5 loop with soft dissolves. The NOVATR outro is added to both videos with a fade.
 - Before the rebuild the old project was backed up as `sales training vid_v2 (before round 3).aep`. Details in `after-effects/README.md`. Waiting for feedback.

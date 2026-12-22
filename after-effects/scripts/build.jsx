@@ -23,7 +23,9 @@ var HL_LIFT = 8;          // card highlight: px lift
 var HL_SCALE = 102;       // card highlight: scale %
 var HL_GLOW = 30;         // card highlight: glow opacity %
 var HL_T = 0.45;          // card highlight: ease time (s)
-var OUTRO_XF = 0.6;       // fade into the outro (s)
+var OUTRO_XF = 0.5;       // main video fades to white over this (s)
+var WHITE_HOLD = 0.15;    // pure white before the outro (s)
+var OUTRO_IN = 0.5;       // outro fades up from white (s)
 
 // ---- project ----
 var p = app.project;
@@ -181,7 +183,7 @@ function imgLayer(comp, e) {
 }
 
 // ---- card highlight: lift + slight scale + soft glow while the VO talks about it ----
-function highlight(cards, cues, frameT, D, readyT) {
+function highlight(cards, cues, frameT, D, readyT, greys) {
     var prev = -1, times = [];
     for (var i = 0; i < cards.length && i < cues.length; i++) {
         var c = Math.max(cues[i] - frameT, readyT[i] + 0.15, prev + HL_T + 0.15);
@@ -194,10 +196,20 @@ function highlight(cards, cues, frameT, D, readyT) {
         var pos = tr.property("ADBE Position"), sc = tr.property("ADBE Scale");
         var p0 = pos.valueAtTime(up, false);
         var g = L.property("ADBE Effect Parade").addProperty("ADBE Drop Shadow");
-        g.name = "highlight glow";
-        g.property("ADBE Drop Shadow-0001").setValue([0.482, 0.361, 0.980]);
-        g.property("ADBE Drop Shadow-0004").setValue(0);
-        g.property("ADBE Drop Shadow-0005").setValue(36);
+        var grey = greys && greys[j];
+        var gMax = grey ? 22 : HL_GLOW;
+        if (grey) {   // grey tiles: neutral lift shadow only, no purple
+            g.name = "highlight shadow (grey)";
+            g.property("ADBE Drop Shadow-0001").setValue([0.10, 0.12, 0.16]);
+            g.property("ADBE Drop Shadow-0003").setValue(180);
+            g.property("ADBE Drop Shadow-0004").setValue(6);
+            g.property("ADBE Drop Shadow-0005").setValue(24);
+        } else {
+            g.name = "highlight glow";
+            g.property("ADBE Drop Shadow-0001").setValue([0.482, 0.361, 0.980]);
+            g.property("ADBE Drop Shadow-0004").setValue(0);
+            g.property("ADBE Drop Shadow-0005").setValue(36);
+        }
         var go = g.property("ADBE Drop Shadow-0002");
         var keys = [[up, 0], [up + HL_T, 1]];
         if (down !== null) keys.push([down, 1], [down + HL_T, 0]);
@@ -205,7 +217,7 @@ function highlight(cards, cues, frameT, D, readyT) {
             var a = keys[k][1];
             pos.setValueAtTime(keys[k][0], [p0[0], p0[1] - HL_LIFT * a]);
             sc.setValueAtTime(keys[k][0], [100 + (HL_SCALE - 100) * a, 100 + (HL_SCALE - 100) * a]);
-            go.setValueAtTime(keys[k][0], HL_GLOW * 2.55 * a);
+            go.setValueAtTime(keys[k][0], gMax * 2.55 * a);
         }
         for (var n = 1; n <= pos.numKeys; n++) if (pos.keyTime(n) >= up - 0.001) {
             var e1 = [new KeyframeEase(0, 70)]; pos.setTemporalEaseAtKey(n, e1, e1);
@@ -257,7 +269,7 @@ function buildFrame(fr, D, gfxFold, bgItem) {
     if (fr.cues && cards.length) {
         var ready = [];
         for (var c2 = 0; c2 < cards.length; c2++) for (var g2 = 0; g2 < groups.length; g2++) if (groups[g2].unit === cards[c2]) ready.push(groups[g2].ready);
-        highlight(cards, fr.cues, fr.t, D, ready);
+        highlight(cards, fr.cues, fr.t, D, ready, fr.greys);
     }
     return comp;
 }
@@ -274,7 +286,8 @@ for (var V in DATA) {
     // VO
     var vo = [], total = 0;
     for (var a = 0; a < d.vo.length; a++) { var it = imp(d.vo[a], fAudio); vo.push(it); total += d.voDur[a]; }
-    var main = p.items.addComp(names[V] + " · Main", W, H, 1, total + outroItem.duration, FPS);
+    var outroAt = total + OUTRO_XF + WHITE_HOLD;
+    var main = p.items.addComp(names[V] + " · Main", W, H, 1, outroAt + outroItem.duration, FPS);
     main.parentFolder = fMain;
     var frs = d.frames;
     for (var i = 0; i < frs.length; i++) {
@@ -296,9 +309,14 @@ for (var V in DATA) {
         var al = main.layers.add(vo[b]); al.startTime = at; al.outPoint = at + d.voDur[b]; al.name = "VO part " + (b + 1); at += d.voDur[b];
         al.moveToEnd();
     }
-    var ol = main.layers.add(outroItem); ol.name = "Outro"; ol.startTime = total;
+    // end: main video fades to white, short white hold, outro fades up from white
+    var wh = main.layers.addSolid([1, 1, 1], "Fade to white", W, H, 1, main.duration - total);
+    wh.startTime = total;
+    var wo = wh.property("ADBE Transform Group").property("ADBE Opacity");
+    wo.setValueAtTime(total, 0); wo.setValueAtTime(total + OUTRO_XF, 100); easeKeys(wo, 40, 70);
+    var ol = main.layers.add(outroItem); ol.name = "Outro"; ol.startTime = outroAt;
     var oo = ol.property("ADBE Transform Group").property("ADBE Opacity");
-    oo.setValueAtTime(total, 0); oo.setValueAtTime(total + OUTRO_XF, 100); easeKeys(oo, 60, 60);
+    oo.setValueAtTime(outroAt, 0); oo.setValueAtTime(outroAt + OUTRO_IN, 100); easeKeys(oo, 40, 70);
     var sw2 = outroItem.width, sc2 = Math.max(W / sw2, H / outroItem.height) * 100; ol.property("ADBE Transform Group").property("ADBE Scale").setValue([sc2, sc2]);
     fFrames = oldFrames;
     log(V + " total " + total.toFixed(2) + "s");
