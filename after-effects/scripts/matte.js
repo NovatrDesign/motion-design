@@ -1,6 +1,7 @@
 const cp=require('child_process'),fs=require('fs');
+const PAT=new RegExp(process.argv[2]||"^[VR]\\d_\\d\\.png$"); // optional sheet filter
 const N=4000*4000;
-for(const f of fs.readdirSync('atlas').filter(f=>/^V\d_\d\.png$/.test(f))){
+for(const f of fs.readdirSync('atlas').filter(f=>PAT.test(f))){
  const rd=p=>cp.execFileSync('ffmpeg',['-loglevel','error','-i',p,'-f','rawvideo','-pix_fmt','rgba','-'],{maxBuffer:1<<27});
  const D=rd('atlas/'+f),W=rd('atlas/W_'+f),O=Buffer.alloc(N*4);
  for(let i=0;i<N*4;i+=4){

@@ -2,6 +2,9 @@
 
 Newest first. Update after every piece of work.
 
+## 22 Dec 2026: AE round 6: no single words on the last line
+- 39 texts in 25 frames fixed in Figma (`1499:3025`, `1499:3026`) and in After Effects. The left gradient is longer on V2_07, V1_18 and V2_22 for readability. Backup: `sales training vid_v2 (before round 6).aep`.
+
 ## 22 Dec 2026: AE round 5: clip text hidden on V1_05
 - The AutoCAD clip's left-panel menu text is covered with a patch in the panel's own navy, so it no longer clashes with the overlay. Backup: `sales training vid_v2 (before round 5).aep`.
 

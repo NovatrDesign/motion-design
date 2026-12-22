@@ -38,3 +38,10 @@ Project: `D:\AEC-Video\AfterFX\sales training vid_v2.aep` (kept on the PC, not i
 
 ## Round 5
 - **V1_05 AutoCAD:** the clip's own menu text in its left panel (Units, Walls, Doors & Windows…) clashed with our overlay text. It's now hidden under a "clip text cover" solid in the panel's exact colour (RGB 15,33,61, sampled from the clip), so it blends into the panel. The cover runs from x 0 to 485, stays inside the panel edge for the whole 4% push-in, and sits under the gradient overlays. It's set in `data/covers.json`, so any other clip can get one the same way.
+
+## Round 6
+- **No single word left alone on the last line.** 39 texts in 25 frames were fixed in Figma (sections `1499:3025` and `1499:3026`), re-exported and rebuilt. Text that fits now sits on one line, and the block around it was re-centred. Text in narrow cards now breaks with at least two words on the last line.
+- **Font size changes:** V2_05 and V2_17 intro lines 46 to 40 px, V1_34 step titles 34 to 30 px.
+- **Exception:** "Cross-domain collaboration" (V1_38) is only two words and too wide for its card, so it stays on two lines.
+- **Longer gradient** on V2_07, V1_18 and V2_22, so the longer lines stay readable (`data/scrims.json`, After Effects only).
+- `scripts/patch_layers.js` swaps re-exported layers into the maps, so only the changed frames need exporting.

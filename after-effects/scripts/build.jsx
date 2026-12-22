@@ -255,6 +255,12 @@ function buildFrame(fr, D, gfxFold, bgItem) {
             continue;
         }
         var L = imgLayer(comp, e);
+        // stretch the left gradient's fade to the right where a one-line text runs longer
+        if (e.k === "scrim" && /left/.test(e.n) && fr.scrimX > 1) {
+            var st = L.property("ADBE Transform Group"), sp = st.property("ADBE Position").value;
+            st.property("ADBE Scale").setValue([100 * fr.scrimX, 100]);
+            st.property("ADBE Position").setValue([sp[0] + (L.source.width / 2) * (fr.scrimX - 1), sp[1]]);
+        }
         if ((e.k === "sscrim" || e.k === "source") && cur) { cur.members.push(L); continue; }
         cur = null;
         if (e.k === "unit") { units.push(L); groups.push({ unit: L }); if (/^(card|step) · /.test(e.n)) cards.push(L); }
