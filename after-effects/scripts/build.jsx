@@ -17,10 +17,17 @@ var STAGGER = 0.12;       // gap between unit entrances
 var RISE = 36;            // px the units rise while fading in
 var MIN_RATE = 0.6;       // slowest clip playback speed
 var PUSH = 1.04;          // slow push-in on full-screen clips
+var LOOP_RATE = 0.85;     // playback speed inside looping clips
+var LOOP_XF = 0.8;        // cross-dissolve at each loop point (s)
+var HL_LIFT = 8;          // card highlight: px lift
+var HL_SCALE = 102;       // card highlight: scale %
+var HL_GLOW = 30;         // card highlight: glow opacity %
+var HL_T = 0.45;          // card highlight: ease time (s)
+var OUTRO_XF = 0.6;       // fade into the outro (s)
 
 // ---- project ----
 var p = app.project;
-if (p && p.file && p.file.name !== "probe.aep" && p.dirty) { log("ABORT: open project has unsaved changes: " + p.file.fsName); LOG.close(); return; }
+if (p && p.file && p.file.name !== "probe.aep" && p.file.name !== "sales%20training%20vid_v2.aep" && p.file.name !== "sales training vid_v2.aep" && p.dirty) { log("ABORT: open project has unsaved changes: " + p.file.fsName); LOG.close(); return; }
 if (p) p.close(CloseOptions.DO_NOT_SAVE_CHANGES);
 app.newProject();
 p = app.project;
@@ -104,9 +111,35 @@ function rectLayer(comp, v, name, opts) {
     return sl;
 }
 
+// ---- looping clip: a precomp that replays the window with soft cross-dissolves ----
+var fLoops = null;
+function loopComp(v, D) {
+    var src = imp(v.file, fClips);
+    if (!fLoops) fLoops = folder("Clip loops", fClips);
+    var c = p.items.addComp("loop · " + v.key, src.width, src.height, 1, D, FPS);
+    c.parentFolder = fLoops;
+    var win = v.out - v["in"], seg = win / LOOP_RATE, k = 0;
+    for (var st = 0; st < D; st += seg - LOOP_XF, k++) {
+        var L = c.layers.add(src);
+        if (L.hasAudio) L.audioEnabled = false;
+        L.startTime = st;
+        L.timeRemapEnabled = true;
+        var trm = L.property("ADBE Time Remapping");
+        trm.setValueAtKey(1, v["in"]);
+        trm.setValueAtTime(st + seg, v.out);
+        for (var kk = trm.numKeys; kk >= 1; kk--) if (trm.keyTime(kk) > st + seg + 0.001) trm.removeKey(kk);
+        L.inPoint = st; L.outPoint = Math.min(D, st + seg);
+        if (k > 0) {
+            var op = L.property("ADBE Transform Group").property("ADBE Opacity");
+            op.setValueAtTime(st, 0); op.setValueAtTime(st + LOOP_XF, 100); easeKeys(op, 50, 50);
+        }
+    }
+    return c;
+}
+
 // ---- clip layer ----
 function clipLayer(comp, v, D) {
-    var item = imp(v.file, fClips);
+    var item = v.loop ? loopComp(v, D) : imp(v.file, fClips);
     var L = comp.layers.add(item);
     L.name = v.key;
     if (L.hasAudio) L.audioEnabled = false;
@@ -126,7 +159,8 @@ function clipLayer(comp, v, D) {
         var m = L.property("ADBE Mask Parade").addProperty("ADBE Mask Atom");
         m.property("ADBE Mask Shape").setValue(rrShape(x0, y0, x0 + vw, y0 + vh, v.r / f));
     }
-    // time remap: play the picked window, never slower than MIN_RATE, then hold
+    if (v.loop) { L.outPoint = D; return L; }
+    // time remap: play the picked window, never slower than MIN_RATE
     L.timeRemapEnabled = true;
     var trm = L.property("ADBE Time Remapping");
     var win = v.out - v.in, rate = Math.max(MIN_RATE, Math.min(1, win / D));
@@ -146,12 +180,47 @@ function imgLayer(comp, e) {
     return L;
 }
 
+// ---- card highlight: lift + slight scale + soft glow while the VO talks about it ----
+function highlight(cards, cues, frameT, D, readyT) {
+    var prev = -1, times = [];
+    for (var i = 0; i < cards.length && i < cues.length; i++) {
+        var c = Math.max(cues[i] - frameT, readyT[i] + 0.15, prev + HL_T + 0.15);
+        times.push(c); prev = c;
+    }
+    for (var j = 0; j < times.length; j++) {
+        var L = cards[j], up = times[j], down = (j + 1 < times.length) ? times[j + 1] : null;
+        if (up + HL_T > D - 0.1) continue;
+        var tr = L.property("ADBE Transform Group");
+        var pos = tr.property("ADBE Position"), sc = tr.property("ADBE Scale");
+        var p0 = pos.valueAtTime(up, false);
+        var g = L.property("ADBE Effect Parade").addProperty("ADBE Drop Shadow");
+        g.name = "highlight glow";
+        g.property("ADBE Drop Shadow-0001").setValue([0.482, 0.361, 0.980]);
+        g.property("ADBE Drop Shadow-0004").setValue(0);
+        g.property("ADBE Drop Shadow-0005").setValue(36);
+        var go = g.property("ADBE Drop Shadow-0002");
+        var keys = [[up, 0], [up + HL_T, 1]];
+        if (down !== null) keys.push([down, 1], [down + HL_T, 0]);
+        for (var k = 0; k < keys.length; k++) {
+            var a = keys[k][1];
+            pos.setValueAtTime(keys[k][0], [p0[0], p0[1] - HL_LIFT * a]);
+            sc.setValueAtTime(keys[k][0], [100 + (HL_SCALE - 100) * a, 100 + (HL_SCALE - 100) * a]);
+            go.setValueAtTime(keys[k][0], HL_GLOW * 2.55 * a);
+        }
+        for (var n = 1; n <= pos.numKeys; n++) if (pos.keyTime(n) >= up - 0.001) {
+            var e1 = [new KeyframeEase(0, 70)]; pos.setTemporalEaseAtKey(n, e1, e1);
+        }
+        for (var n2 = 1; n2 <= sc.numKeys; n2++) { var e3 = [new KeyframeEase(0, 70), new KeyframeEase(0, 70), new KeyframeEase(0, 70)]; sc.setTemporalEaseAtKey(n2, e3, e3); }
+        easeKeys(go, 70, 70);
+    }
+}
+
 // ---- build one frame comp ----
 function buildFrame(fr, D, gfxFold, bgItem) {
     var comp = p.items.addComp(fr.name.replace(/ · S · [0-9:.]+ · /, " · "), W, H, 1, D, FPS);
     comp.parentFolder = fFrames;
     if (!fr.full) { var bg = comp.layers.add(bgItem); bg.name = "background"; bg.moveToEnd(); }
-    var units = [], groups = [], cur = null;
+    var units = [], groups = [], cur = null, cards = [];
     for (var i = 0; i < fr.L.length; i++) {
         var e = fr.L[i]; e._fold = gfxFold;
         if (e.k === "video") {
@@ -167,7 +236,7 @@ function buildFrame(fr, D, gfxFold, bgItem) {
         var L = imgLayer(comp, e);
         if ((e.k === "sscrim" || e.k === "source") && cur) { cur.members.push(L); continue; }
         cur = null;
-        if (e.k === "unit") { units.push(L); groups.push({ unit: L }); }
+        if (e.k === "unit") { units.push(L); groups.push({ unit: L }); if (/^(card|step) · /.test(e.n)) cards.push(L); }
         // scrim / source / logo on full frames stay still
     }
     // layers were added bottom-up order reversed: fix stacking so L order = bottom -> top
@@ -182,7 +251,13 @@ function buildFrame(fr, D, gfxFold, bgItem) {
             for (var m = 0; m < G.members.length; m++) G.members[m].parent = nl;
             enter(G.members, t, nl);
         }
+        if (G.unit) G.ready = t + IN_DUR;
         t += STAGGER;
+    }
+    if (fr.cues && cards.length) {
+        var ready = [];
+        for (var c2 = 0; c2 < cards.length; c2++) for (var g2 = 0; g2 < groups.length; g2++) if (groups[g2].unit === cards[c2]) ready.push(groups[g2].ready);
+        highlight(cards, fr.cues, fr.t, D, ready);
     }
     return comp;
 }
@@ -190,20 +265,22 @@ function buildFrame(fr, D, gfxFold, bgItem) {
 // ---- videos ----
 var bgItem = imp(ROOT + "build/atlas/bg.png", fGfx);
 var names = { V1: "Video 1", V2: "Video 2" };
+var outroItem = imp(DATA.outro, fClips);
 for (var V in DATA) {
+    if (V === "outro") continue;
     var d = DATA[V];
     var gf = folder(names[V], fGfx), ff = folder(names[V], fFrames);
     var oldFrames = fFrames; fFrames = ff;
     // VO
     var vo = [], total = 0;
     for (var a = 0; a < d.vo.length; a++) { var it = imp(d.vo[a], fAudio); vo.push(it); total += d.voDur[a]; }
-    var main = p.items.addComp(names[V] + " · Main", W, H, 1, total, FPS);
+    var main = p.items.addComp(names[V] + " · Main", W, H, 1, total + outroItem.duration, FPS);
     main.parentFolder = fMain;
     var frs = d.frames;
     for (var i = 0; i < frs.length; i++) {
         var t0 = frs[i].t, t1 = (i + 1 < frs.length) ? frs[i + 1].t : total;
         var last = (i + 1 === frs.length);
-        var D = (t1 - t0) + (last ? 0 : XFADE);
+        var D = (t1 - t0) + (last ? OUTRO_XF : XFADE);
         var fc = buildFrame(frs[i], D, gf, bgItem);
         var lay = main.layers.add(fc);
         lay.startTime = t0;
@@ -219,6 +296,10 @@ for (var V in DATA) {
         var al = main.layers.add(vo[b]); al.startTime = at; al.outPoint = at + d.voDur[b]; al.name = "VO part " + (b + 1); at += d.voDur[b];
         al.moveToEnd();
     }
+    var ol = main.layers.add(outroItem); ol.name = "Outro"; ol.startTime = total;
+    var oo = ol.property("ADBE Transform Group").property("ADBE Opacity");
+    oo.setValueAtTime(total, 0); oo.setValueAtTime(total + OUTRO_XF, 100); easeKeys(oo, 60, 60);
+    var sw2 = outroItem.width, sc2 = Math.max(W / sw2, H / outroItem.height) * 100; ol.property("ADBE Transform Group").property("ADBE Scale").setValue([sc2, sc2]);
     fFrames = oldFrames;
     log(V + " total " + total.toFixed(2) + "s");
 }

@@ -26,3 +26,8 @@ Project: `D:\AEC-Video\AfterFX\sales training vid_v2.aep` (kept on the PC, not i
 - Text is baked into images because the Catways font is not installed for After Effects. The type matches Figma exactly but is not editable in AE.
 - `V2_23 ChatGPT images.mp4` is AV1, which AE can't read. An H.264 copy is in `softwares yt downloads/_ae/`.
 - Clip labels (`CLIP_LABEL`) and `CUES` layers were left out.
+
+## Round 3 (Vignesh's feedback)
+- **Card highlight in sync with the VO.** This covers 18 card and step frames: V1_04, 09, 14, 17, 19, 24, 32, 33, 34, 35, 38, 39 and V2_03, 13, 18, 29, 30, 31. As each card is spoken, it lifts 8 px, scales to 102% and gets a soft purple glow, easing over 0.45 s. It settles back when the next card starts. Cue times are in `data/cues.json`, worked out from the sentence timings (`work/sentences.json`), with keywords placed by their position in the sentence.
+- **No more frozen clips.** Short clip windows now play on within the same shot (`data/ext.json`; `cuts.js` finds the cuts). I checked every extension by eye. Where the footage after the pick turns into a talking head, a title card, a slide or an end logo, the window stops early. Five clips loop instead, in a "loop · …" precomp with 0.8 s cross-dissolves: V2_01, V2_05, V2_08, V2_09 and V2_10.
+- **Outro.** `outro/CLOSING_FINAL NOVATR LOGO MP4_Horizontal.mp4` (2.2 s, with its own sound) follows the VO in both videos, with a 0.6 s fade.

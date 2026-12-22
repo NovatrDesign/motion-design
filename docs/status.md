@@ -2,6 +2,10 @@
 
 Newest first. Update after every piece of work.
 
+## 22 Dec 2026: AE round 3: card highlights, no frozen clips, outro
+- Cards and steps lift and glow subtly as the VO names them (18 frames). Clips that froze now play on in the same shot (checked by eye), and 5 loop with soft dissolves. The NOVATR outro is added to both videos with a fade.
+- Before the rebuild the old project was backed up as `sales training vid_v2 (before round 3).aep`. Details in `after-effects/README.md`. Waiting for feedback.
+
 ## 22 Dec 2026: After Effects project built (both videos)
 - New AE project **`D:\AEC-Video\AfterFX\sales training vid_v2.aep`**: `Video 1 · Main` (11:12) and `Video 2 · Main` (9:47), each with its 3 VO parts joined, one precomp per Figma frame, the source clips muted and timed to the picks, and eased fade-and-rise entrances with 0.5 s cross-fades.
 - Figma layers exported as transparent PNGs (text baked in, since Catways is not installed for AE). The AV1 ChatGPT clip was converted to H.264 for AE.

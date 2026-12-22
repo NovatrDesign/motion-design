@@ -1,0 +1,261 @@
+{
+ "V1_01|V1-01_revit-casestudy_team-model": {
+  "in": 35,
+  "out": 44.93,
+  "T": 9.93,
+  "loop": false,
+  "montage": true
+ },
+ "V1_02|V1-02_autocad_floorplan": {
+  "in": 28,
+  "out": 40.96,
+  "T": 12.96,
+  "loop": false,
+  "montage": false
+ },
+ "V1_02|V1-04_3dsmax_viewport": {
+  "in": 133,
+  "out": 145.96,
+  "T": 12.96,
+  "loop": false,
+  "montage": false
+ },
+ "V1_03|V1-01_revit-casestudy2_architect-screens": {
+  "in": 65,
+  "out": 78.45,
+  "T": 13.45,
+  "loop": false,
+  "montage": true
+ },
+ "V1_05|V1-02_autocad_floorplan": {
+  "in": 28,
+  "out": 45.88,
+  "T": 17.88,
+  "loop": false,
+  "montage": false
+ },
+ "V1_06|V1-02_autocad_drafting-lines": {
+  "in": 240,
+  "out": 252.8,
+  "T": 12.8,
+  "loop": false,
+  "montage": false
+ },
+ "V1_10|V1-04_lumion_villa-render": {
+  "in": 41,
+  "out": 51,
+  "T": 11.3,
+  "loop": false,
+  "montage": true
+ },
+ "V1_10|V1-04_vray_tower-render": {
+  "in": 36,
+  "out": 47.3,
+  "T": 11.3,
+  "loop": false,
+  "montage": true
+ },
+ "V1_20|V1-08_revit_schedules-3d": {
+  "in": 2.19,
+  "out": 18.57,
+  "T": 19.52,
+  "loop": false,
+  "montage": false
+ },
+ "V1_22|V1-09_revit_cathedral-model": {
+  "in": 87,
+  "out": 96.26,
+  "T": 9.26,
+  "loop": false,
+  "montage": true
+ },
+ "V1_23|V1-09_revit_cathedral-model": {
+  "in": 87,
+  "out": 107.69,
+  "T": 20.69,
+  "loop": false,
+  "montage": true
+ },
+ "V1_23|V1-09_revit_arch-structure-model": {
+  "in": 90,
+  "out": 110.69,
+  "T": 20.69,
+  "loop": false,
+  "montage": false
+ },
+ "V1_23|V1-09_revit_mep-model": {
+  "in": 53.25,
+  "out": 70.12,
+  "T": 20.69,
+  "loop": false,
+  "montage": false
+ },
+ "V1_27|V1-10_navisworks_clash-duct-beam": {
+  "in": 175,
+  "out": 191.41,
+  "T": 16.41,
+  "loop": false,
+  "montage": false
+ },
+ "V1_29|V1-11_acc_cloud-team": {
+  "in": 12,
+  "out": 35.52,
+  "T": 23.52,
+  "loop": false,
+  "montage": false
+ },
+ "V1_31|V1-12_twinmotion_pavilion": {
+  "in": 107,
+  "out": 119.5,
+  "T": 16.14,
+  "loop": false,
+  "montage": true
+ },
+ "V1_32|V1-12_twinmotion_pavilion": {
+  "in": 107,
+  "out": 114.16,
+  "T": 7.16,
+  "loop": false,
+  "montage": true
+ },
+ "V2_01|V2-01_revit-casestudy_engineers-site": {
+  "in": 210.7,
+  "out": 217.8,
+  "T": 13.31,
+  "loop": true,
+  "montage": true
+ },
+ "V2_05|V2-02_etabs_stress-results": {
+  "in": 18,
+  "out": 25.5,
+  "T": 23.76,
+  "loop": true,
+  "montage": false
+ },
+ "V2_06|V2-02_staad_tower-model": {
+  "in": 60,
+  "out": 79.44,
+  "T": 19.44,
+  "loop": false,
+  "montage": false
+ },
+ "V2_07|V2-03_tekla_steel-model": {
+  "in": 40,
+  "out": 64.33,
+  "T": 24.33,
+  "loop": false,
+  "montage": false
+ },
+ "V2_07|V2-03_tekla_connection": {
+  "in": 90,
+  "out": 114.33,
+  "T": 24.33,
+  "loop": false,
+  "montage": false
+ },
+ "V2_08|V2-04_civil3d_interchange": {
+  "in": 4,
+  "out": 10.5,
+  "T": 10.69,
+  "loop": true,
+  "montage": true
+ },
+ "V2_09|V2-04_civil3d_corridor-plan": {
+  "in": 97,
+  "out": 105.8,
+  "T": 16.64,
+  "loop": true,
+  "montage": true
+ },
+ "V2_10|V2-05_primavera_gantt": {
+  "in": 108,
+  "out": 116,
+  "T": 14.35,
+  "loop": true,
+  "montage": false
+ },
+ "V2_11|V2-05_bexel_4d-build": {
+  "in": 15,
+  "out": 35.22,
+  "T": 20.22,
+  "loop": false,
+  "montage": false
+ },
+ "V2_19|V2-09_pyrevit_ribbon": {
+  "in": 59,
+  "out": 70.75,
+  "T": 11.75,
+  "loop": false,
+  "montage": false
+ },
+ "V2_21|V2-09_speckle_web-viewer": {
+  "in": 99,
+  "out": 111.37,
+  "T": 12.37,
+  "loop": false,
+  "montage": false
+ },
+ "V2_22|V2-10_enscape_revit-live": {
+  "in": 6,
+  "out": 23.14,
+  "T": 17.14,
+  "loop": false,
+  "montage": true
+ },
+ "V2_23|V2-10_agacad_door-marks": {
+  "in": 90,
+  "out": 103.3,
+  "T": 13.3,
+  "loop": false,
+  "montage": false
+ },
+ "V2_24|V2-10_environment_landscape": {
+  "in": 39,
+  "out": 51.36,
+  "T": 12.36,
+  "loop": false,
+  "montage": false
+ },
+ "V2_25|V2-11_forma_analysis": {
+  "in": 51,
+  "out": 67.63,
+  "T": 16.63,
+  "loop": false,
+  "montage": true
+ },
+ "V2_26|V2-11_forma_massing-to-revit": {
+  "in": 81,
+  "out": 91.1,
+  "T": 11.41,
+  "loop": false,
+  "montage": false
+ },
+ "V2_27|V2-11_xfigura_sketch-to-render": {
+  "in": 153,
+  "out": 170.25,
+  "T": 17.25,
+  "loop": false,
+  "montage": false
+ },
+ "V2_27|V2-11_chatgpt_model-to-render": {
+  "in": 9.65,
+  "out": 24.5,
+  "T": 17.25,
+  "loop": false,
+  "montage": true
+ },
+ "V2_27|V2-11_midjourney_concept-grid": {
+  "in": 93,
+  "out": 110.25,
+  "T": 17.25,
+  "loop": false,
+  "montage": true
+ },
+ "V2_32|V2-14_revit-casestudy2_courtyard": {
+  "in": 160,
+  "out": 178.63,
+  "T": 18.63,
+  "loop": false,
+  "montage": true
+ }
+}
