@@ -2,6 +2,12 @@
 
 Newest first. Update after every piece of work.
 
+## 23 Dec 2026: Motion Kit milestone 3 built (waiting for Vignesh to run the scripts in After Effects)
+- Each spec now also gives an **After Effects script**: `motion-kit/out/<name>/<name>.jsx`. One composition, every element its own shape layer.
+- **Mock test** (`node tools/ae-mock.mjs`): both scripts pass. It checks old-style JavaScript, the three known ExtendScript traps, and frame-by-frame values against the Lottie (difference under 0.001%; limit is 2%).
+- **Not yet run in real After Effects.** Vignesh to run `loader-dots.jsx` and `cursor-tap.jsx` (File > Scripts > Run Script File…) and report: any error box, layer count, and whether the motion matches the MP4.
+- Milestone 1 questions are still open (Brain repo, old generators, Mist blue, ink colour, which animation to rebuild).
+
 ## 23 Dec 2026: Motion Kit milestone 2 built (waiting for Vignesh's check-in)
 - Each spec now also gives a **.lottie** file and an **MP4 at 2× size** (60 fps, white background by default; set `mp4_background` in the spec to change it).
 - **Preview page:** `motion-kit/out/preview.html` plays every component. Controls: show bounds (canvas edge + a labelled box per layer), pause, speed, background.

@@ -7,6 +7,7 @@
 Writes into out/<name>/:
     <name>.json      Lottie, for lottie-web
     <name>.lottie    the same animation, packaged as a .lottie file
+    <name>.jsx       After Effects script (File > Scripts > Run Script File...)
     build.json       settings the render tool needs (MP4 background and size)
 
 Then run `node tools/render.mjs` for the MP4s, check sheets and preview page.
@@ -16,6 +17,7 @@ import sys
 import zipfile
 from pathlib import Path
 
+from kit.ae import to_jsx
 from kit.components import COMPONENTS
 from kit.lottie import to_lottie
 from kit.scene import Scene, hex_to_rgb
@@ -64,12 +66,13 @@ def build(spec_path):
     background = spec.get("mp4_background", "white")
     if background not in brand["colors"]:
         raise ValueError(f"{spec_path}: mp4_background {background!r} is not a colour of brand {spec['brand']!r}")
+    (out_dir / f"{spec['name']}.jsx").write_text(to_jsx(scene, colors[background]))
     (out_dir / "build.json").write_text(json.dumps({
         "mp4_background": brand["colors"][background],
         "mp4_scale": spec.get("mp4_scale", 2),
     }, indent=2))
     print(f"{spec['name']}: {scene.frames} frames at {scene.fps} fps, {len(scene.elements)} layers"
-          f"{', seamless loop checked' if scene.loop else ''} -> {out.relative_to(HERE)} + .lottie")
+          f"{', seamless loop checked' if scene.loop else ''} -> {out.relative_to(HERE)} + .lottie + .jsx")
 
 
 if __name__ == "__main__":

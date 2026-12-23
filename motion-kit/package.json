@@ -4,5 +4,8 @@
   "description": "Render tools for the Novatr Motion Kit (lottie-web, used to check frames in a browser)",
   "dependencies": {
     "lottie-web": "5.13.0"
+  },
+  "devDependencies": {
+    "acorn": "8.19.2"
   }
 }

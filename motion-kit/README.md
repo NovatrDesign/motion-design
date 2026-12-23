@@ -8,7 +8,7 @@ One spec file per animation. The kit turns it into the files each team needs.
 | `.lottie` | developers | working (milestone 2) |
 | MP4 at 2× size | placing in Figma | working (milestone 2) |
 | Preview page with bounds toggle | reviewing | working (milestone 2) |
-| After Effects `.jsx` | editing in After Effects | milestone 3 |
+| After Effects `.jsx` | editing in After Effects | passes the mock test; waiting for a real After Effects run (milestone 3) |
 
 ## How it fits together
 ```
@@ -17,6 +17,9 @@ presets/novatr.json brand colours, fonts and easing curves (ONE file, easy to re
 kit/components/     one file per component (loader_dots, cursor_tap, ...)
 kit/scene.py        the shared description every output is written from
 kit/lottie.py       writes the Lottie file
+kit/ae.py           writes the After Effects script (fills the DATA block)
+kit/ae_runtime.jsx  the fixed After Effects code every script shares
+tools/ae-mock.mjs   stand-in for After Effects, to test scripts here
 tools/render.mjs    plays the result in a real browser and saves check images
 out/<name>/         the results
 ```
@@ -26,6 +29,7 @@ out/<name>/         the results
 npm install               # once, gets lottie-web
 python3 build.py          # every spec -> out/<name>/<name>.json and <name>.lottie
 node tools/render.mjs     # out/<name>/<name>.mp4, sheet.png, and out/preview.html
+node tools/ae-mock.mjs    # tests every .jsx on a stand-in for After Effects
 ```
 Needs Python 3, Node, Playwright with Chromium, and ffmpeg (all free).
 
@@ -33,6 +37,7 @@ Needs Python 3, Node, Playwright with Chromium, and ffmpeg (all free).
 ```
 out/<name>/<name>.json     Lottie for lottie-web
 out/<name>/<name>.lottie   the same, as a .lottie file
+out/<name>/<name>.jsx      After Effects script: File > Scripts > Run Script File...
 out/<name>/<name>.mp4      2x size, same fps as the spec, one full loop
 out/<name>/sheet.png       10 still frames to check at a glance
 out/preview.html           one page playing everything (open in any browser)
@@ -62,3 +67,14 @@ out/preview.html           one page playing everything (open in any browser)
 
 ## Not yet verified
 Brand values in `presets/novatr.json` come from the 23 Dec 2026 handoff notes, not from Figma or the Brain repo. See the `_unverified` notes in that file.
+
+## After Effects output
+- One script makes one new composition. Each element is one shape layer, named as in the spec.
+- Easing: a cubic-bezier `[x1, y1, x2, y2]` is turned into After Effects speed and influence
+  (leaving a key: influence = x1, speed = y1/x1 × average speed; arriving: influence = 1 − x2,
+  speed = (1 − y2)/(1 − x2) × average speed). On the mock this matches the Lottie to under 0.001%.
+- Colour keyframes: fine for easings that start and end at rest. Other easings on a colour are
+  written as one plain keyframe per frame (After Effects measures colour speed in its own units).
+- The mock test checks: old-style JavaScript only, no chained ternaries, no stale handles,
+  no missing properties, right value sizes, and frame-by-frame values against the Lottie.
+  The mock is our model of After Effects, not After Effects. A real run is the final test.
