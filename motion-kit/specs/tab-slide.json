@@ -1,0 +1,13 @@
+{
+  "name": "tab-slide",
+  "component": "tab_slide",
+  "brand": "product",
+  "size": [
+    360,
+    100
+  ],
+  "fps": 60,
+  "duration_seconds": 3.6,
+  "loop": true,
+  "params": {}
+}

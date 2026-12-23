@@ -1,6 +1,14 @@
 """Loader: a row of dots that hop one after another. Loops seamlessly."""
 from ..scene import Element
 
+PARAMS = {
+    "count": (3, "how many dots"),
+    "dot_size": (20, "dot diameter"),
+    "gap": (16, "space between dots"),
+    "lift": (22, "how high a dot hops"),
+    "colors": (["primary"], "dot colours, used in turn"),
+}
+
 
 def build(scene, params, colors):
     count = params.get("count", 3)

@@ -1,0 +1,13 @@
+{
+  "name": "typing-dots",
+  "component": "typing_dots",
+  "brand": "product",
+  "size": [
+    160,
+    100
+  ],
+  "fps": 60,
+  "duration_seconds": 1.4,
+  "loop": true,
+  "params": {}
+}

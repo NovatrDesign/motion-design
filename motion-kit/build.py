@@ -19,7 +19,7 @@ import zipfile
 from pathlib import Path
 
 from kit.ae import to_jsx
-from kit.components import COMPONENTS
+from kit.components import COMPONENTS, MODULES
 from kit.lottie import to_lottie
 from kit.scene import Scene, hex_to_rgb
 
@@ -52,6 +52,11 @@ def build(spec_path):
     if spec["component"] not in COMPONENTS:
         raise ValueError(f"{spec_path}: no component called {spec['component']!r}. Have: {sorted(COMPONENTS)}")
 
+    known = getattr(MODULES[spec["component"]], "PARAMS", None)
+    unknown = sorted(set(spec.get("params", {})) - set(known or spec.get("params", {})))
+    if unknown:
+        raise ValueError(f"{spec_path}: {spec['component']} has no option {unknown}. It has: {sorted(known)}")
+
     scene = Scene(
         name=spec["name"], width=spec["size"][0], height=spec["size"][1], fps=spec["fps"],
         frames=round(spec["fps"] * spec["duration_seconds"]), loop=spec["loop"], easings=easings)
@@ -71,6 +76,9 @@ def build(spec_path):
     (out_dir / "build.json").write_text(json.dumps({
         "mp4_background": brand["colors"][background],
         "mp4_scale": spec.get("mp4_scale", 2),
+        "component": spec["component"],
+        "about": (MODULES[spec["component"]].__doc__ or "").strip().split("\n")[0],
+        "layers": [el.name for el in scene.elements],
     }, indent=2))
     print(f"{spec['name']}: {scene.frames} frames at {scene.fps} fps, {len(scene.elements)} layers"
           f"{', seamless loop checked' if scene.loop else ''} -> {out.relative_to(HERE)} + .lottie + .jsx")
@@ -88,7 +96,34 @@ def make_ae_test_folder():
     shutil.copy(HERE / "tools" / "ae-real-test.jsx", folder / "_RUN-THIS-TEST.jsx")
 
 
+def write_catalog(spec_paths):
+    """CATALOG.md: every component, what it does, its options, and a check image."""
+    examples = {}
+    for path in spec_paths:
+        spec = json.loads(Path(path).read_text())
+        examples.setdefault(spec["component"], spec["name"])
+    lines = ["# Motion Kit catalog", "",
+             "Made by `python3 build.py`. Do not edit by hand.", "",
+             f"{len(MODULES)} components. To use one: copy its example spec in `specs/`, change the options, run the build.", ""]
+    for name in sorted(MODULES):
+        mod = MODULES[name]
+        about = (mod.__doc__ or "").strip().split("\n")
+        lines += [f"## {name}", "", about[0], ""]
+        layers = [l for l in about if l.startswith("Elements")]
+        if layers:
+            lines += [layers[0].replace("Elements", "Layers"), ""]
+        if name in examples:
+            ex = examples[name]
+            lines += [f"Example spec: `specs/{ex}.json`", "", f"![{ex}](out/{ex}/sheet.png)", ""]
+        lines += ["| Option | Default | What it does |", "|---|---|---|"]
+        for opt, (default, text) in getattr(mod, "PARAMS", {}).items():
+            lines.append(f"| `{opt}` | `{json.dumps(default)}` | {text} |")
+        lines.append("")
+    (HERE / "CATALOG.md").write_text("\n".join(lines))
+
+
 if __name__ == "__main__":
     for path in (sys.argv[1:] or sorted((HERE / "specs").glob("*.json"))):
         build(path)
     make_ae_test_folder()
+    write_catalog(sorted((HERE / "specs").glob("*.json")))

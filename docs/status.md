@@ -2,6 +2,17 @@
 
 Newest first. Update after every piece of work.
 
+## 23 Dec 2026 (night): Motion Kit grew from 2 to 21 components; After Effects real test still waiting
+- **After Effects test on the PC "Vignesh":** the 3 test files are in `D:\Video Production Engine\motion-kit-ae-test` (checksums match). After Effects 2027 was open with an untitled project; Vignesh said "run it now". Sending the script from the command line did nothing visible (no summary box, no result file). A follow-up probe was blocked by the PC's auto mode, so nothing else was tried. **Still needed:** in After Effects, File > Scripts > Run Script File… > `_RUN-THIS-TEST.jsx`, then compare with `node tools/ae-mock.mjs --real <result file>`.
+- **19 new components** (all built from the same building blocks, so the After Effects code did not change): spinner-ring, success-check, toggle-switch, progress-bar, pulse-ring, checkbox-tick, typing-dots, menu-close, scroll-hint, bar-chart, like-burst, drag-drop, tab-slide, arrow-nudge, skeleton-pulse, step-progress, confetti-burst, audio-bars, timer-ring.
+- **New outputs per animation:** WebM with a see-through background, and a GIF (normal size, 30 fps).
+- **`motion-kit/CATALOG.md`:** every component, its options and a picture. Made by the build.
+- **Preview page:** find box, frame slider per animation, short description, layer names, file links, 2× speed.
+- **Safety nets:** a misspelt option in a spec stops the build; the bouncy `pop` easing is refused on position and colour (After Effects cannot do it there); `npm test` runs build + mock test + check images.
+- Checked: all 21 pass the mock After Effects test (biggest difference from Lottie 0.002%); all play in lottie-web with no errors; preview page opens with no errors; the two old components' Lottie and .jsx files are byte-for-byte unchanged.
+- Not checked: any of this in real After Effects. `out/ae-test/` now holds all 21 scripts; the copy on the PC still has only the first 2 (enough to prove the method).
+- Design choices made without asking (easy to change): greys are `ink` at low opacity; the heart and toggle use `primary`; a new easing `pop` was added to `presets/novatr.json`. Milestone 1 questions are still open.
+
 ## 23 Dec 2026: After Effects real test, prepared (waiting for Vignesh to run one script)
 - Tried to run the test on CDADMIN from the cloud session (attached to "Motion Design Library"). The PC's auto mode blocked the first check twice, even after Vignesh approved in chat. Nothing was run or changed on the PC.
 - Instead: a **self-checking test script**. `motion-kit/out/motion-kit-ae-test.zip` holds `_RUN-THIS-TEST.jsx` plus the two generated scripts. Run the test file in After Effects; it runs both scripts, shows one summary box and saves `ae-test-result.json` next to itself.

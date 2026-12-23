@@ -1,0 +1,10 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "component": "toggle_switch",
+  "about": "Toggle: the knob slides on, the track changes colour, then it slides off again.",
+  "layers": [
+    "Track",
+    "Knob"
+  ]
+}

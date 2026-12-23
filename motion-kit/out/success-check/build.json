@@ -1,0 +1,11 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "component": "success_check",
+  "about": "Success: a disc pops in, a tick draws, a halo ring spreads. Then it resets.",
+  "layers": [
+    "Halo",
+    "Disc",
+    "Check"
+  ]
+}

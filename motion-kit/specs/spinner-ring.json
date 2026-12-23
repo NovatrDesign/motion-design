@@ -1,0 +1,13 @@
+{
+  "name": "spinner-ring",
+  "component": "spinner_ring",
+  "brand": "product",
+  "size": [
+    120,
+    120
+  ],
+  "fps": 60,
+  "duration_seconds": 1.6,
+  "loop": true,
+  "params": {}
+}

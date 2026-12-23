@@ -1,0 +1,11 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "component": "menu_close",
+  "about": "Menu icon: three lines turn into a cross, then back.",
+  "layers": [
+    "Bottom",
+    "Middle",
+    "Top"
+  ]
+}

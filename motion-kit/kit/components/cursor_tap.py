@@ -3,9 +3,16 @@
 Elements (each its own layer): Button, Ripple, Check, Cursor.
 """
 from ..scene import Element
+from ._util import ARROW
 
-# Arrow pointer, drawn with its tip at [0, 0] so the tip lands on the target.
-ARROW = [[0, 0], [0, 17], [4.6, 13], [7.6, 20], [10.4, 18.8], [7.4, 12], [13, 12]]
+PARAMS = {
+    "button_size": ([168, 56], "button width and height"),
+    "button_radius": (None, "corner radius (left out = fully round ends)"),
+    "button_color": ("primary", "button colour"),
+    "done_color": ("accent_green", "button colour after the tap"),
+    "cursor_scale": (1.5, "cursor size"),
+    "cursor_start": (None, "where the cursor waits (left out = bottom right)"),
+}
 
 
 def build(scene, params, colors):

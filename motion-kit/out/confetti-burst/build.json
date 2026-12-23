@@ -1,0 +1,22 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "component": "confetti_burst",
+  "about": "Confetti: small pieces fly out from the centre, spin and fade. For a 'well done' moment.",
+  "layers": [
+    "Piece 1",
+    "Piece 2",
+    "Piece 3",
+    "Piece 4",
+    "Piece 5",
+    "Piece 6",
+    "Piece 7",
+    "Piece 8",
+    "Piece 9",
+    "Piece 10",
+    "Piece 11",
+    "Piece 12",
+    "Piece 13",
+    "Piece 14"
+  ]
+}

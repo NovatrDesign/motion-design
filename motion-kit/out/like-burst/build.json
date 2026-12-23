@@ -1,0 +1,18 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "component": "like_burst",
+  "about": "Like: a heart pops in with a burst of short lines, then goes back to the outline.",
+  "layers": [
+    "Outline",
+    "Spark 1",
+    "Spark 2",
+    "Spark 3",
+    "Spark 4",
+    "Spark 5",
+    "Spark 6",
+    "Spark 7",
+    "Spark 8",
+    "Heart"
+  ]
+}

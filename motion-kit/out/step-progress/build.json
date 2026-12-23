@@ -1,0 +1,16 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "component": "step_progress",
+  "about": "Steps: a row of dots joined by lines; each step lights up in turn, then it resets.",
+  "layers": [
+    "Rail",
+    "Link 1",
+    "Link 2",
+    "Link 3",
+    "Step 1",
+    "Step 2",
+    "Step 3",
+    "Step 4"
+  ]
+}

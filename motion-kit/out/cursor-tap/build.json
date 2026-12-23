@@ -1,4 +1,12 @@
 {
   "mp4_background": "#FFFFFF",
-  "mp4_scale": 2
+  "mp4_scale": 2,
+  "component": "cursor_tap",
+  "about": "Cursor moves to a button, taps it, the button turns \"done\", then all resets.",
+  "layers": [
+    "Button",
+    "Ripple",
+    "Check",
+    "Cursor"
+  ]
 }

@@ -1,0 +1,13 @@
+{
+  "name": "arrow-nudge",
+  "component": "arrow_nudge",
+  "brand": "product",
+  "size": [
+    120,
+    120
+  ],
+  "fps": 60,
+  "duration_seconds": 2.0,
+  "loop": true,
+  "params": {}
+}

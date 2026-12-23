@@ -1,0 +1,12 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "component": "skeleton_pulse",
+  "about": "Loading placeholder: an avatar circle and text lines that pulse softly one after another. Loops seamlessly.",
+  "layers": [
+    "Avatar",
+    "Line 1",
+    "Line 2",
+    "Line 3"
+  ]
+}

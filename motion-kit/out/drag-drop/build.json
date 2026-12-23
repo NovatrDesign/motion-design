@@ -1,0 +1,11 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "component": "drag_drop",
+  "about": "Drag and drop: the cursor picks up a card, drags it to a drop zone, the zone confirms. Then it resets.",
+  "layers": [
+    "Zone",
+    "Card",
+    "Cursor"
+  ]
+}

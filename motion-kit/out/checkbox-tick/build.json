@@ -1,0 +1,11 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "component": "checkbox_tick",
+  "about": "Checkbox: the box fills, a tick draws, then it clears again.",
+  "layers": [
+    "Box",
+    "Fill",
+    "Check"
+  ]
+}

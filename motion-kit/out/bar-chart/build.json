@@ -1,0 +1,14 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "component": "bar_chart",
+  "about": "Bar chart: bars grow one after another from a base line, hold, then reset.",
+  "layers": [
+    "Base",
+    "Bar 1",
+    "Bar 2",
+    "Bar 3",
+    "Bar 4",
+    "Bar 5"
+  ]
+}

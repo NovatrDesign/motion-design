@@ -96,7 +96,14 @@ class Scene:
                         problems.append(f"{el.name}.{prop}: unknown easing {k.ease!r}")
                     if not 0 <= k.frame <= self.frames:
                         problems.append(f"{el.name}.{prop}: keyframe at frame {k.frame} is outside 0-{self.frames}")
-                if self.loop and keys[0].value != keys[-1].value:
+                    curve = self.easings.get(k.ease)
+                    if curve and prop in ("position", "fill", "stroke") and not (0 <= curve[1] <= 1 and 0 <= curve[3] <= 1):
+                        problems.append(f"{el.name}.{prop}: easing {k.ease!r} overshoots; use it on scale, rotation, "
+                                        f"opacity or trim only (After Effects cannot overshoot along a path or in a colour)")
+                same = keys[0].value == keys[-1].value
+                if prop == "rotation":   # whole turns end where they started
+                    same = abs((keys[-1].value[0] - keys[0].value[0]) % 360) < 1e-6
+                if self.loop and not same:
                     problems.append(
                         f"{el.name}.{prop}: loop is not seamless (starts at {keys[0].value}, ends at {keys[-1].value})")
         if problems:

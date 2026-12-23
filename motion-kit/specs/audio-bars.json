@@ -1,0 +1,13 @@
+{
+  "name": "audio-bars",
+  "component": "audio_bars",
+  "brand": "product",
+  "size": [
+    140,
+    100
+  ],
+  "fps": 60,
+  "duration_seconds": 1.2,
+  "loop": true,
+  "params": {}
+}

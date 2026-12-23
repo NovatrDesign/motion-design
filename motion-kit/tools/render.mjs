@@ -1,5 +1,7 @@
 // Plays each built Lottie in a real browser (lottie-web + Playwright) and saves:
 //   out/<name>/<name>.mp4   every frame, at 2x size, for placing in Figma
+//   out/<name>/<name>.webm  the same with a see-through background
+//   out/<name>/<name>.gif   normal size, 30 fps
 //   out/<name>/sheet.png    a contact sheet of evenly spaced frames, bounds outlined
 //   out/preview.html        one self-contained page that plays every animation
 // It fails if lottie-web reports any error.
@@ -64,7 +66,8 @@ for (const { name, data, build } of anims) {
     fs.mkdirSync(frames);
     const shot = await browser.newPage({ viewport: { width: data.w, height: data.h }, deviceScaleFactor: build.mp4_scale });
     watch(shot);
-    await shot.setContent(`<body style="margin:0;background:${build.mp4_background}">
+    // Frames are saved with a see-through background; the MP4 and GIF get the colour added by ffmpeg.
+    await shot.setContent(`<body style="margin:0;background:transparent">
       <div id="box" style="width:${data.w}px;height:${data.h}px"></div><script>${player}</script></body>`);
     await shot.evaluate((data) => {
       window.anim = lottie.loadAnimation({ container: document.getElementById('box'), renderer: 'svg',
@@ -72,14 +75,23 @@ for (const { name, data, build } of anims) {
     }, data);
     for (let f = 0; f < data.op; f++) {
       await shot.evaluate((f) => window.anim.goToAndStop(f, true), f);
-      await shot.screenshot({ path: path.join(frames, String(f).padStart(5, '0') + '.png') });
+      await shot.screenshot({ path: path.join(frames, String(f).padStart(5, '0') + '.png'), omitBackground: true });
     }
     await shot.close();
-    const mp4 = path.join(out, name, name + '.mp4');
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(data.fr), '-i', path.join(frames, '%05d.png'),
-      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '14', '-movflags', '+faststart', mp4]);
+    const W = data.w * build.mp4_scale, H = data.h * build.mp4_scale;
+    const input = ['-y', '-loglevel', 'error', '-framerate', String(data.fr), '-i', path.join(frames, '%05d.png')];
+    const onColour = `color=c=0x${build.mp4_background.replace('#', '')}:s=${W}x${H}:r=${data.fr}[bg];[bg][0:v]overlay=shortest=1`;
+    execFileSync('ffmpeg', [...input, '-filter_complex', onColour + ',format=yuv420p',
+      '-c:v', 'libx264', '-crf', '14', '-movflags', '+faststart', path.join(out, name, name + '.mp4')]);
+    // WebM keeps the see-through background (for web pages and video editors that read it).
+    execFileSync('ffmpeg', [...input, '-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-b:v', '0', '-crf', '24',
+      '-auto-alt-ref', '0', path.join(out, name, name + '.webm')]);
+    // GIF: normal size, 30 fps (GIF cannot time 60 fps properly), on the background colour.
+    execFileSync('ffmpeg', [...input, '-filter_complex',
+      `${onColour},fps=30,scale=${data.w}:${data.h}:flags=lanczos,split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5`,
+      '-loop', '0', path.join(out, name, name + '.gif')]);
     fs.rmSync(frames, { recursive: true, force: true });
-    mp4Note = `${name}.mp4 ${data.w * build.mp4_scale}x${data.h * build.mp4_scale}, ${data.op} frames at ${data.fr} fps`;
+    mp4Note = `${name}.mp4 ${W}x${H}, ${data.op} frames at ${data.fr} fps, + .webm (see-through) + .gif`;
   }
   console.log(`${name}: sheet.png, ${mp4Note}`);
 }
@@ -89,7 +101,9 @@ if (errors.length) { console.error('lottie-web errors:\n' + errors.join('\n')); 
 // 3. Preview page
 const template = fs.readFileSync(path.join(root, 'tools/preview-template.html'), 'utf8');
 const payload = Object.fromEntries(anims.map((a) => [a.name, a.data]));
+const info = Object.fromEntries(anims.map((a) => [a.name, a.build]));
 fs.writeFileSync(path.join(out, 'preview.html'), template
   .replace('/*PLAYER*/', () => player)
-  .replace('/*ANIMS*/', () => JSON.stringify(payload).replace(/</g, '\\u003c')));
+  .replace('/*ANIMS*/', () => JSON.stringify(payload).replace(/</g, '\\u003c'))
+  .replace('/*INFO*/', () => JSON.stringify(info).replace(/</g, '\\u003c')));
 console.log(`preview.html written (${anims.length} animations)`);

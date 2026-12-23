@@ -13,6 +13,7 @@
   button, select { font: inherit; padding: 4px 10px; }
   main { display: flex; flex-wrap: wrap; gap: 40px 32px; }
   figure { margin: 0; }
+  figure[hidden] { display: none; }
   figcaption { margin-top: 10px; }
   figcaption b { display: block; }
   figcaption span { color: #555; }
@@ -28,20 +29,31 @@
   .box i { position: absolute; left: 0; top: -15px; font: 10px/14px system-ui, sans-serif; font-style: normal;
            color: #fff; background: #e5484d; padding: 0 3px; white-space: nowrap; }
   .bounds .box { display: block; }
+  figure { width: max-content; max-width: 100%; }
+  .scrub { display: flex; gap: 8px; align-items: center; margin-top: 8px; color: #555; font-size: 12px; }
+  .scrub input { flex: 1; min-width: 80px; }
+  .scrub output { min-width: 62px; text-align: right; font-variant-numeric: tabular-nums; }
+  figcaption small { display: block; color: #555; max-width: 320px; }
+  figcaption a { margin-right: 8px; font-size: 12px; }
+  #find { font: inherit; padding: 4px 8px; width: 150px; }
+  #count { color: #555; }
 </style>
 <h1>Novatr Motion Kit · preview</h1>
 <p class="sub">Every component, playing from the same Lottie files the developers get.</p>
 <div class="bar">
+  <input id="find" type="search" placeholder="Find a component" aria-label="Find a component">
   <label><input type="checkbox" id="bounds"> Show bounds</label>
   <button id="play">Pause</button>
-  <label>Speed <select id="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>
+  <label>Speed <select id="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option><option value="2">2×</option></select></label>
   <label>Background <select id="bg"><option value="light">Light</option><option value="white">White</option>
     <option value="dark">Dark</option><option value="check">Transparent</option></select></label>
+  <span id="count"></span>
 </div>
 <main id="main" class="bg-light"></main>
 <script>/*PLAYER*/</script>
 <script>
 const ANIMS = /*ANIMS*/;
+const INFO = /*INFO*/;
 const main = document.getElementById('main');
 const players = [];
 for (const name of Object.keys(ANIMS).sort()) {
@@ -57,10 +69,36 @@ for (const name of Object.keys(ANIMS).sort()) {
   const info = document.createElement('span');
   info.textContent = data.w + '×' + data.h + ' · ' + (data.op / data.fr).toFixed(1) + ' s · ' +
     data.fr + ' fps · ' + data.layers.length + ' layers';
-  cap.append(title, info);
-  fig.append(stage, cap);
+  const about = document.createElement('small');
+  const meta = INFO[name] || {};
+  about.textContent = (meta.about || '') + (meta.layers ? ' Layers: ' + meta.layers.join(', ') + '.' : '');
+  const links = document.createElement('div');
+  for (const ext of ['json', 'lottie', 'mp4', 'webm', 'gif', 'jsx']) {
+    const a = document.createElement('a');
+    a.href = name + '/' + name + '.' + ext;
+    a.textContent = '.' + ext;
+    a.download = '';
+    links.append(a);
+  }
+  const scrub = document.createElement('div');
+  scrub.className = 'scrub';
+  const range = document.createElement('input');
+  range.type = 'range'; range.min = 0; range.max = data.op - 1; range.value = 0;
+  range.setAttribute('aria-label', 'Frame of ' + name);
+  const readout = document.createElement('output');
+  scrub.append(range, readout);
+  cap.append(title, info, about, links);
+  fig.append(stage, scrub, cap);
+  fig.dataset.name = name + ' ' + (meta.component || '');
   main.append(fig);
   const anim = lottie.loadAnimation({ container: stage, renderer: 'svg', loop: true, autoplay: true, animationData: data });
+  anim.addEventListener('enterFrame', () => {
+    const fr = Math.floor(anim.currentFrame);
+    if (document.activeElement !== range) range.value = fr;
+    readout.textContent = fr + ' / ' + (data.op - 1);
+  });
+  // Dragging the slider stops on that exact frame; Play starts everything again.
+  range.oninput = () => { anim.goToAndStop(+range.value, true); };
   // lottie-web draws layers back to front, so reverse the names to match.
   const names = data.layers.map((l) => l.nm).reverse();
   const boxes = names.map((n) => {
@@ -102,6 +140,19 @@ document.getElementById('bg').onchange = (e) => {
   main.className = 'bg-' + e.target.value + (main.classList.contains('bounds') ? ' bounds' : '');
 };
 document.getElementById('speed').onchange = (e) => players.forEach((p) => p.anim.setSpeed(+e.target.value));
+const count = document.getElementById('count');
+function filter() {
+  const q = document.getElementById('find').value.trim().toLowerCase();
+  let shown = 0;
+  for (const fig of main.children) {
+    const hit = fig.dataset.name.toLowerCase().includes(q);
+    fig.hidden = !hit;
+    if (hit) shown++;
+  }
+  count.textContent = shown + ' of ' + main.children.length + ' shown';
+}
+document.getElementById('find').oninput = filter;
+filter();
 let playing = true;
 document.getElementById('play').onclick = (e) => {
   playing = !playing;

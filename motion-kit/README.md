@@ -8,13 +8,18 @@ One spec file per animation. The kit turns it into the files each team needs.
 | `.lottie` | developers | working (milestone 2) |
 | MP4 at 2× size | placing in Figma | working (milestone 2) |
 | Preview page with bounds toggle | reviewing | working (milestone 2) |
+| WebM with see-through background | web pages, video editors | working |
+| GIF (normal size, 30 fps) | chat, docs, slides | working |
 | After Effects `.jsx` | editing in After Effects | passes the mock test; waiting for a real After Effects run (milestone 3) |
+
+**21 components so far.** See [`CATALOG.md`](CATALOG.md) for each one: what it does, its options, and a picture.
 
 ## How it fits together
 ```
 specs/<name>.json   what to make: which component, size, length, options
 presets/novatr.json brand colours, fonts and easing curves (ONE file, easy to replace)
-kit/components/     one file per component (loader_dots, cursor_tap, ...)
+kit/components/     one file per component (loader_dots, cursor_tap, ...); _util.py = shared helpers
+CATALOG.md          list of every component and its options (made by the build)
 kit/scene.py        the shared description every output is written from
 kit/lottie.py       writes the Lottie file
 kit/ae.py           writes the After Effects script (fills the DATA block)
@@ -30,6 +35,8 @@ npm install               # once, gets lottie-web
 python3 build.py          # every spec -> out/<name>/<name>.json and <name>.lottie
 node tools/render.mjs     # out/<name>/<name>.mp4, sheet.png, and out/preview.html
 node tools/ae-mock.mjs    # tests every .jsx on a stand-in for After Effects
+npm test                  # build + mock test + check images (fast, no video)
+npm run all               # the same, plus MP4, WebM and GIF (about 4 minutes)
 ```
 Needs Python 3, Node, Playwright with Chromium, and ffmpeg (all free).
 
@@ -39,6 +46,8 @@ out/<name>/<name>.json     Lottie for lottie-web
 out/<name>/<name>.lottie   the same, as a .lottie file
 out/<name>/<name>.jsx      After Effects script: File > Scripts > Run Script File...
 out/<name>/<name>.mp4      2x size, same fps as the spec, one full loop
+out/<name>/<name>.webm     the same as the MP4, but with a see-through background
+out/<name>/<name>.gif      normal size, 30 fps, on the background colour
 out/<name>/sheet.png       10 still frames to check at a glance
 out/preview.html           one page playing everything (open in any browser)
 ```
@@ -59,11 +68,25 @@ out/preview.html           one page playing everything (open in any browser)
 }
 ```
 
+## Adding a component
+1. Copy a small file in `kit/components/` (for example `arrow_nudge.py`) and rename it.
+2. List its options in `PARAMS` (name, default, one line of explanation) and draw it in `build()`.
+3. Add a spec in `specs/`, then run `npm test`. The component shows up in the preview page and in `CATALOG.md` by itself.
+
+A spec that uses an option the component does not have stops the build (this catches typing mistakes).
+
+## Preview page
+`out/preview.html`: find a component by name, show bounds, pause, speed, background, a frame slider under each animation,
+and links to each file (the links work when the page sits in the `out/` folder).
+
 ## Rules built in
 - Every element is its own layer (so it stays editable in After Effects).
 - No shadows, no blur: the kit has no way to ask for them.
 - If `loop` is true, every animated value must end where it started, or the build stops.
 - Colours are named (`primary`, `accent_green`), never typed into a spec as hex.
+- A loop may end a rotation a whole number of turns later (a spinner), since that looks the same.
+- The bouncy `pop` easing is allowed on scale, rotation, opacity and trim only. After Effects cannot overshoot along a path or in a colour, so the build refuses it there.
+- Greys are the `ink` colour at low opacity (the brand file has no grey yet).
 
 ## Not yet verified
 Brand values in `presets/novatr.json` come from the 23 Dec 2026 handoff notes, not from Figma or the Brain repo. See the `_unverified` notes in that file.

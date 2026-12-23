@@ -1,0 +1,13 @@
+{
+  "name": "skeleton-pulse",
+  "component": "skeleton_pulse",
+  "brand": "product",
+  "size": [
+    320,
+    120
+  ],
+  "fps": 60,
+  "duration_seconds": 1.8,
+  "loop": true,
+  "params": {}
+}

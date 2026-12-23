@@ -2,6 +2,11 @@
   "name": "novatr-motion-kit-tools",
   "private": true,
   "description": "Render tools for the Novatr Motion Kit (lottie-web, used to check frames in a browser)",
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "python3 build.py && node tools/ae-mock.mjs && node tools/render.mjs --no-mp4",
+    "all": "python3 build.py && node tools/ae-mock.mjs && node tools/render.mjs"
+  },
   "dependencies": {
     "lottie-web": "5.13.0"
   },

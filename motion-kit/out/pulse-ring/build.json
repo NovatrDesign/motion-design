@@ -1,0 +1,11 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "component": "pulse_ring",
+  "about": "Live dot: a dot with rings that spread out and fade. Loops seamlessly.",
+  "layers": [
+    "Ring 1",
+    "Ring 2",
+    "Dot"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "component": "scroll_hint",
+  "about": "Scroll hint: a mouse outline with a wheel dot that slides down and fades. Loops seamlessly.",
+  "layers": [
+    "Mouse",
+    "Wheel",
+    "Chevron 1",
+    "Chevron 2"
+  ]
+}

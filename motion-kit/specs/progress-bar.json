@@ -1,0 +1,13 @@
+{
+  "name": "progress-bar",
+  "component": "progress_bar",
+  "brand": "product",
+  "size": [
+    320,
+    80
+  ],
+  "fps": 60,
+  "duration_seconds": 3.6,
+  "loop": true,
+  "params": {}
+}

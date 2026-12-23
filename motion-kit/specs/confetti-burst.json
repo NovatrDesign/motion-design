@@ -1,0 +1,13 @@
+{
+  "name": "confetti-burst",
+  "component": "confetti_burst",
+  "brand": "product",
+  "size": [
+    280,
+    280
+  ],
+  "fps": 60,
+  "duration_seconds": 2.0,
+  "loop": true,
+  "params": {}
+}

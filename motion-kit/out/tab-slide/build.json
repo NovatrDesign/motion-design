@@ -1,0 +1,13 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "component": "tab_slide",
+  "about": "Tabs: a pill slides from tab to tab; the label line on the active tab turns white. Loops seamlessly.",
+  "layers": [
+    "Bar",
+    "Pill",
+    "Label 1",
+    "Label 2",
+    "Label 3"
+  ]
+}
