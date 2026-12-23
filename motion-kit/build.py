@@ -4,10 +4,16 @@
     python3 build.py                 builds every spec in specs/
     python3 build.py specs/x.json    builds one
 
-Writes out/<name>/<name>.json (Lottie).
+Writes into out/<name>/:
+    <name>.json      Lottie, for lottie-web
+    <name>.lottie    the same animation, packaged as a .lottie file
+    build.json       settings the render tool needs (MP4 background and size)
+
+Then run `node tools/render.mjs` for the MP4s, check sheets and preview page.
 """
 import json
 import sys
+import zipfile
 from pathlib import Path
 
 from kit.components import COMPONENTS
@@ -16,6 +22,19 @@ from kit.scene import Scene, hex_to_rgb
 
 HERE = Path(__file__).parent
 REQUIRED = ["name", "component", "brand", "size", "fps", "duration_seconds", "loop"]
+
+
+def write_dotlottie(path, name, lottie_text, loop):
+    """A .lottie file is a zip with a small manifest and the Lottie json inside."""
+    manifest = {
+        "version": "1.0",
+        "generator": "Novatr Motion Kit",
+        "animations": [{"id": name, "loop": loop, "autoplay": True, "speed": 1}],
+    }
+    # Fixed date so the same spec always gives exactly the same file.
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for arc, text in (("manifest.json", json.dumps(manifest)), (f"animations/{name}.json", lottie_text)):
+            z.writestr(zipfile.ZipInfo(arc, date_time=(2026, 1, 1, 0, 0, 0)), text, zipfile.ZIP_DEFLATED)
 
 
 def build(spec_path):
@@ -38,9 +57,19 @@ def build(spec_path):
     out_dir = HERE / "out" / spec["name"]
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{spec['name']}.json"
-    out.write_text(json.dumps(to_lottie(scene), separators=(",", ":")))
+    lottie_text = json.dumps(to_lottie(scene), separators=(",", ":"))
+    out.write_text(lottie_text)
+    write_dotlottie(out_dir / f"{spec['name']}.lottie", spec["name"], lottie_text, spec["loop"])
+
+    background = spec.get("mp4_background", "white")
+    if background not in brand["colors"]:
+        raise ValueError(f"{spec_path}: mp4_background {background!r} is not a colour of brand {spec['brand']!r}")
+    (out_dir / "build.json").write_text(json.dumps({
+        "mp4_background": brand["colors"][background],
+        "mp4_scale": spec.get("mp4_scale", 2),
+    }, indent=2))
     print(f"{spec['name']}: {scene.frames} frames at {scene.fps} fps, {len(scene.elements)} layers"
-          f"{', seamless loop checked' if scene.loop else ''} -> {out.relative_to(HERE)}")
+          f"{', seamless loop checked' if scene.loop else ''} -> {out.relative_to(HERE)} + .lottie")
 
 
 if __name__ == "__main__":

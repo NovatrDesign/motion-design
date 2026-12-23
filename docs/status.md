@@ -2,6 +2,13 @@
 
 Newest first. Update after every piece of work.
 
+## 23 Dec 2026: Motion Kit milestone 2 built (waiting for Vignesh's check-in)
+- Each spec now also gives a **.lottie** file and an **MP4 at 2× size** (60 fps, white background by default; set `mp4_background` in the spec to change it).
+- **Preview page:** `motion-kit/out/preview.html` plays every component. Controls: show bounds (canvas edge + a labelled box per layer), pause, speed, background.
+- Checked: MP4 size, fps and frame count match the specs; both .lottie files load in the official dotLottie web player with the right length; the preview page runs with no errors.
+- Not checked: the MP4 placed in Figma (Vignesh to try).
+- Next: milestone 3, After Effects output. Milestone 1 questions are still open.
+
 ## 23 Dec 2026: Motion Kit started (milestone 1 built, waiting for Vignesh's check-in)
 - New, separate project in this repo: **`motion-kit/`** (PRD: the 23 Dec handoff in chat). Nothing from the AEC videos project was changed or removed.
 - The repo had no earlier animation code (no Lottie or After Effects generators). Rebuilt from the handoff's description.

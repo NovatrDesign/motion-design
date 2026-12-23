@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Novatr Motion Kit preview</title>
+<style>
+  body { font: 14px/1.4 system-ui, sans-serif; color: #1D2939; background: #fff; margin: 24px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 16px; color: #555; }
+  .bar { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 10px 14px; margin-bottom: 24px;
+         border: 1px solid #d9dee6; border-radius: 8px; position: sticky; top: 8px; background: #fff; z-index: 2; }
+  .bar label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  button, select { font: inherit; padding: 4px 10px; }
+  main { display: flex; flex-wrap: wrap; gap: 40px 32px; }
+  figure { margin: 0; }
+  figcaption { margin-top: 10px; }
+  figcaption b { display: block; }
+  figcaption span { color: #555; }
+  .stage { position: relative; overflow: hidden; border-radius: 8px; }
+  .bg-light .stage { background: #f4f7fb; }
+  .bg-white .stage { background: #fff; outline: 1px solid #e3e7ee; }
+  .bg-dark .stage { background: #1D2939; }
+  .bg-check .stage { background: repeating-conic-gradient(#e3e7ee 0 25%, #fff 0 50%) 0 0 / 16px 16px; }
+  /* Bounds on: show what crosses the edge, outline the canvas and each layer */
+  .bounds .stage { overflow: visible; border-radius: 0; outline: 1px dashed #e5484d; }
+  .bounds .stage svg { overflow: visible; }
+  .box { position: absolute; border: 1px solid #e5484d; pointer-events: none; display: none; box-sizing: border-box; }
+  .box i { position: absolute; left: 0; top: -15px; font: 10px/14px system-ui, sans-serif; font-style: normal;
+           color: #fff; background: #e5484d; padding: 0 3px; white-space: nowrap; }
+  .bounds .box { display: block; }
+</style>
+<h1>Novatr Motion Kit · preview</h1>
+<p class="sub">Every component, playing from the same Lottie files the developers get.</p>
+<div class="bar">
+  <label><input type="checkbox" id="bounds"> Show bounds</label>
+  <button id="play">Pause</button>
+  <label>Speed <select id="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>
+  <label>Background <select id="bg"><option value="light">Light</option><option value="white">White</option>
+    <option value="dark">Dark</option><option value="check">Transparent</option></select></label>
+</div>
+<main id="main" class="bg-light"></main>
+<script>/*PLAYER*/</script>
+<script>
+const ANIMS = /*ANIMS*/;
+const main = document.getElementById('main');
+const players = [];
+for (const name of Object.keys(ANIMS).sort()) {
+  const data = ANIMS[name];
+  const fig = document.createElement('figure');
+  const stage = document.createElement('div');
+  stage.className = 'stage';
+  stage.style.width = data.w + 'px';
+  stage.style.height = data.h + 'px';
+  const cap = document.createElement('figcaption');
+  const title = document.createElement('b');
+  title.textContent = name;
+  const info = document.createElement('span');
+  info.textContent = data.w + '×' + data.h + ' · ' + (data.op / data.fr).toFixed(1) + ' s · ' +
+    data.fr + ' fps · ' + data.layers.length + ' layers';
+  cap.append(title, info);
+  fig.append(stage, cap);
+  main.append(fig);
+  const anim = lottie.loadAnimation({ container: stage, renderer: 'svg', loop: true, autoplay: true, animationData: data });
+  // lottie-web draws layers back to front, so reverse the names to match.
+  const names = data.layers.map((l) => l.nm).reverse();
+  const boxes = names.map((n) => {
+    const box = document.createElement('div');
+    box.className = 'box';
+    const tag = document.createElement('i');
+    tag.textContent = n;
+    box.append(tag);
+    stage.append(box);
+    return box;
+  });
+  players.push({ anim, stage, boxes });
+}
+function drawBounds() {
+  if (main.classList.contains('bounds')) {
+    for (const { stage, boxes } of players) {
+      const svg = stage.querySelector('svg');
+      if (!svg) continue;
+      const groups = [...svg.children].filter((el) => el.tagName === 'g')[0];
+      const layers = groups ? [...groups.children] : [];
+      const origin = stage.getBoundingClientRect();
+      boxes.forEach((box, i) => {
+        const r = layers[i] && layers[i].getBoundingClientRect();
+        const hidden = !r || r.width === 0 || getComputedStyle(layers[i]).display === 'none';
+        box.style.visibility = hidden ? 'hidden' : 'visible';
+        if (hidden) return;
+        box.style.left = r.left - origin.left + 'px';
+        box.style.top = r.top - origin.top + 'px';
+        box.style.width = r.width + 'px';
+        box.style.height = r.height + 'px';
+      });
+    }
+  }
+  requestAnimationFrame(drawBounds);
+}
+requestAnimationFrame(drawBounds);
+document.getElementById('bounds').onchange = (e) => main.classList.toggle('bounds', e.target.checked);
+document.getElementById('bg').onchange = (e) => {
+  main.className = 'bg-' + e.target.value + (main.classList.contains('bounds') ? ' bounds' : '');
+};
+document.getElementById('speed').onchange = (e) => players.forEach((p) => p.anim.setSpeed(+e.target.value));
+let playing = true;
+document.getElementById('play').onclick = (e) => {
+  playing = !playing;
+  players.forEach((p) => (playing ? p.anim.play() : p.anim.pause()));
+  e.target.textContent = playing ? 'Pause' : 'Play';
+};
+</script>
+</html>

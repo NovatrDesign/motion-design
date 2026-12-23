@@ -5,8 +5,9 @@ One spec file per animation. The kit turns it into the files each team needs.
 | Output | For | Status |
 |---|---|---|
 | Lottie `.json` | developers (lottie-web) | working (milestone 1) |
-| `.lottie` | developers | milestone 2 |
-| MP4 at 2× size | placing in Figma | milestone 2 |
+| `.lottie` | developers | working (milestone 2) |
+| MP4 at 2× size | placing in Figma | working (milestone 2) |
+| Preview page with bounds toggle | reviewing | working (milestone 2) |
 | After Effects `.jsx` | editing in After Effects | milestone 3 |
 
 ## How it fits together
@@ -22,9 +23,19 @@ out/<name>/         the results
 
 ## Commands
 ```bash
-python3 build.py          # build every spec -> out/<name>/<name>.json
 npm install               # once, gets lottie-web
-node tools/render.mjs     # out/<name>/sheet.png + out/preview.html
+python3 build.py          # every spec -> out/<name>/<name>.json and <name>.lottie
+node tools/render.mjs     # out/<name>/<name>.mp4, sheet.png, and out/preview.html
+```
+Needs Python 3, Node, Playwright with Chromium, and ffmpeg (all free).
+
+## What comes out, per animation
+```
+out/<name>/<name>.json     Lottie for lottie-web
+out/<name>/<name>.lottie   the same, as a .lottie file
+out/<name>/<name>.mp4      2x size, same fps as the spec, one full loop
+out/<name>/sheet.png       10 still frames to check at a glance
+out/preview.html           one page playing everything (open in any browser)
 ```
 
 ## A spec file
@@ -37,6 +48,8 @@ node tools/render.mjs     # out/<name>/sheet.png + out/preview.html
   "fps": 60,
   "duration_seconds": 1.2,
   "loop": true,                   true = the build fails unless the loop is seamless
+  "mp4_background": "white",      optional; a colour NAME from the brand (MP4 cannot be transparent)
+  "mp4_scale": 2,                 optional; 2 = twice the size
   "params": { ... }               options of that component
 }
 ```
