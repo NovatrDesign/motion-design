@@ -2,6 +2,12 @@
 
 Newest first. Update after every piece of work.
 
+## 23 Dec 2026: After Effects real test, prepared (waiting for Vignesh to run one script)
+- Tried to run the test on CDADMIN from the cloud session (attached to "Motion Design Library"). The PC's auto mode blocked the first check twice, even after Vignesh approved in chat. Nothing was run or changed on the PC.
+- Instead: a **self-checking test script**. `motion-kit/out/motion-kit-ae-test.zip` holds `_RUN-THIS-TEST.jsx` plus the two generated scripts. Run the test file in After Effects; it runs both scripts, shows one summary box and saves `ae-test-result.json` next to itself.
+- Then: `node tools/ae-mock.mjs --real <path to ae-test-result.json>` compares what After Effects really made with the Lottie files.
+- The test script itself passes on the mock. Source: `motion-kit/tools/ae-real-test.jsx`; `python3 build.py` refreshes `out/ae-test/`.
+
 ## 23 Dec 2026: Motion Kit milestone 3 built (waiting for Vignesh to run the scripts in After Effects)
 - Each spec now also gives an **After Effects script**: `motion-kit/out/<name>/<name>.jsx`. One composition, every element its own shape layer.
 - **Mock test** (`node tools/ae-mock.mjs`): both scripts pass. It checks old-style JavaScript, the three known ExtendScript traps, and frame-by-frame values against the Lottie (difference under 0.001%; limit is 2%).

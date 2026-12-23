@@ -78,3 +78,9 @@ Brand values in `presets/novatr.json` come from the 23 Dec 2026 handoff notes, n
 - The mock test checks: old-style JavaScript only, no chained ternaries, no stale handles,
   no missing properties, right value sizes, and frame-by-frame values against the Lottie.
   The mock is our model of After Effects, not After Effects. A real run is the final test.
+
+## Testing in real After Effects
+1. `python3 build.py` fills `out/ae-test/` with every `.jsx` plus `_RUN-THIS-TEST.jsx`.
+2. Copy that folder to the After Effects computer. In After Effects: File > Scripts > Run Script File… and pick `_RUN-THIS-TEST.jsx`.
+3. It saves `ae-test-result.json` in the same folder (needs Preferences > Scripting & Expressions > "Allow Scripts to Write Files and Access Network").
+4. Back here: `node tools/ae-mock.mjs --real path/to/ae-test-result.json`.

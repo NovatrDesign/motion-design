@@ -13,6 +13,7 @@ Writes into out/<name>/:
 Then run `node tools/render.mjs` for the MP4s, check sheets and preview page.
 """
 import json
+import shutil
 import sys
 import zipfile
 from pathlib import Path
@@ -75,6 +76,19 @@ def build(spec_path):
           f"{', seamless loop checked' if scene.loop else ''} -> {out.relative_to(HERE)} + .lottie + .jsx")
 
 
+def make_ae_test_folder():
+    """out/ae-test/: every .jsx plus the self-checking test, ready to copy to an After Effects computer."""
+    folder = HERE / "out" / "ae-test"
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in folder.glob("*"):
+        old.unlink()
+    for jsx in sorted((HERE / "out").glob("*/*.jsx")):
+        if jsx.parent != folder:
+            shutil.copy(jsx, folder / jsx.name)
+    shutil.copy(HERE / "tools" / "ae-real-test.jsx", folder / "_RUN-THIS-TEST.jsx")
+
+
 if __name__ == "__main__":
     for path in (sys.argv[1:] or sorted((HERE / "specs").glob("*.json"))):
         build(path)
+    make_ae_test_folder()

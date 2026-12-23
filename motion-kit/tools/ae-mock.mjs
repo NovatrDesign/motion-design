@@ -94,6 +94,7 @@ function handle(node) {
       node.children.push(child);
       return handle(child);
     },
+    valueAtTime(t) { needLeaf('valueAtTime'); const v = aeValue(node, t); return DIMS[node.type] === 1 ? v[0] : v; },
     setValue(v) { needLeaf('setValue'); if (node.keys.length) throw new Error('setValue on a property that has keyframes'); node.value = check(v); },
     setValueAtTime(t, v) {
       needLeaf('setValueAtTime');
@@ -121,23 +122,31 @@ function handle(node) {
   };
 }
 
+class CompItem {}
 function makeApp() {
-  const state = { comps: [], alerts: [], undo: 0 };
+  const state = { comps: [], alerts: [], undo: 0, items: [] };
   const app = {
+    version: 'mock',
     beginUndoGroup() { state.undo++; }, endUndoGroup() { state.undo--; },
-    project: { items: { addComp(name, w, h, par, duration, fps) {
+    project: { get numItems() { return state.items.length; }, item(i) { return state.items[i - 1]; },
+      items: { addComp(name, w, h, par, duration, fps) {
       if (!(duration > 0 && fps > 0 && w > 0 && h > 0)) throw new Error('addComp: bad size, length or frame rate');
       const comp = { name, w, h, duration, fps, layers: [], bgColor: [0, 0, 0] };
       state.comps.push(comp);
-      return { get name() { return name; },
-        set bgColor(v) { if (!Array.isArray(v) || v.length !== 3) throw new Error('bgColor needs 3 numbers'); comp.bgColor = v; },
-        openInViewer() {},
-        layers: { addShape() {
-          const layer = { name: 'Shape Layer', children: [makeNode('ADBE Root Vectors Group', 'contents'), makeNode('ADBE Transform Group')] };
-          comp.layers.unshift(layer); // new layers go on top
-          return { get name() { return layer.name; }, set name(v) { layer.name = v; },
-            property(id) { const c = layer.children.find((x) => x.matchName === id); return c ? handle(c) : null; } };
-        } } };
+      const layerApi = (layer) => ({ get name() { return layer.name; }, set name(v) { layer.name = v; },
+        property(id) { const c = layer.children.find((x) => x.matchName === id); return c ? handle(c) : null; } });
+      const item = Object.assign(new CompItem(), { name, width: w, height: h, duration, frameRate: fps,
+        layer(i) { return layerApi(comp.layers[i - 1]); },
+        openInViewer() {} });
+      Object.defineProperty(item, 'numLayers', { get() { return comp.layers.length; } });
+      Object.defineProperty(item, 'bgColor', { set(v) { if (!Array.isArray(v) || v.length !== 3) throw new Error('bgColor needs 3 numbers'); comp.bgColor = Array.from(v); } });
+      item.layers = { addShape() {
+        const layer = { name: 'Shape Layer', children: [makeNode('ADBE Root Vectors Group', 'contents'), makeNode('ADBE Transform Group')] };
+        comp.layers.unshift(layer); // new layers go on top
+        return layerApi(layer);
+      } };
+      state.items.push(item);
+      return item;
     } } },
   };
   return { app, state };
@@ -201,10 +210,23 @@ function lint(src) {
   return problems;
 }
 
-function run(src) {
+// Minimal File / Folder, enough for the test runner. Only touches the given folder.
+function makeFs(dir, scriptName) {
+  class MFile {
+    constructor(p) { this.fsName = p; this.name = encodeURI(path.basename(p)); }
+    get parent() { const d = path.dirname(this.fsName); return { fsName: d, getFiles: (mask) => fs.readdirSync(d).filter((f) => f.endsWith(mask.replace('*', ''))).sort().map((f) => new MFile(path.join(d, f))) }; }
+    open(mode) { this.mode = mode; this.buf = ''; return true; }
+    read() { return fs.readFileSync(this.fsName, 'utf8'); }
+    write(t) { this.buf += t; return true; }
+    close() { if (this.mode === 'w') fs.writeFileSync(this.fsName, this.buf); }
+  }
+  return { File: MFile, $: { fileName: path.join(dir, scriptName) } };
+}
+
+function run(src, extra = {}) {
   const { app, state } = makeApp();
-  const ctx = vm.createContext({ app, Shape, KeyframeEase, PropertyValueType: PVT, KeyframeInterpolationType: KIT,
-    alert: (m) => state.alerts.push(String(m)) });
+  const ctx = vm.createContext({ app, Shape, KeyframeEase, CompItem, PropertyValueType: PVT, KeyframeInterpolationType: KIT,
+    alert: (m) => state.alerts.push(String(m)), ...extra });
   // Take away modern helpers that ExtendScript does not have, so using one fails here too.
   vm.runInContext(`(function(){var a=['map','forEach','filter','indexOf','reduce','some','every','find','includes','fill'];
     for(var i=0;i<a.length;i++){delete Array.prototype[a[i]];} delete Array.isArray; delete Object.keys; delete Object.assign;
@@ -277,7 +299,58 @@ function selfTest() {
   console.log(`mock self-test: catches ${Object.keys(bad).length + 2} of ${Object.keys(bad).length + 2} planted mistakes`);
 }
 
+// Compare what real After Effects reported (ae-test-result.json) with the Lottie files.
+function compareReal(file) {
+  const real = JSON.parse(fs.readFileSync(file, 'utf8'));
+  console.log(`After Effects version ${real.ae_version}: ${real.ran_without_error} of ${real.scripts} scripts ran without errors`);
+  let bad = real.ran_without_error !== real.scripts || real.scripts === 0;
+  for (const r of real.results) {
+    if (r.error) { console.log(`FAIL ${r.script}: ${r.error}`); continue; }
+    const lottie = JSON.parse(fs.readFileSync(path.join(out, r.script, r.script + '.json'), 'utf8'));
+    const notes = []; let worst = { pct: 0 };
+    const c = r.comp;
+    if (c.width !== lottie.w || c.height !== lottie.h || Math.abs(c.fps - lottie.fr) > 0.001 || Math.abs(c.duration * c.fps - lottie.op) > 0.01) notes.push('size, length or frame rate differs');
+    if (c.layers.length !== lottie.layers.length) notes.push(`${c.layers.length} layers, expected ${lottie.layers.length}`);
+    lottie.layers.forEach((ll, i) => {
+      const al = c.layers[i];
+      if (!al || al.name !== ll.nm) { notes.push(`layer ${i + 1}: expected "${ll.nm}", got "${al && al.name}"`); return; }
+      const lit = (ty) => ll.shapes[0].it.find((x) => x.ty === ty);
+      const pairs = [['position', ll.ks.p, 2, Math.max(lottie.w, lottie.h)], ['scale', ll.ks.s, 2, 100], ['rotation', ll.ks.r, 1, 360], ['opacity', ll.ks.o, 1, 100]];
+      if (lit('fl')) pairs.push(['fill', lit('fl').c, 3, 1]);
+      if (lit('st')) pairs.push(['stroke', lit('st').c, 3, 1]);
+      if (lit('tm')) pairs.push(['trim_end', lit('tm').e, 1, 100]);
+      for (const [label, lprop, n, range] of pairs) {
+        const got = al.props[label];
+        if (!got) { notes.push(`${ll.nm}: no ${label} in After Effects`); continue; }
+        got.frames.forEach((a, f) => { const l = lottieValue(lprop, f); for (let d = 0; d < n; d++) {
+          const pct = Math.abs(a[d] - l[d]) / range * 100;
+          if (pct > worst.pct) worst = { pct, where: `${ll.nm} ${label}, frame ${f}` };
+        } });
+      }
+    });
+    const ok = !notes.length && worst.pct <= TOLERANCE;
+    if (!ok) bad = true;
+    console.log(`${ok ? 'PASS' : 'FAIL'} ${r.script}: ${c.layers.length} layers, biggest difference from Lottie ${worst.pct.toFixed(4)}%${worst.where ? ' (' + worst.where + ')' : ''}${notes.length ? '; ' + notes.join('; ') : ''}`);
+  }
+  return !bad;
+}
+
 selfTest();
+const realArg = process.argv.indexOf('--real');
+if (realArg > 0) process.exit(compareReal(process.argv[realArg + 1]) ? 0 : 1);
+
+// The test runner that goes to the After Effects computer must itself work: run it on the mock.
+{
+  const dir = path.join(out, 'ae-test');
+  const runner = fs.readFileSync(path.join(dir, '_RUN-THIS-TEST.jsx'), 'utf8');
+  const problems = lint(runner);
+  if (problems.length) { console.log('FAIL test runner: ' + problems.join('; ')); process.exit(1); }
+  const state = run(runner, makeFs(dir, '_RUN-THIS-TEST.jsx'));
+  console.log('test runner on the mock says: ' + state.alerts.join(' | ').replace(/\s+/g, ' '));
+  const okReal = compareReal(path.join(dir, 'ae-test-result.json'));
+  fs.rmSync(path.join(dir, 'ae-test-result.json'));
+  if (!okReal) { console.log('FAIL test runner: its result did not match'); process.exit(1); }
+}
 let failed = false;
 for (const d of fs.readdirSync(out, { withFileTypes: true })) {
   const jsx = path.join(out, d.name, d.name + '.jsx');
