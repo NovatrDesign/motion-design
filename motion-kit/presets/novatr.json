@@ -1,0 +1,50 @@
+{
+  "_note": "ONE place for brand values. Source: the 23 Dec 2026 handoff notes. NOT yet checked against Figma or the Brain repo. Replace this file when the Brain repo is connected (milestone 5).",
+  "brands": {
+    "product": {
+      "_note": "Novatr for Work and the learner platform.",
+      "colors": {
+        "primary": "#198BEE",
+        "accent_green": "#54E4AD",
+        "accent_sky": "#27B6DA",
+        "white": "#FFFFFF",
+        "ink": "#1D2939"
+      },
+      "_unverified": {
+        "ink": "Not in the handoff. Taken from the heading colour seen on the Figma pages Video 01-07 (docs/status.md, 22 Dec). Confirm.",
+        "mist_blue_palette": "Named in the handoff, but no values given. Not used yet."
+      },
+      "fonts": {
+        "main": "Figtree",
+        "italic_accent": "Marjorie",
+        "letter_spacing_percent": [-2, -4]
+      }
+    },
+    "youtube": {
+      "_note": "YouTube motion graphics. 4K, 25 fps.",
+      "colors": {
+        "bg_dark": "#140B2E",
+        "bg_purple": "#4509A2",
+        "white": "#FFFFFF"
+      },
+      "_unverified": {
+        "teal_to_sky_gradient": "Named in the handoff, but no values given. Not used yet."
+      },
+      "fonts": {
+        "main": "Clash Grotesk",
+        "secondary": "Figtree",
+        "handwritten": "Catways"
+      },
+      "video": { "size": [3840, 2160], "fps": 25 }
+    }
+  },
+  "easings": {
+    "_note": "Each easing is a cubic-bezier curve [x1, y1, x2, y2], the same numbers CSS and Figma use. Starting set; replace with the Brain repo's motion rules.",
+    "linear": [0.0, 0.0, 1.0, 1.0],
+    "ease_in_out": [0.65, 0.0, 0.35, 1.0],
+    "ease_out": [0.16, 1.0, 0.3, 1.0],
+    "ease_in": [0.7, 0.0, 0.84, 0.0],
+    "soft_out": [0.33, 1.0, 0.68, 1.0],
+    "soft_in": [0.32, 0.0, 0.67, 0.0]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "loader-dots",
+  "component": "loader_dots",
+  "brand": "product",
+  "size": [240, 120],
+  "fps": 60,
+  "duration_seconds": 1.2,
+  "loop": true,
+  "params": {
+    "count": 3,
+    "dot_size": 20,
+    "gap": 16,
+    "lift": 22,
+    "colors": ["primary", "accent_sky", "accent_green"]
+  }
+}

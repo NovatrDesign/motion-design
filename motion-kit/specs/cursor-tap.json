@@ -1,0 +1,17 @@
+{
+  "name": "cursor-tap",
+  "component": "cursor_tap",
+  "brand": "product",
+  "size": [360, 240],
+  "fps": 60,
+  "duration_seconds": 3.0,
+  "loop": true,
+  "params": {
+    "button_size": [168, 56],
+    "button_radius": 28,
+    "button_color": "primary",
+    "done_color": "accent_green",
+    "cursor_start": [304, 192],
+    "cursor_scale": 1.5
+  }
+}

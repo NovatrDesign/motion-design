@@ -1,0 +1,103 @@
+"""The "scene": a plain description of an animation that every output is made from.
+
+A component (loader, cursor tap, ...) builds a Scene. The Lottie writer, and
+later the After Effects writer, both read the same Scene, so they stay in step.
+
+Rules the Scene enforces:
+- one element = one layer (so each stays editable in After Effects)
+- no shadows and no blur (there is simply no way to ask for them)
+- every animated value is a list of keyframes with a named easing
+"""
+from dataclasses import dataclass, field
+
+# Things that can be animated on an element, and how many numbers each needs.
+ANIMATABLE = {
+    "position": 2,   # [x, y] in pixels
+    "scale": 2,      # [x%, y%], 100 = normal size
+    "rotation": 1,   # degrees
+    "opacity": 1,    # 0-100
+    "fill": 3,       # [r, g, b], each 0-1
+    "stroke": 3,     # [r, g, b], each 0-1
+    "trim_end": 1,   # 0-100, how much of a line is drawn
+}
+
+
+def hex_to_rgb(value):
+    value = value.lstrip("#")
+    if len(value) != 6:
+        raise ValueError(f"Colour must look like #198BEE, got {value!r}")
+    return [round(int(value[i:i + 2], 16) / 255, 4) for i in (0, 2, 4)]
+
+
+@dataclass
+class Key:
+    frame: float
+    value: list
+    ease: str = "linear"   # easing used from THIS keyframe to the next one
+
+
+@dataclass
+class Element:
+    name: str
+    shape: dict                      # {"type": "ellipse"|"rect"|"path", ...}
+    position: list = field(default_factory=lambda: [0, 0])
+    scale: list = field(default_factory=lambda: [100, 100])
+    rotation: float = 0
+    opacity: float = 100
+    fill: list | None = None         # [r, g, b] or None
+    stroke: list | None = None       # [r, g, b] or None
+    stroke_width: float = 0
+    trim_end: float | None = None    # set to use "draw on" for a line
+    tracks: dict = field(default_factory=dict)   # property name -> [Key, ...]
+
+    def animate(self, prop, keys):
+        """keys: list of (frame, value) or (frame, value, ease)."""
+        if prop not in ANIMATABLE:
+            raise ValueError(f"{self.name}: cannot animate {prop!r}")
+        out = []
+        for k in keys:
+            frame, value = k[0], k[1]
+            ease = k[2] if len(k) > 2 else "linear"
+            if not isinstance(value, (list, tuple)):
+                value = [value]
+            if len(value) != ANIMATABLE[prop]:
+                raise ValueError(f"{self.name}.{prop}: needs {ANIMATABLE[prop]} numbers, got {value}")
+            out.append(Key(frame, list(value), ease))
+        if [k.frame for k in out] != sorted({k.frame for k in out}):
+            raise ValueError(f"{self.name}.{prop}: keyframes must be in time order, no repeats")
+        self.tracks[prop] = out
+        return self
+
+
+@dataclass
+class Scene:
+    name: str
+    width: int
+    height: int
+    fps: float
+    frames: int                      # total length in frames
+    loop: bool
+    easings: dict                    # name -> [x1, y1, x2, y2]
+    elements: list = field(default_factory=list)   # first = at the back
+
+    def add(self, element):
+        if any(e.name == element.name for e in self.elements):
+            raise ValueError(f"Two elements are both called {element.name!r}")
+        self.elements.append(element)
+        return element
+
+    def check(self):
+        """Stop the build if the scene breaks a rule. Returns a list of notes."""
+        problems = []
+        for el in self.elements:
+            for prop, keys in el.tracks.items():
+                for k in keys:
+                    if k.ease not in self.easings:
+                        problems.append(f"{el.name}.{prop}: unknown easing {k.ease!r}")
+                    if not 0 <= k.frame <= self.frames:
+                        problems.append(f"{el.name}.{prop}: keyframe at frame {k.frame} is outside 0-{self.frames}")
+                if self.loop and keys[0].value != keys[-1].value:
+                    problems.append(
+                        f"{el.name}.{prop}: loop is not seamless (starts at {keys[0].value}, ends at {keys[-1].value})")
+        if problems:
+            raise ValueError("Scene check failed:\n  " + "\n  ".join(problems))

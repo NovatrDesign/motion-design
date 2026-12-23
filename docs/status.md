@@ -2,6 +2,14 @@
 
 Newest first. Update after every piece of work.
 
+## 23 Dec 2026: Motion Kit started (milestone 1 built, waiting for Vignesh's check-in)
+- New, separate project in this repo: **`motion-kit/`** (PRD: the 23 Dec handoff in chat). Nothing from the AEC videos project was changed or removed.
+- The repo had no earlier animation code (no Lottie or After Effects generators). Rebuilt from the handoff's description.
+- Built: the spec format (`motion-kit/specs/*.json`), one presets file (`motion-kit/presets/novatr.json`), the Lottie writer, and two components: **loader-dots** and **cursor-tap**.
+- Checked: both play in lottie-web in a real browser with no errors; the build refuses loops that are not seamless. Check images: `motion-kit/out/<name>/sheet.png`; playable page: `motion-kit/out/preview.html`.
+- Not done yet: MP4, .lottie, the preview page with bounds toggle (milestone 2); After Effects (milestone 3).
+- Open questions for Vignesh: Brain repo name + access; were the two old generators saved (samparizo/PRODPIPER?); Mist blue palette values; confirm the dark "ink" colour #1D2939; which existing animation to rebuild for the final test.
+
 ## 22 Dec 2026: clips and VO are on Vignesh's PC; working locally on a branch
 - Clips (YouTube + official Navisworks/Revit videos) and the 6 VO files are on Vignesh's PC in `D:\AEC-Video`. Stock video is on hold.
 - The cloud session couldn't open that folder: the PC (CDADMIN) refused the Remote Control connection with `claude_code_other_account`.

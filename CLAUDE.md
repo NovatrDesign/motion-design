@@ -26,6 +26,7 @@ This repo holds Novatr's **AEC Software training videos** project: the brief, tr
 | Working locally on branch `local/aec-video` (clips + VO on Vignesh's PC) | `docs/handoff-local-aec-video.md` |
 | Visual style reference (v3) | Figma pages "Video 01"–"Video 07" (light look) |
 | v2 deck frame ids (to reuse) | HANDOFF §9 (not `scripts/rows.txt`, which is an older draft) |
+| Motion Kit (separate project: spec → Lottie / MP4 / After Effects) | `motion-kit/README.md` |
 | After Effects plan | HANDOFF §8.2 and `docs/edit-handoff-2dec.md` |
 
 ## Figma
