@@ -8,7 +8,7 @@ Newest first. Update after every piece of work.
 - Layers can now be shown for only part of the time (needed by `sequence`). This added a few lines to the shared After Effects code again.
 - A wrong colour name in a spec now gives a clear message listing the colours that exist.
 - Checked: 48 specs pass the mock After Effects test and the stress test (426 builds); all play in lottie-web.
-- Not checked: real After Effects (nothing yet). AE test on the PC: the folder `motion-kit-ae-test-v2` (44 scripts) is still the one to run. It covers shapes and text, but not `sequence`, the layer time windows or the 3 newest components. Copying the newest set (48 scripts) to the PC was blocked by the PC's auto mode, so it was not done; the newest set is `motion-kit/out/motion-kit-ae-test.zip` in the repo.
+- Not checked: real After Effects (nothing yet). AE test on the PC: **update:** Vignesh approved the copy; the newest set (48 scripts + `_RUN-THIS-TEST.jsx`) is now in `D:\Video Production Engine\motion-kit-ae-test-v3` (checksum matches). Run that one; the folders `motion-kit-ae-test` and `-v2` can be deleted. Earlier note: It covers shapes and text, but not `sequence`, the layer time windows or the 3 newest components. Copying the newest set (48 scripts) to the PC was blocked by the PC's auto mode, so it was not done; the newest set is `motion-kit/out/motion-kit-ae-test.zip` in the repo.
 
 ## 24 Dec 2026 (later): Motion Kit text support; 38 components
 - **Text now works.** In Lottie, MP4, WebM and GIF the text is outlines (looks right everywhere). In After Effects it is a real, editable text layer.
