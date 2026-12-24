@@ -11,9 +11,9 @@ One spec file per animation. The kit turns it into the files each team needs.
 | WebM with see-through background | web pages, video editors | working |
 | GIF (normal size, 30 fps) | chat, docs, slides | working |
 | `poster.png` still (2× size, see-through) | thumbnails, "reduced motion" fallback | working |
-| After Effects `.jsx` | editing in After Effects | passes the mock test; waiting for a real After Effects run (milestone 3) |
+| After Effects `.jsx` | editing in After Effects | working: 48 animations passed in real After Effects 2027 on 24 Dec 2026; the 41 added later pass the mock test only (see `PHASE-1.md`) |
 
-**81 components so far** (product screens, callouts for videos, and text pieces). See [`CATALOG.md`](CATALOG.md) for each one: what it does, its options, and a picture.
+**81 components** (Phase 1 closed on 24 Dec 2026, see [`PHASE-1.md`](PHASE-1.md)) (product screens, callouts for videos, and text pieces). See [`CATALOG.md`](CATALOG.md) for each one: what it does, its options, and a picture.
 
 ## How it fits together
 ```
@@ -162,6 +162,7 @@ Brand values in `presets/novatr.json` come from the 23 Dec 2026 handoff notes, n
 
 ## Testing in real After Effects
 1. `python3 build.py` fills `out/ae-test/` with every `.jsx` plus `_RUN-THIS-TEST.jsx`.
+   It also fills `out/ae-test-new/` with only the scripts not yet passed in real After Effects (`tools/ae-real-tested.txt` lists the ones that have).
 2. Copy that folder to the After Effects computer. In After Effects: File > Scripts > Run Script File… and pick `_RUN-THIS-TEST.jsx`.
 3. It saves `ae-test-result.json` in the same folder (needs Preferences > Scripting & Expressions > "Allow Scripts to Write Files and Access Network").
 4. Back here: `node tools/ae-mock.mjs --real path/to/ae-test-result.json`.

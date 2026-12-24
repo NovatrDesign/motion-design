@@ -98,14 +98,24 @@ def make_ae_test_folder():
     folder.mkdir(parents=True, exist_ok=True)
     for old in folder.glob("*"):
         old.unlink()
+    # out/ae-test-new/: only the scripts that have NOT yet passed in real After Effects
+    # (tools/ae-real-tested.txt lists the ones that have). Empty of scripts when all have passed.
+    newer = HERE / "out" / "ae-test-new"
+    newer.mkdir(parents=True, exist_ok=True)
+    for old in newer.glob("*"):
+        old.unlink()
+    tested = set((HERE / "tools" / "ae-real-tested.txt").read_text().split())
     for jsx in sorted((HERE / "out").glob("*/*.jsx")):
-        if jsx.parent != folder:
+        if jsx.parent not in (folder, newer):
             shutil.copy(jsx, folder / jsx.name)
-    shutil.copy(HERE / "tools" / "ae-real-test.jsx", folder / "_RUN-THIS-TEST.jsx")
-    # The same folder as one zip, easy to send. Fixed date so the zip only changes when a script does.
-    with zipfile.ZipFile(HERE / "out" / "motion-kit-ae-test.zip", "w", zipfile.ZIP_DEFLATED) as z:
-        for f in sorted(folder.glob("*.jsx")):
-            z.writestr(zipfile.ZipInfo(f.name, date_time=(2026, 1, 1, 0, 0, 0)), f.read_bytes(), zipfile.ZIP_DEFLATED)
+            if jsx.stem not in tested:
+                shutil.copy(jsx, newer / jsx.name)
+    for target, zip_name in [(folder, "motion-kit-ae-test.zip"), (newer, "motion-kit-ae-test-new.zip")]:
+        shutil.copy(HERE / "tools" / "ae-real-test.jsx", target / "_RUN-THIS-TEST.jsx")
+        # The same folder as one zip, easy to send. Fixed date so the zip only changes when a script does.
+        with zipfile.ZipFile(HERE / "out" / zip_name, "w", zipfile.ZIP_DEFLATED) as z:
+            for f in sorted(target.glob("*.jsx")):
+                z.writestr(zipfile.ZipInfo(f.name, date_time=(2026, 1, 1, 0, 0, 0)), f.read_bytes(), zipfile.ZIP_DEFLATED)
 
 
 def write_schema():
