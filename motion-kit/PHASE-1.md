@@ -8,7 +8,8 @@ Phase 1 built the kit, 81 components and 89 ready animations, and proved the Aft
 
 - It shows all 89 animations playing, with a search box, a frame slider and links to every file.
 - It is public, with no login, because this repository is public.
-- It is served by GitHub Pages from the branch `claude/zen-einstein-1ybuqf`, folder `/ (root)`. The link only works after Pages is switched on (Settings > Pages). The cloud session could not switch it on or open the link, so **the hosted page itself has not been opened by Claude**. The same files, served the same way on a test server, played all 89 animations with 0 errors and 0 broken file links (534 links).
+- It is served by GitHub Pages from the branch `claude/zen-einstein-1ybuqf`, folder `/ (root)` (Settings > Pages). Vignesh switched Pages on at about 2 pm on 24 Dec.
+- **Checked on the hosted page at 2:12 pm:** it opens, all 89 animations are there and playing, 0 errors, and all 534 file links work.
 - To change what the page shows: run `npm run all` in `motion-kit/`, commit and push. Pages updates by itself a minute or two later.
 
 ## What you get for each animation
@@ -44,7 +45,6 @@ Also: `CATALOG.md` (every component, its options, a picture), `specs/spec.schema
 - **The WebM in a real editor.** The files are VP9 with a see-through background (checked with ffprobe only). Nobody has dropped one into Premiere, After Effects or DaVinci.
 - **The callouts over real footage.** Highlight box, spotlight ring, number pin and the others have only been seen on a plain background, never on a screen recording.
 - **How the After Effects result looks.** The real test compares numbers. Nobody has yet looked at a text pill in After Effects to see the text sits in the middle.
-- **The hosted preview page** (see Preview above).
 - **The brand values.** Colours and fonts come from the 23 Dec handoff notes, not from Figma or the Brain repo.
 - Lottie players other than lottie-web (iOS, Android, the dotLottie player).
 
