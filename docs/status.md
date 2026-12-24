@@ -7,7 +7,7 @@ Newest first. Update after every piece of work.
 - Result: **48 of 48 scripts ran without errors.** Compared with `node tools/ae-mock.mjs --real`: **all 48 PASS**, every layer and every frame matches the Lottie files; the biggest difference anywhere is 0.014% (allowed: 2%).
 - This covers shapes, colours, trims, **text layers** (Figtree Medium / SemiBold / Bold / ExtraBold were all found, no font swapped) and the **layer in/out times** in `video-scene-demo` (20 layers).
 - Not covered by this run: the 14 components added after the v3 set (same code paths), and how things *look* (the test compares numbers; text position inside pills is worth one look by eye).
-- The comparison ran on the PC, in `motion-kit-ae-test-v3\_compare` (a small copy of the checker and the Lottie files). That folder and the older `motion-kit-ae-test` and `-v2` folders can be deleted.
+- The comparison ran on the PC, in `motion-kit-ae-test-v3\_compare` (a small copy of the checker and the Lottie files). **Update:** Vignesh approved the clean-up; `_compare`, `motion-kit-ae-test` and `motion-kit-ae-test-v2` are deleted. Only `motion-kit-ae-test-v3` (48 scripts, the runner and `ae-test-result.json`) is left on the PC.
 
 ## 24 Dec 2026 (night): After Effects test run by Vignesh (result not read yet); 14 more components (56 total)
 - **Vignesh ran `_RUN-THIS-TEST.jsx` from `motion-kit-ae-test-v3` in After Effects 2027.** The result file should be `D:\Video Production Engine\motion-kit-ae-test-v3\ae-test-result.json`. Reading it from the cloud session was blocked by the PC's auto mode, so **the comparison has not been done yet**. Next: get the file (Vignesh approves the read, or uploads the file), then `node tools/ae-mock.mjs --real <file>`.
