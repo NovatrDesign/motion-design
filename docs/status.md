@@ -11,7 +11,7 @@ Newest first. Update after every piece of work.
 - Checked: 44 specs pass the mock After Effects test and the stress test (396 builds); all play in lottie-web; Lottie files of all older animations are byte-for-byte unchanged.
 - **Not checked, and the biggest open risk:** text in real After Effects. The mock only models what the scripting guide says. Things that may differ: the font name After Effects expects ("Figtree-SemiBold" style names), letter spacing, and the exact vertical position of text against the shapes.
 - Limits: one line per text; text colour cannot animate; no automatic line breaks.
-- AE test on the PC: REPLACE_ME
+- **AE test on the PC "Vignesh":** the new set (44 scripts + `_RUN-THIS-TEST.jsx`) is in `D:\Video Production Engine\motion-kit-ae-test-v2` (checksum matches). Run that one; the older folder `motion-kit-ae-test` (2 scripts) can be deleted. Figtree is installed on that PC (static files, all weights), so text should find its font. The test makes 44 compositions in the open project.
 
 ## 24 Dec 2026: Motion Kit now 31 components (10 video callouts added); After Effects real test still waiting
 - **After Effects real test: not run yet** (Vignesh, 24 Dec: "not yet"). Steps are in the entry below. The folder on the PC was checked again: no result file.
