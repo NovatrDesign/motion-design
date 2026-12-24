@@ -102,6 +102,10 @@ def make_ae_test_folder():
         if jsx.parent != folder:
             shutil.copy(jsx, folder / jsx.name)
     shutil.copy(HERE / "tools" / "ae-real-test.jsx", folder / "_RUN-THIS-TEST.jsx")
+    # The same folder as one zip, easy to send. Fixed date so the zip only changes when a script does.
+    with zipfile.ZipFile(HERE / "out" / "motion-kit-ae-test.zip", "w", zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(folder.glob("*.jsx")):
+            z.writestr(zipfile.ZipInfo(f.name, date_time=(2026, 1, 1, 0, 0, 0)), f.read_bytes(), zipfile.ZIP_DEFLATED)
 
 
 def write_schema():
