@@ -86,6 +86,26 @@ class Scene:
         self.elements.append(element)
         return element
 
+    def zoom(self, k):
+        """Make the whole animation k times bigger (for example for 4K video).
+        Sizes, positions and line thicknesses grow; timing does not change."""
+        if k == 1:
+            return
+        mul = lambda v: [round(x * k, 3) for x in v]
+        self.width, self.height = round(self.width * k), round(self.height * k)
+        for el in self.elements:
+            el.position = mul(el.position)
+            el.stroke_width = el.stroke_width * k
+            shape = el.shape = dict(el.shape)
+            if "size" in shape:
+                shape["size"] = mul(shape["size"])
+            if "radius" in shape:
+                shape["radius"] = shape["radius"] * k
+            if "points" in shape:
+                shape["points"] = [mul(pt) for pt in shape["points"]]
+            for key in el.tracks.get("position", []):
+                key.value = mul(key.value)
+
     def check(self):
         """Stop the build if the scene breaks a rule. Returns a list of notes."""
         problems = []

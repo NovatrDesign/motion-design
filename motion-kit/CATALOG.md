@@ -2,7 +2,7 @@
 
 Made by `python3 build.py`. Do not edit by hand.
 
-21 components. To use one: copy its example spec in `specs/`, change the options, run the build.
+31 components. To use one: copy its example spec in `specs/`, change the options, run the build.
 
 ## arrow_nudge
 
@@ -21,6 +21,25 @@ Example spec: `specs/arrow-nudge.json`
 | `arrow_color` | `"white"` | arrow colour |
 | `direction` | `"right"` | right, down, left or up |
 | `nudge` | `7` | how far the arrow moves, in pixels |
+
+## arrow_point
+
+Callout: an arrow draws toward a spot, then bobs to keep attention. Fades at the end.
+
+Layers: Arrow.
+
+Example spec: `specs/arrow-point.json`
+
+![arrow-point](out/arrow-point/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `length` | `120` | arrow length |
+| `angle` | `135` | direction it points: 0 = up, 90 = right, 180 = down |
+| `color` | `"primary"` | colour |
+| `thickness` | `6` | line thickness |
+| `head` | `20` | size of the arrow head |
+| `bob` | `10` | how far it bobs |
 
 ## audio_bars
 
@@ -81,6 +100,62 @@ Example spec: `specs/checkbox-tick.json`
 | `outline_opacity` | `35` | outline opacity, 0-100 |
 | `check_color` | `"white"` | tick colour |
 
+## checklist_reveal
+
+Checklist: rows appear one by one; each gets a round tick and a text placeholder line. Then it resets.
+
+Layers: for each row: Line n, Badge n, Tick n.
+
+Example spec: `specs/checklist-reveal.json`
+
+![checklist-reveal](out/checklist-reveal/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `rows` | `3` | how many rows |
+| `row_gap` | `44` | distance between rows |
+| `badge_size` | `28` | tick badge diameter |
+| `badge_color` | `"accent_green"` | badge colour |
+| `tick_color` | `"white"` | tick colour |
+| `line_color` | `"ink"` | placeholder line colour |
+| `line_opacity` | `22` | placeholder line opacity, 0-100 |
+| `lengths` | `[170, 130, 150]` | length of each placeholder line, used in turn |
+
+## circle_scribble
+
+Callout: a hand-drawn style loop draws around a word or button, holds, then fades.
+
+Layers: Loop.
+
+Example spec: `specs/circle-scribble.json`
+
+![circle-scribble](out/circle-scribble/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `size` | `[200, 90]` | loop width and height |
+| `color` | `"primary"` | colour |
+| `thickness` | `5` | line thickness |
+| `overlap` | `12` | how far the end runs past the start, percent |
+| `wobble` | `5` | how uneven the loop is, in pixels |
+
+## click_marker
+
+Callout: a 'click here' mark. A dot presses and two rings spread out. Loops seamlessly.
+
+Layers: Ring 1, Ring 2, Dot.
+
+Example spec: `specs/click-marker.json`
+
+![click-marker](out/click-marker/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `dot_size` | `22` | dot diameter |
+| `color` | `"primary"` | colour |
+| `spread` | `300` | how big the rings get, percent of the dot |
+| `ring_thickness` | `3` | ring line thickness |
+
 ## confetti_burst
 
 Confetti: small pieces fly out from the centre, spin and fade. For a 'well done' moment.
@@ -98,6 +173,24 @@ Example spec: `specs/confetti-burst.json`
 | `piece_size` | `[10, 6]` | width and height of a piece |
 | `colors` | `["primary", "accent_green", "accent_sky"]` | piece colours, used in turn |
 | `fall` | `26` | how far pieces drop at the end |
+
+## corner_brackets
+
+Callout: four corner marks close in to frame an area, hold, then fade.
+
+Layers: Corner 1..4.
+
+Example spec: `specs/corner-brackets.json`
+
+![corner-brackets](out/corner-brackets/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `size` | `[220, 130]` | framed area width and height |
+| `arm` | `26` | length of each corner arm |
+| `color` | `"primary"` | colour |
+| `thickness` | `5` | line thickness |
+| `travel` | `22` | how far the corners move in |
 
 ## cursor_tap
 
@@ -138,6 +231,24 @@ Example spec: `specs/drag-drop.json`
 | `distance` | `170` | how far apart the card and the zone are |
 | `cursor_scale` | `1.5` | cursor size |
 
+## highlight_box
+
+Callout: a box draws itself around an area (to point at part of a screen), holds, then fades.
+
+Layers: Tint, Box.
+
+Example spec: `specs/highlight-box.json`
+
+![highlight-box](out/highlight-box/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `size` | `[220, 120]` | box width and height |
+| `radius` | `12` | corner radius |
+| `color` | `"primary"` | box colour |
+| `thickness` | `5` | line thickness |
+| `tint` | `10` | opacity of the soft fill inside, 0-100 (0 = none) |
+
 ## like_burst
 
 Like: a heart pops in with a burst of short lines, then goes back to the outline.
@@ -173,6 +284,25 @@ Example spec: `specs/loader-dots.json`
 | `lift` | `22` | how high a dot hops |
 | `colors` | `["primary"]` | dot colours, used in turn |
 
+## lower_third
+
+Name strip for video: an accent bar grows, a panel slides out from it, two text placeholder lines appear. Then it closes.
+
+Layers: Panel, Accent, Title, Subtitle.
+
+Example spec: `specs/lower-third.json`
+
+![lower-third](out/lower-third/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `panel_size` | `[300, 84]` | panel width and height |
+| `panel_color` | `"ink"` | panel colour |
+| `accent_color` | `"primary"` | accent bar colour |
+| `text_color` | `"white"` | placeholder line colour |
+| `radius` | `10` | panel corner radius |
+| `placeholders` | `true` | show the two placeholder lines |
+
 ## menu_close
 
 Menu icon: three lines turn into a cross, then back.
@@ -189,6 +319,24 @@ Example spec: `specs/menu-close.json`
 | `gap` | `14` | space between lines |
 | `thickness` | `5` | line thickness |
 | `color` | `"ink"` | line colour |
+
+## pointer_line
+
+Callout: a dot lands on a spot and a bent line draws out to where a label goes. Holds, then fades.
+
+Layers: Line, End, Dot.
+
+Example spec: `specs/pointer-line.json`
+
+![pointer-line](out/pointer-line/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `rise` | `[70, -60]` | how far the slanted part goes, right and down (minus = up) |
+| `run` | `120` | length of the flat part (minus = to the left) |
+| `color` | `"primary"` | colour |
+| `thickness` | `4` | line thickness |
+| `dot_size` | `14` | dot diameter |
 
 ## progress_bar
 
@@ -285,6 +433,23 @@ Example spec: `specs/spinner-ring.json`
 | `turns` | `2` | full turns per loop |
 | `arc_min` | `20` | shortest arc, percent of the ring |
 | `arc_max` | `70` | longest arc, percent of the ring |
+
+## spotlight_ring
+
+Callout: a ring closes in on a spot, pulses twice, then fades. For pointing at a button or tool.
+
+Layers: Ring, Dot.
+
+Example spec: `specs/spotlight-ring.json`
+
+![spotlight-ring](out/spotlight-ring/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `size` | `72` | ring diameter |
+| `color` | `"primary"` | colour |
+| `thickness` | `5` | line thickness |
+| `dot` | `true` | show a small dot in the middle |
 
 ## step_progress
 
@@ -401,3 +566,21 @@ Example spec: `specs/typing-dots.json`
 | `bubble_color` | `"primary"` | bubble colour |
 | `dot_color` | `"white"` | dot colour |
 | `padding` | `[24, 18]` | space inside the bubble, sides and top |
+
+## underline_draw
+
+Callout: a slightly wavy underline draws under a word, holds, then fades.
+
+Layers: Line 1, Line 2.
+
+Example spec: `specs/underline-draw.json`
+
+![underline-draw](out/underline-draw/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `length` | `220` | underline length |
+| `wave` | `4` | how wavy the line is, in pixels (0 = straight) |
+| `color` | `"primary"` | colour |
+| `thickness` | `6` | line thickness |
+| `double` | `false` | draw a second, shorter line below |

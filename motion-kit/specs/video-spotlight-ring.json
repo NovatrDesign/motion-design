@@ -1,0 +1,16 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "video-spotlight-ring",
+  "component": "spotlight_ring",
+  "brand": "product",
+  "size": [
+    220,
+    220
+  ],
+  "fps": 25,
+  "duration_seconds": 3.0,
+  "loop": true,
+  "zoom": 3,
+  "mp4_scale": 1,
+  "params": {}
+}

@@ -1,6 +1,7 @@
 {
   "mp4_background": "#FFFFFF",
   "mp4_scale": 2,
+  "poster_frame": 108,
   "component": "progress_bar",
   "about": "Progress bar: fills in steps, turns the done colour, then resets.",
   "layers": [

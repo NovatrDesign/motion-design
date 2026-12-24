@@ -1,0 +1,13 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 120,
+  "component": "lower_third",
+  "about": "Name strip for video: an accent bar grows, a panel slides out from it, two text placeholder lines appear. Then it closes.",
+  "layers": [
+    "Panel",
+    "Accent",
+    "Title",
+    "Subtitle"
+  ]
+}

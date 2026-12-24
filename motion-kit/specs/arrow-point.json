@@ -1,0 +1,13 @@
+{
+  "name": "arrow-point",
+  "component": "arrow_point",
+  "brand": "product",
+  "size": [
+    220,
+    220
+  ],
+  "fps": 60,
+  "duration_seconds": 3.0,
+  "loop": true,
+  "params": {}
+}

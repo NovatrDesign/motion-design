@@ -37,7 +37,7 @@ const watch = (page) => {
 
 for (const { name, data, build } of anims) {
   // 1. Contact sheet
-  const page = await browser.newPage({ deviceScaleFactor: 2 });
+  const page = await browser.newPage({ deviceScaleFactor: data.w > 600 ? 1 : 2 });
   watch(page);
   await page.setContent(`<body style="margin:0;background:#fff;font:12px sans-serif;color:#555">
     <div id="sheet" style="display:grid;grid-template-columns:repeat(5,${data.w}px);gap:12px;padding:12px;width:max-content"></div>
@@ -57,6 +57,18 @@ for (const { name, data, build } of anims) {
   }, { data, SHOTS });
   await page.locator('#sheet').screenshot({ path: path.join(out, name, 'sheet.png') });
   await page.close();
+
+  // 1b. poster.png: one still frame at 2x with a see-through background (for a "reduced motion" fallback or a thumbnail)
+  const still = await browser.newPage({ viewport: { width: data.w, height: data.h }, deviceScaleFactor: 2 });
+  watch(still);
+  await still.setContent(`<body style="margin:0;background:transparent">
+    <div id="box" style="width:${data.w}px;height:${data.h}px"></div><script>${player}</script></body>`);
+  await still.evaluate(({ data, frame }) => {
+    lottie.loadAnimation({ container: document.getElementById('box'), renderer: 'svg', loop: false, autoplay: false,
+      animationData: data }).goToAndStop(frame, true);
+  }, { data: JSON.parse(JSON.stringify(data)), frame: build.poster_frame });
+  await still.screenshot({ path: path.join(out, name, 'poster.png'), omitBackground: true });
+  await still.close();
 
   // 2. MP4: one screenshot per frame, then ffmpeg joins them
   let mp4Note = 'mp4 skipped';

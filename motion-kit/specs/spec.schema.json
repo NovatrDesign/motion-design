@@ -1,0 +1,1215 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Novatr Motion Kit spec",
+  "type": "object",
+  "required": [
+    "name",
+    "component",
+    "brand",
+    "size",
+    "fps",
+    "duration_seconds",
+    "loop"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "File name of the outputs."
+    },
+    "component": {
+      "enum": [
+        "arrow_nudge",
+        "arrow_point",
+        "audio_bars",
+        "bar_chart",
+        "checkbox_tick",
+        "checklist_reveal",
+        "circle_scribble",
+        "click_marker",
+        "confetti_burst",
+        "corner_brackets",
+        "cursor_tap",
+        "drag_drop",
+        "highlight_box",
+        "like_burst",
+        "loader_dots",
+        "lower_third",
+        "menu_close",
+        "pointer_line",
+        "progress_bar",
+        "pulse_ring",
+        "scroll_hint",
+        "skeleton_pulse",
+        "spinner_ring",
+        "spotlight_ring",
+        "step_progress",
+        "success_check",
+        "tab_slide",
+        "timer_ring",
+        "toggle_switch",
+        "typing_dots",
+        "underline_draw"
+      ],
+      "description": "Which component to use."
+    },
+    "brand": {
+      "enum": [
+        "product",
+        "youtube"
+      ],
+      "description": "Which colour set in presets/novatr.json."
+    },
+    "size": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Width, height in pixels."
+    },
+    "fps": {
+      "type": "number"
+    },
+    "duration_seconds": {
+      "type": "number"
+    },
+    "loop": {
+      "type": "boolean",
+      "description": "true = the build fails unless the loop is seamless."
+    },
+    "zoom": {
+      "type": "number",
+      "description": "Make everything this many times bigger (for example 3 for 4K video)."
+    },
+    "mp4_background": {
+      "enum": [
+        "accent_green",
+        "accent_sky",
+        "bg_dark",
+        "bg_purple",
+        "ink",
+        "primary",
+        "white"
+      ],
+      "description": "Colour name for the MP4 and GIF background."
+    },
+    "mp4_scale": {
+      "type": "number",
+      "description": "2 = MP4 at twice the size."
+    },
+    "poster_frame": {
+      "type": "number",
+      "description": "Which frame to save as the still image (default: the middle)."
+    },
+    "params": {
+      "type": "object",
+      "description": "Options of the component. See CATALOG.md."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "arrow_nudge"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "button diameter (default: 64)"
+              },
+              "color": {
+                "description": "button colour (default: \"primary\")"
+              },
+              "arrow_color": {
+                "description": "arrow colour (default: \"white\")"
+              },
+              "direction": {
+                "description": "right, down, left or up (default: \"right\")"
+              },
+              "nudge": {
+                "description": "how far the arrow moves, in pixels (default: 7)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "arrow_point"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "length": {
+                "description": "arrow length (default: 120)"
+              },
+              "angle": {
+                "description": "direction it points: 0 = up, 90 = right, 180 = down (default: 135)"
+              },
+              "color": {
+                "description": "colour (default: \"primary\")"
+              },
+              "thickness": {
+                "description": "line thickness (default: 6)"
+              },
+              "head": {
+                "description": "size of the arrow head (default: 20)"
+              },
+              "bob": {
+                "description": "how far it bobs (default: 10)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "audio_bars"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "bars": {
+                "description": "how many bars (default: 5)"
+              },
+              "bar_width": {
+                "description": "bar thickness (default: 8)"
+              },
+              "gap": {
+                "description": "space between bars (default: 8)"
+              },
+              "height": {
+                "description": "tallest bar (default: 56)"
+              },
+              "colors": {
+                "description": "bar colours, used in turn (default: [\"primary\"])"
+              },
+              "levels": {
+                "description": "peak height of each bar, percent (default: [45, 80, 100, 65, 35])"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "bar_chart"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "values": {
+                "description": "height of each bar, percent of max_height (default: [40, 65, 50, 90, 70])"
+              },
+              "max_height": {
+                "description": "tallest possible bar in pixels (default: 110)"
+              },
+              "bar_width": {
+                "description": "bar thickness (default: 18)"
+              },
+              "gap": {
+                "description": "space between bars (default: 14)"
+              },
+              "colors": {
+                "description": "bar colours, used in turn (default: [\"primary\"])"
+              },
+              "highlight": {
+                "description": "number of the bar to highlight (0 = none) (default: 4)"
+              },
+              "highlight_color": {
+                "description": "colour of the highlighted bar (default: \"accent_green\")"
+              },
+              "base_color": {
+                "description": "base line colour (default: \"ink\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "checkbox_tick"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "box size (default: 56)"
+              },
+              "radius": {
+                "description": "corner radius (default: 14)"
+              },
+              "color": {
+                "description": "fill colour (default: \"primary\")"
+              },
+              "outline_color": {
+                "description": "outline colour (default: \"ink\")"
+              },
+              "outline_opacity": {
+                "description": "outline opacity, 0-100 (default: 35)"
+              },
+              "check_color": {
+                "description": "tick colour (default: \"white\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "checklist_reveal"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "rows": {
+                "description": "how many rows (default: 3)"
+              },
+              "row_gap": {
+                "description": "distance between rows (default: 44)"
+              },
+              "badge_size": {
+                "description": "tick badge diameter (default: 28)"
+              },
+              "badge_color": {
+                "description": "badge colour (default: \"accent_green\")"
+              },
+              "tick_color": {
+                "description": "tick colour (default: \"white\")"
+              },
+              "line_color": {
+                "description": "placeholder line colour (default: \"ink\")"
+              },
+              "line_opacity": {
+                "description": "placeholder line opacity, 0-100 (default: 22)"
+              },
+              "lengths": {
+                "description": "length of each placeholder line, used in turn (default: [170, 130, 150])"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "circle_scribble"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "loop width and height (default: [200, 90])"
+              },
+              "color": {
+                "description": "colour (default: \"primary\")"
+              },
+              "thickness": {
+                "description": "line thickness (default: 5)"
+              },
+              "overlap": {
+                "description": "how far the end runs past the start, percent (default: 12)"
+              },
+              "wobble": {
+                "description": "how uneven the loop is, in pixels (default: 5)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "click_marker"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "dot_size": {
+                "description": "dot diameter (default: 22)"
+              },
+              "color": {
+                "description": "colour (default: \"primary\")"
+              },
+              "spread": {
+                "description": "how big the rings get, percent of the dot (default: 300)"
+              },
+              "ring_thickness": {
+                "description": "ring line thickness (default: 3)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "confetti_burst"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "pieces": {
+                "description": "how many pieces (default: 14)"
+              },
+              "reach": {
+                "description": "how far the pieces fly (default: 90)"
+              },
+              "piece_size": {
+                "description": "width and height of a piece (default: [10, 6])"
+              },
+              "colors": {
+                "description": "piece colours, used in turn (default: [\"primary\", \"accent_green\", \"accent_sky\"])"
+              },
+              "fall": {
+                "description": "how far pieces drop at the end (default: 26)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "corner_brackets"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "framed area width and height (default: [220, 130])"
+              },
+              "arm": {
+                "description": "length of each corner arm (default: 26)"
+              },
+              "color": {
+                "description": "colour (default: \"primary\")"
+              },
+              "thickness": {
+                "description": "line thickness (default: 5)"
+              },
+              "travel": {
+                "description": "how far the corners move in (default: 22)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "cursor_tap"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "button_size": {
+                "description": "button width and height (default: [168, 56])"
+              },
+              "button_radius": {
+                "description": "corner radius (left out = fully round ends) (default: null)"
+              },
+              "button_color": {
+                "description": "button colour (default: \"primary\")"
+              },
+              "done_color": {
+                "description": "button colour after the tap (default: \"accent_green\")"
+              },
+              "cursor_scale": {
+                "description": "cursor size (default: 1.5)"
+              },
+              "cursor_start": {
+                "description": "where the cursor waits (left out = bottom right) (default: null)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "drag_drop"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "card_size": {
+                "description": "card width and height (default: [96, 64])"
+              },
+              "radius": {
+                "description": "corner radius (default: 12)"
+              },
+              "card_color": {
+                "description": "card colour (default: \"primary\")"
+              },
+              "zone_color": {
+                "description": "drop zone outline colour (default: \"ink\")"
+              },
+              "done_color": {
+                "description": "zone colour after the drop (default: \"accent_green\")"
+              },
+              "distance": {
+                "description": "how far apart the card and the zone are (default: 170)"
+              },
+              "cursor_scale": {
+                "description": "cursor size (default: 1.5)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "highlight_box"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "box width and height (default: [220, 120])"
+              },
+              "radius": {
+                "description": "corner radius (default: 12)"
+              },
+              "color": {
+                "description": "box colour (default: \"primary\")"
+              },
+              "thickness": {
+                "description": "line thickness (default: 5)"
+              },
+              "tint": {
+                "description": "opacity of the soft fill inside, 0-100 (0 = none) (default: 10)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "like_burst"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "heart width (default: 56)"
+              },
+              "color": {
+                "description": "heart colour (default: \"primary\")"
+              },
+              "outline_color": {
+                "description": "outline colour (default: \"ink\")"
+              },
+              "outline_opacity": {
+                "description": "outline opacity, 0-100 (default: 35)"
+              },
+              "sparks": {
+                "description": "how many burst lines (0 = none) (default: 8)"
+              },
+              "spark_color": {
+                "description": "burst colour (default: \"accent_sky\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "loader_dots"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "count": {
+                "description": "how many dots (default: 3)"
+              },
+              "dot_size": {
+                "description": "dot diameter (default: 20)"
+              },
+              "gap": {
+                "description": "space between dots (default: 16)"
+              },
+              "lift": {
+                "description": "how high a dot hops (default: 22)"
+              },
+              "colors": {
+                "description": "dot colours, used in turn (default: [\"primary\"])"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "lower_third"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "panel_size": {
+                "description": "panel width and height (default: [300, 84])"
+              },
+              "panel_color": {
+                "description": "panel colour (default: \"ink\")"
+              },
+              "accent_color": {
+                "description": "accent bar colour (default: \"primary\")"
+              },
+              "text_color": {
+                "description": "placeholder line colour (default: \"white\")"
+              },
+              "radius": {
+                "description": "panel corner radius (default: 10)"
+              },
+              "placeholders": {
+                "description": "show the two placeholder lines (default: true)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "menu_close"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "width": {
+                "description": "line length (default: 44)"
+              },
+              "gap": {
+                "description": "space between lines (default: 14)"
+              },
+              "thickness": {
+                "description": "line thickness (default: 5)"
+              },
+              "color": {
+                "description": "line colour (default: \"ink\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "pointer_line"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "rise": {
+                "description": "how far the slanted part goes, right and down (minus = up) (default: [70, -60])"
+              },
+              "run": {
+                "description": "length of the flat part (minus = to the left) (default: 120)"
+              },
+              "color": {
+                "description": "colour (default: \"primary\")"
+              },
+              "thickness": {
+                "description": "line thickness (default: 4)"
+              },
+              "dot_size": {
+                "description": "dot diameter (default: 14)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "progress_bar"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "length": {
+                "description": "bar length (default: 240)"
+              },
+              "thickness": {
+                "description": "bar thickness (default: 12)"
+              },
+              "color": {
+                "description": "fill colour (default: \"primary\")"
+              },
+              "done_color": {
+                "description": "colour when full (default: \"accent_green\")"
+              },
+              "track_color": {
+                "description": "track colour (default: \"ink\")"
+              },
+              "track_opacity": {
+                "description": "track opacity, 0-100 (default: 12)"
+              },
+              "steps": {
+                "description": "percent reached at each step; the last should be 100 (default: [30, 62, 100])"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "pulse_ring"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "dot_size": {
+                "description": "dot diameter (default: 20)"
+              },
+              "color": {
+                "description": "dot and ring colour (default: \"primary\")"
+              },
+              "rings": {
+                "description": "how many rings (default: 2)"
+              },
+              "spread": {
+                "description": "how big a ring gets, percent of the dot (default: 320)"
+              },
+              "ring_thickness": {
+                "description": "ring line thickness (default: 2)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "scroll_hint"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "mouse width and height (default: [40, 64])"
+              },
+              "color": {
+                "description": "outline colour (default: \"ink\")"
+              },
+              "wheel_color": {
+                "description": "wheel dot colour (default: \"primary\")"
+              },
+              "chevrons": {
+                "description": "show the two small arrows below (default: true)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "skeleton_pulse"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "lines": {
+                "description": "length of each placeholder line (default: [150, 190, 110])"
+              },
+              "line_height": {
+                "description": "line thickness (default: 12)"
+              },
+              "gap": {
+                "description": "space between lines (default: 12)"
+              },
+              "avatar": {
+                "description": "avatar diameter (0 = no avatar) (default: 48)"
+              },
+              "color": {
+                "description": "placeholder colour (default: \"ink\")"
+              },
+              "low": {
+                "description": "faintest opacity, 0-100 (default: 8)"
+              },
+              "high": {
+                "description": "strongest opacity, 0-100 (default: 20)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "spinner_ring"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "ring diameter in pixels (default: 56)"
+              },
+              "thickness": {
+                "description": "line thickness (default: 6)"
+              },
+              "color": {
+                "description": "arc colour (default: \"primary\")"
+              },
+              "track_color": {
+                "description": "ring colour (default: \"ink\")"
+              },
+              "track_opacity": {
+                "description": "ring opacity, 0-100 (default: 12)"
+              },
+              "turns": {
+                "description": "full turns per loop (default: 2)"
+              },
+              "arc_min": {
+                "description": "shortest arc, percent of the ring (default: 20)"
+              },
+              "arc_max": {
+                "description": "longest arc, percent of the ring (default: 70)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "spotlight_ring"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "ring diameter (default: 72)"
+              },
+              "color": {
+                "description": "colour (default: \"primary\")"
+              },
+              "thickness": {
+                "description": "line thickness (default: 5)"
+              },
+              "dot": {
+                "description": "show a small dot in the middle (default: true)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "step_progress"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "steps": {
+                "description": "how many steps (default: 4)"
+              },
+              "spacing": {
+                "description": "distance between steps (default: 72)"
+              },
+              "dot_size": {
+                "description": "step dot diameter (default: 20)"
+              },
+              "color": {
+                "description": "colour of reached steps (default: \"primary\")"
+              },
+              "done_color": {
+                "description": "colour of the last step when reached (default: \"accent_green\")"
+              },
+              "idle_color": {
+                "description": "colour of steps not reached yet (default: \"ink\")"
+              },
+              "idle_opacity": {
+                "description": "opacity of steps not reached yet, 0-100 (default: 18)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "success_check"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "disc diameter (default: 72)"
+              },
+              "color": {
+                "description": "disc colour (default: \"accent_green\")"
+              },
+              "check_color": {
+                "description": "tick colour (default: \"white\")"
+              },
+              "thickness": {
+                "description": "tick thickness (default: 6)"
+              },
+              "halo": {
+                "description": "show the spreading ring (default: true)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "tab_slide"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "tabs": {
+                "description": "how many tabs (default: 3)"
+              },
+              "tab_size": {
+                "description": "width and height of one tab (default: [92, 44])"
+              },
+              "pill_color": {
+                "description": "moving pill colour (default: \"primary\")"
+              },
+              "bar_color": {
+                "description": "background bar colour (default: \"ink\")"
+              },
+              "bar_opacity": {
+                "description": "background bar opacity, 0-100 (default: 8)"
+              },
+              "label_color": {
+                "description": "label colour when not active (default: \"ink\")"
+              },
+              "active_label_color": {
+                "description": "label colour when active (default: \"white\")"
+              },
+              "label_width": {
+                "description": "length of the line that stands for a label (default: 40)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "timer_ring"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "ring diameter (default: 72)"
+              },
+              "thickness": {
+                "description": "line thickness (default: 8)"
+              },
+              "color": {
+                "description": "ring colour (default: \"primary\")"
+              },
+              "done_color": {
+                "description": "colour when time is up (default: \"accent_green\")"
+              },
+              "track_color": {
+                "description": "track colour (default: \"ink\")"
+              },
+              "track_opacity": {
+                "description": "track opacity, 0-100 (default: 12)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "toggle_switch"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "track width and height (default: [88, 48])"
+              },
+              "on_color": {
+                "description": "track colour when on (default: \"primary\")"
+              },
+              "off_color": {
+                "description": "track colour when off (default: \"ink\")"
+              },
+              "knob_color": {
+                "description": "knob colour (default: \"white\")"
+              },
+              "knob_gap": {
+                "description": "space between knob and track edge (default: 6)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "typing_dots"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "count": {
+                "description": "how many dots (default: 3)"
+              },
+              "dot_size": {
+                "description": "dot diameter (default: 12)"
+              },
+              "gap": {
+                "description": "space between dots (default: 10)"
+              },
+              "bubble": {
+                "description": "show the bubble behind the dots (default: true)"
+              },
+              "bubble_color": {
+                "description": "bubble colour (default: \"primary\")"
+              },
+              "dot_color": {
+                "description": "dot colour (default: \"white\")"
+              },
+              "padding": {
+                "description": "space inside the bubble, sides and top (default: [24, 18])"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "underline_draw"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "length": {
+                "description": "underline length (default: 220)"
+              },
+              "wave": {
+                "description": "how wavy the line is, in pixels (0 = straight) (default: 4)"
+              },
+              "color": {
+                "description": "colour (default: \"primary\")"
+              },
+              "thickness": {
+                "description": "line thickness (default: 6)"
+              },
+              "double": {
+                "description": "draw a second, shorter line below (default: false)"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

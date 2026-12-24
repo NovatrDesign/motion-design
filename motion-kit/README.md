@@ -10,9 +10,10 @@ One spec file per animation. The kit turns it into the files each team needs.
 | Preview page with bounds toggle | reviewing | working (milestone 2) |
 | WebM with see-through background | web pages, video editors | working |
 | GIF (normal size, 30 fps) | chat, docs, slides | working |
+| `poster.png` still (2× size, see-through) | thumbnails, "reduced motion" fallback | working |
 | After Effects `.jsx` | editing in After Effects | passes the mock test; waiting for a real After Effects run (milestone 3) |
 
-**21 components so far.** See [`CATALOG.md`](CATALOG.md) for each one: what it does, its options, and a picture.
+**31 components so far** (21 for product screens, 10 callouts for videos). See [`CATALOG.md`](CATALOG.md) for each one: what it does, its options, and a picture.
 
 ## How it fits together
 ```
@@ -35,7 +36,8 @@ npm install               # once, gets lottie-web
 python3 build.py          # every spec -> out/<name>/<name>.json and <name>.lottie
 node tools/render.mjs     # out/<name>/<name>.mp4, sheet.png, and out/preview.html
 node tools/ae-mock.mjs    # tests every .jsx on a stand-in for After Effects
-npm test                  # build + mock test + check images (fast, no video)
+python3 tools/stress.py   # rebuilds every component at 25/30/60 fps and half/double length
+npm test                  # build + mock test + stress test + check images (fast, no video)
 npm run all               # the same, plus MP4, WebM and GIF (about 4 minutes)
 ```
 Needs Python 3, Node, Playwright with Chromium, and ffmpeg (all free).
@@ -48,6 +50,7 @@ out/<name>/<name>.jsx      After Effects script: File > Scripts > Run Script Fil
 out/<name>/<name>.mp4      2x size, same fps as the spec, one full loop
 out/<name>/<name>.webm     the same as the MP4, but with a see-through background
 out/<name>/<name>.gif      normal size, 30 fps, on the background colour
+out/<name>/poster.png      one still frame (set "poster_frame" in the spec; default is the middle)
 out/<name>/sheet.png       10 still frames to check at a glance
 out/preview.html           one page playing everything (open in any browser)
 ```
@@ -64,9 +67,34 @@ out/preview.html           one page playing everything (open in any browser)
   "loop": true,                   true = the build fails unless the loop is seamless
   "mp4_background": "white",      optional; a colour NAME from the brand (MP4 cannot be transparent)
   "mp4_scale": 2,                 optional; 2 = twice the size
+  "zoom": 3,                      optional; makes everything 3x bigger (for 4K video). Timing stays the same
+  "poster_frame": 40,             optional; which frame becomes poster.png
   "params": { ... }               options of that component
 }
 ```
+
+## For video (4K, 25 fps)
+The callout components (highlight_box, corner_brackets, spotlight_ring, pointer_line, underline_draw, click_marker,
+arrow_point, circle_scribble, lower_third, checklist_reveal) are made to sit on top of a software clip.
+- In the spec set `"fps": 25` and `"zoom": 3` (see `specs/video-highlight-box.json`).
+- In After Effects: run the `.jsx`, then drop the new composition onto the clip. Every part stays editable.
+- In other editors: use the `.webm` (see-through background).
+- `lower_third` and `checklist_reveal` show plain lines where text goes. Put the real text on top in After Effects.
+
+## For developers
+```html
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.13.0/lottie.min.js"></script>
+<div id="loader" style="width:240px;height:120px"></div>
+<script>
+  lottie.loadAnimation({ container: document.getElementById('loader'), renderer: 'svg',
+    loop: true, autoplay: true, path: 'loader-dots.json' });
+</script>
+```
+For users who turn on "reduce motion", show `poster.png` instead.
+
+## Editor help
+Add `"$schema": "./spec.schema.json"` as the first line inside a spec. VS Code then suggests option names and
+underlines mistakes while you type. The schema file is made by the build.
 
 ## Adding a component
 1. Copy a small file in `kit/components/` (for example `arrow_nudge.py`) and rename it.

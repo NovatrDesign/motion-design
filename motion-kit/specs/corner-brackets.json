@@ -1,0 +1,13 @@
+{
+  "name": "corner-brackets",
+  "component": "corner_brackets",
+  "brand": "product",
+  "size": [
+    340,
+    220
+  ],
+  "fps": 60,
+  "duration_seconds": 3.0,
+  "loop": true,
+  "params": {}
+}

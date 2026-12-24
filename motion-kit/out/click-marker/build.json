@@ -1,0 +1,12 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 54,
+  "component": "click_marker",
+  "about": "Callout: a 'click here' mark. A dot presses and two rings spread out. Loops seamlessly.",
+  "layers": [
+    "Ring 1",
+    "Ring 2",
+    "Dot"
+  ]
+}

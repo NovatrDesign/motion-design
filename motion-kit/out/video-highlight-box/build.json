@@ -1,0 +1,11 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 1,
+  "poster_frame": 38,
+  "component": "highlight_box",
+  "about": "Callout: a box draws itself around an area (to point at part of a screen), holds, then fades.",
+  "layers": [
+    "Tint",
+    "Box"
+  ]
+}

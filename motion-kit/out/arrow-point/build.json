@@ -1,0 +1,10 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 90,
+  "component": "arrow_point",
+  "about": "Callout: an arrow draws toward a spot, then bobs to keep attention. Fades at the end.",
+  "layers": [
+    "Arrow"
+  ]
+}

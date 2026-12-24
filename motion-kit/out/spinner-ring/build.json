@@ -1,6 +1,7 @@
 {
   "mp4_background": "#FFFFFF",
   "mp4_scale": 2,
+  "poster_frame": 48,
   "component": "spinner_ring",
   "about": "Spinner: an arc that turns and breathes on a faint ring. Loops seamlessly.",
   "layers": [

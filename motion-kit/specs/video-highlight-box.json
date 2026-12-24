@@ -1,0 +1,16 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "video-highlight-box",
+  "component": "highlight_box",
+  "brand": "product",
+  "size": [
+    320,
+    200
+  ],
+  "fps": 25,
+  "duration_seconds": 3.0,
+  "loop": true,
+  "zoom": 3,
+  "mp4_scale": 1,
+  "params": {}
+}

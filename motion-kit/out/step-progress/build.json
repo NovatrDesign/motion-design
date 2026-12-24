@@ -1,6 +1,7 @@
 {
   "mp4_background": "#FFFFFF",
   "mp4_scale": 2,
+  "poster_frame": 120,
   "component": "step_progress",
   "about": "Steps: a row of dots joined by lines; each step lights up in turn, then it resets.",
   "layers": [

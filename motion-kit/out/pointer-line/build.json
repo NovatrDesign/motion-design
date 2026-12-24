@@ -1,0 +1,12 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 90,
+  "component": "pointer_line",
+  "about": "Callout: a dot lands on a spot and a bent line draws out to where a label goes. Holds, then fades.",
+  "layers": [
+    "Line",
+    "End",
+    "Dot"
+  ]
+}

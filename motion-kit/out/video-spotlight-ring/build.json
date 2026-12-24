@@ -1,0 +1,11 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 1,
+  "poster_frame": 38,
+  "component": "spotlight_ring",
+  "about": "Callout: a ring closes in on a spot, pulses twice, then fades. For pointing at a button or tool.",
+  "layers": [
+    "Ring",
+    "Dot"
+  ]
+}

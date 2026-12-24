@@ -1,6 +1,7 @@
 {
   "mp4_background": "#FFFFFF",
   "mp4_scale": 2,
+  "poster_frame": 72,
   "component": "menu_close",
   "about": "Menu icon: three lines turn into a cross, then back.",
   "layers": [

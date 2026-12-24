@@ -27,6 +27,10 @@ HERE = Path(__file__).parent
 REQUIRED = ["name", "component", "brand", "size", "fps", "duration_seconds", "loop"]
 
 
+def all_specs():
+    return sorted(p for p in (HERE / "specs").glob("*.json") if p.name != "spec.schema.json")
+
+
 def write_dotlottie(path, name, lottie_text, loop):
     """A .lottie file is a zip with a small manifest and the Lottie json inside."""
     manifest = {
@@ -61,6 +65,7 @@ def build(spec_path):
         name=spec["name"], width=spec["size"][0], height=spec["size"][1], fps=spec["fps"],
         frames=round(spec["fps"] * spec["duration_seconds"]), loop=spec["loop"], easings=easings)
     COMPONENTS[spec["component"]](scene, spec.get("params", {}), colors)
+    scene.zoom(spec.get("zoom", 1))
 
     out_dir = HERE / "out" / spec["name"]
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -76,6 +81,7 @@ def build(spec_path):
     (out_dir / "build.json").write_text(json.dumps({
         "mp4_background": brand["colors"][background],
         "mp4_scale": spec.get("mp4_scale", 2),
+        "poster_frame": spec.get("poster_frame", round(scene.frames * 0.5)),
         "component": spec["component"],
         "about": (MODULES[spec["component"]].__doc__ or "").strip().split("\n")[0],
         "layers": [el.name for el in scene.elements],
@@ -94,6 +100,42 @@ def make_ae_test_folder():
         if jsx.parent != folder:
             shutil.copy(jsx, folder / jsx.name)
     shutil.copy(HERE / "tools" / "ae-real-test.jsx", folder / "_RUN-THIS-TEST.jsx")
+
+
+def write_schema():
+    """specs/spec.schema.json: lets editors such as VS Code flag mistakes in a spec while typing."""
+    presets = json.loads((HERE / "presets" / "novatr.json").read_text())
+    colour_names = sorted({c for b in presets["brands"].values() for c in b["colors"]})
+    schema = {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "title": "Novatr Motion Kit spec",
+        "type": "object",
+        "required": REQUIRED,
+        "additionalProperties": False,
+        "properties": {
+            "$schema": {"type": "string"},
+            "name": {"type": "string", "pattern": "^[a-z0-9-]+$", "description": "File name of the outputs."},
+            "component": {"enum": sorted(MODULES), "description": "Which component to use."},
+            "brand": {"enum": sorted(presets["brands"]), "description": "Which colour set in presets/novatr.json."},
+            "size": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2, "description": "Width, height in pixels."},
+            "fps": {"type": "number"},
+            "duration_seconds": {"type": "number"},
+            "loop": {"type": "boolean", "description": "true = the build fails unless the loop is seamless."},
+            "zoom": {"type": "number", "description": "Make everything this many times bigger (for example 3 for 4K video)."},
+            "mp4_background": {"enum": colour_names, "description": "Colour name for the MP4 and GIF background."},
+            "mp4_scale": {"type": "number", "description": "2 = MP4 at twice the size."},
+            "poster_frame": {"type": "number", "description": "Which frame to save as the still image (default: the middle)."},
+            "params": {"type": "object", "description": "Options of the component. See CATALOG.md."},
+        },
+        "allOf": [
+            {"if": {"properties": {"component": {"const": name}}},
+             "then": {"properties": {"params": {
+                 "additionalProperties": False,
+                 "properties": {opt: {"description": f"{text} (default: {json.dumps(default)})"}
+                                for opt, (default, text) in getattr(mod, "PARAMS", {}).items()}}}}}
+            for name, mod in sorted(MODULES.items())],
+    }
+    (HERE / "specs" / "spec.schema.json").write_text(json.dumps(schema, indent=2) + "\n")
 
 
 def write_catalog(spec_paths):
@@ -123,7 +165,8 @@ def write_catalog(spec_paths):
 
 
 if __name__ == "__main__":
-    for path in (sys.argv[1:] or sorted((HERE / "specs").glob("*.json"))):
+    for path in (sys.argv[1:] or all_specs()):
         build(path)
     make_ae_test_folder()
-    write_catalog(sorted((HERE / "specs").glob("*.json")))
+    write_catalog(all_specs())
+    write_schema()

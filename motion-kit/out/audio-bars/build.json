@@ -1,6 +1,7 @@
 {
   "mp4_background": "#FFFFFF",
   "mp4_scale": 2,
+  "poster_frame": 36,
   "component": "audio_bars",
   "about": "Voice bars: upright bars that rise and fall like a sound meter. Loops seamlessly.",
   "layers": [

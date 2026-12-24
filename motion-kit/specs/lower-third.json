@@ -1,0 +1,13 @@
+{
+  "name": "lower-third",
+  "component": "lower_third",
+  "brand": "product",
+  "size": [
+    420,
+    140
+  ],
+  "fps": 60,
+  "duration_seconds": 4.0,
+  "loop": true,
+  "params": {}
+}

@@ -1,0 +1,10 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 90,
+  "component": "circle_scribble",
+  "about": "Callout: a hand-drawn style loop draws around a word or button, holds, then fades.",
+  "layers": [
+    "Loop"
+  ]
+}

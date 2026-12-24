@@ -1,0 +1,11 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 78,
+  "component": "underline_draw",
+  "about": "Callout: a slightly wavy underline draws under a word, holds, then fades.",
+  "layers": [
+    "Line 1",
+    "Line 2"
+  ]
+}

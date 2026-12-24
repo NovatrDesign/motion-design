@@ -1,0 +1,13 @@
+{
+  "name": "click-marker",
+  "component": "click_marker",
+  "brand": "product",
+  "size": [
+    160,
+    160
+  ],
+  "fps": 60,
+  "duration_seconds": 1.8,
+  "loop": true,
+  "params": {}
+}

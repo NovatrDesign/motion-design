@@ -2,6 +2,18 @@
 
 Newest first. Update after every piece of work.
 
+## 24 Dec 2026: Motion Kit now 31 components (10 video callouts added); After Effects real test still waiting
+- **After Effects real test: not run yet** (Vignesh, 24 Dec: "not yet"). Steps are in the entry below. The folder on the PC was checked again: no result file.
+- **10 callout components for the training videos** (to sit on top of software clips): highlight-box, corner-brackets, spotlight-ring, pointer-line, underline-draw, click-marker, arrow-point, circle-scribble, lower-third, checklist-reveal. Same building blocks as before, so the After Effects code is still unchanged.
+- **`zoom` option in a spec:** makes the whole animation bigger for 4K video without changing timing. Two examples at 25 fps and 3× size: `specs/video-highlight-box.json`, `specs/video-spotlight-ring.json`.
+- **`poster.png` per animation:** one still frame, 2× size, see-through background.
+- **Stress test** (`python3 tools/stress.py`): rebuilds every component at 25, 30 and 60 fps and at half, normal and double length. 297 builds, no problems.
+- **`specs/spec.schema.json`:** lets VS Code suggest and check spec options while typing. All specs pass it.
+- README: new sections "For video", "For developers", "Editor help".
+- Checked: all 33 specs pass the mock After Effects test; all play in lottie-web with no errors; MP4, WebM, GIF and poster made for each.
+- Not checked: real After Effects (any component); the WebM placed in a real video editor; the look of the callouts over real footage.
+- Text is still not supported (no text layers). `lower-third` and `checklist-reveal` use plain lines as placeholders.
+
 ## 23 Dec 2026 (night): Motion Kit grew from 2 to 21 components; After Effects real test still waiting
 - **After Effects test on the PC "Vignesh":** the 3 test files are in `D:\Video Production Engine\motion-kit-ae-test` (checksums match). After Effects 2027 was open with an untitled project; Vignesh said "run it now". Sending the script from the command line did nothing visible (no summary box, no result file). A follow-up probe was blocked by the PC's auto mode, so nothing else was tried. **Still needed:** in After Effects, File > Scripts > Run Script File… > `_RUN-THIS-TEST.jsx`, then compare with `node tools/ae-mock.mjs --real <result file>`.
 - **19 new components** (all built from the same building blocks, so the After Effects code did not change): spinner-ring, success-check, toggle-switch, progress-bar, pulse-ring, checkbox-tick, typing-dots, menu-close, scroll-hint, bar-chart, like-burst, drag-drop, tab-slide, arrow-nudge, skeleton-pulse, step-progress, confetti-burst, audio-bars, timer-ring.

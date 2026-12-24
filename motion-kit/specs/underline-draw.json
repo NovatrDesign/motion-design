@@ -1,0 +1,15 @@
+{
+  "name": "underline-draw",
+  "component": "underline_draw",
+  "brand": "product",
+  "size": [
+    300,
+    80
+  ],
+  "fps": 60,
+  "duration_seconds": 2.6,
+  "loop": true,
+  "params": {
+    "double": true
+  }
+}

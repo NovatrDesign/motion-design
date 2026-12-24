@@ -1,0 +1,13 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 90,
+  "component": "corner_brackets",
+  "about": "Callout: four corner marks close in to frame an area, hold, then fade.",
+  "layers": [
+    "Corner 1",
+    "Corner 2",
+    "Corner 3",
+    "Corner 4"
+  ]
+}

@@ -1,6 +1,7 @@
 {
   "mp4_background": "#FFFFFF",
   "mp4_scale": 2,
+  "poster_frame": 108,
   "component": "tab_slide",
   "about": "Tabs: a pill slides from tab to tab; the label line on the active tab turns white. Loops seamlessly.",
   "layers": [
