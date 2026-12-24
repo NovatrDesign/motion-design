@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "avatar-stack",
+  "component": "avatar_stack",
+  "brand": "product",
+  "size": [
+    280,
+    110
+  ],
+  "fps": 60,
+  "duration_seconds": 3.0,
+  "loop": true,
+  "params": {}
+}

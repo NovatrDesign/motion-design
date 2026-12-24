@@ -1,0 +1,14 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 108,
+  "component": "download_done",
+  "about": "Download: an arrow drops into a tray, a ring fills around it, then it turns into a tick. Then it resets.",
+  "layers": [
+    "Track",
+    "Ring",
+    "Tray",
+    "Arrow",
+    "Tick"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "search-bar",
+  "component": "search_bar",
+  "brand": "product",
+  "size": [
+    360,
+    110
+  ],
+  "fps": 60,
+  "duration_seconds": 4.0,
+  "loop": true,
+  "params": {}
+}

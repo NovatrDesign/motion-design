@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "quiz-option",
+  "component": "quiz_option",
+  "brand": "product",
+  "size": [
+    380,
+    230
+  ],
+  "fps": 60,
+  "duration_seconds": 4.0,
+  "loop": true,
+  "params": {}
+}

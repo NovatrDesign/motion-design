@@ -1,0 +1,16 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 120,
+  "component": "video_player_bar",
+  "about": "Video player: the play button becomes pause, the progress line fills with a moving knob. Then it resets.",
+  "layers": [
+    "Button",
+    "Play",
+    "Pause 1",
+    "Pause 2",
+    "Track",
+    "Fill",
+    "Knob"
+  ]
+}

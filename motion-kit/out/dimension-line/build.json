@@ -1,0 +1,14 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 90,
+  "component": "dimension_line",
+  "about": "Dimension: a measuring line draws between two end marks and a size label appears. For drawings and models.",
+  "layers": [
+    "Line",
+    "Mark 1",
+    "Mark 2",
+    "Plate",
+    "Label"
+  ]
+}

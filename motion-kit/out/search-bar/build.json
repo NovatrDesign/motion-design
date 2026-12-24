@@ -1,0 +1,15 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 120,
+  "component": "search_bar",
+  "about": "Search: a search field gets focus, the hint fades, the search words appear and a caret blinks. Then it clears.",
+  "layers": [
+    "Field",
+    "Glass",
+    "Handle",
+    "Hint",
+    "Query",
+    "Caret"
+  ]
+}

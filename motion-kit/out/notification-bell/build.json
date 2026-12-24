@@ -1,0 +1,13 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 78,
+  "component": "notification_bell",
+  "about": "Notification: a bell swings, and a small badge with a number pops up on it. Loops seamlessly.",
+  "layers": [
+    "Clapper",
+    "Bell",
+    "Badge",
+    "Count"
+  ]
+}

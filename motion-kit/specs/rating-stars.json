@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "rating-stars",
+  "component": "rating_stars",
+  "brand": "product",
+  "size": [
+    280,
+    90
+  ],
+  "fps": 60,
+  "duration_seconds": 3.0,
+  "loop": true,
+  "params": {}
+}

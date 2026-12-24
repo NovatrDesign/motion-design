@@ -1,0 +1,14 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 102,
+  "component": "clash_marker",
+  "about": "Clash: two parts cross, the crossing point flashes with a warning ring and mark. For clash detection.",
+  "layers": [
+    "Part 1",
+    "Part 2",
+    "Ring",
+    "Spot",
+    "Mark"
+  ]
+}

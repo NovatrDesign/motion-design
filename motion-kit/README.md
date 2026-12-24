@@ -13,7 +13,7 @@ One spec file per animation. The kit turns it into the files each team needs.
 | `poster.png` still (2× size, see-through) | thumbnails, "reduced motion" fallback | working |
 | After Effects `.jsx` | editing in After Effects | passes the mock test; waiting for a real After Effects run (milestone 3) |
 
-**42 components so far** (product screens, callouts for videos, and text pieces). See [`CATALOG.md`](CATALOG.md) for each one: what it does, its options, and a picture.
+**56 components so far** (product screens, callouts for videos, and text pieces). See [`CATALOG.md`](CATALOG.md) for each one: what it does, its options, and a picture.
 
 ## How it fits together
 ```

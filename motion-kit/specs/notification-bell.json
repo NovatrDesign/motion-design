@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "notification-bell",
+  "component": "notification_bell",
+  "brand": "product",
+  "size": [
+    120,
+    120
+  ],
+  "fps": 60,
+  "duration_seconds": 2.6,
+  "loop": true,
+  "params": {}
+}

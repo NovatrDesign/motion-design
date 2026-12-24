@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "progress-ring-percent",
+  "component": "progress_ring_percent",
+  "brand": "product",
+  "size": [
+    180,
+    180
+  ],
+  "fps": 60,
+  "duration_seconds": 3.4,
+  "loop": true,
+  "params": {}
+}

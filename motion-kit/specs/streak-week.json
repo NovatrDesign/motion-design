@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "streak-week",
+  "component": "streak_week",
+  "brand": "product",
+  "size": [
+    360,
+    100
+  ],
+  "fps": 60,
+  "duration_seconds": 3.4,
+  "loop": true,
+  "params": {}
+}

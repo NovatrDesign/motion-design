@@ -1,0 +1,15 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 90,
+  "component": "avatar_stack",
+  "about": "Avatars: overlapping circles slide in one by one, then a '+N' badge. For 'learners in this cohort'.",
+  "layers": [
+    "Avatar 1",
+    "Avatar 2",
+    "Avatar 3",
+    "Avatar 4",
+    "More",
+    "More text"
+  ]
+}

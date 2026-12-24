@@ -1,0 +1,19 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 120,
+  "component": "quiz_option",
+  "about": "Quiz: answer options in a list; the cursor picks one and it turns into the right answer. For lessons and quizzes.",
+  "layers": [
+    "Option 1",
+    "Option 1 text",
+    "Option 2",
+    "Option 2 text",
+    "Option 3",
+    "Option 3 text",
+    "Pick",
+    "Pick text",
+    "Tick",
+    "Cursor"
+  ]
+}

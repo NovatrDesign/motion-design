@@ -1,0 +1,13 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 102,
+  "component": "progress_ring_percent",
+  "about": "Progress ring: a ring fills to a set amount and a label shows the figure. For course progress.",
+  "layers": [
+    "Track",
+    "Ring",
+    "Figure",
+    "Caption"
+  ]
+}

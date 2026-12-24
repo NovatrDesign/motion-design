@@ -2,7 +2,7 @@
 
 Made by `python3 build.py`. Do not edit by hand.
 
-42 components. To use one: copy its example spec in `specs/`, change the options, run the build.
+56 components. To use one: copy its example spec in `specs/`, change the options, run the build.
 
 ## arrow_nudge
 
@@ -60,6 +60,25 @@ Example spec: `specs/audio-bars.json`
 | `colors` | `["primary"]` | bar colours, used in turn |
 | `levels` | `[45, 80, 100, 65, 35]` | peak height of each bar, percent |
 
+## avatar_stack
+
+Avatars: overlapping circles slide in one by one, then a '+N' badge. For 'learners in this cohort'.
+
+Layers: Avatar 1..n, More, More text.
+
+Example spec: `specs/avatar-stack.json`
+
+![avatar-stack](out/avatar-stack/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `count` | `4` | how many avatar circles |
+| `size` | `48` | circle diameter |
+| `overlap` | `14` | how much each covers the one before |
+| `colors` | `["primary", "accent_sky", "accent_green"]` | circle colours, used in turn |
+| `more` | `"+12"` | text in the last badge (empty = none) |
+| `ring_color` | `"white"` | outline colour around each circle |
+
 ## bar_chart
 
 Bar chart: bars grow one after another from a base line, hold, then reset.
@@ -80,6 +99,25 @@ Example spec: `specs/bar-chart.json`
 | `highlight` | `4` | number of the bar to highlight (0 = none) |
 | `highlight_color` | `"accent_green"` | colour of the highlighted bar |
 | `base_color` | `"ink"` | base line colour |
+
+## building_rise
+
+Building: floors stack up one by one from the ground, a roof line lands on top. Then it clears. For construction progress.
+
+Layers: Ground, Floor 1..n, Roof.
+
+Example spec: `specs/building-rise.json`
+
+![building-rise](out/building-rise/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `floors` | `5` | how many floors |
+| `floor_size` | `[120, 22]` | width and height of one floor |
+| `gap` | `6` | space between floors |
+| `colors` | `["primary", "accent_sky"]` | floor colours, used in turn |
+| `roof_color` | `"accent_green"` | roof colour |
+| `ground_color` | `"ink"` | ground line colour |
 
 ## chapter_card
 
@@ -162,6 +200,24 @@ Example spec: `specs/circle-scribble.json`
 | `thickness` | `5` | line thickness |
 | `overlap` | `12` | how far the end runs past the start, percent |
 | `wobble` | `5` | how uneven the loop is, in pixels |
+
+## clash_marker
+
+Clash: two parts cross, the crossing point flashes with a warning ring and mark. For clash detection.
+
+Layers: Part 1, Part 2, Ring, Spot, Mark.
+
+Example spec: `specs/clash-marker.json`
+
+![clash-marker](out/clash-marker/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `length` | `170` | length of each part |
+| `thickness` | `22` | thickness of each part |
+| `colors` | `["accent_sky", "accent_green"]` | colours of the two parts |
+| `alert_color` | `"primary"` | colour of the warning |
+| `mark` | `"!"` | character in the warning spot |
 
 ## click_marker
 
@@ -261,6 +317,44 @@ Example spec: `specs/cursor-tap-label.json`
 | `label_color` | `"white"` | text colour |
 | `label_size` | `20` | text size |
 
+## dimension_line
+
+Dimension: a measuring line draws between two end marks and a size label appears. For drawings and models.
+
+Layers: Line, Mark 1, Mark 2, Plate, Label.
+
+Example spec: `specs/dimension-line.json`
+
+![dimension-line](out/dimension-line/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `length` | `240` | length of the line |
+| `label` | `"3600 mm"` | the measurement text |
+| `color` | `"primary"` | line colour |
+| `text_color` | `"ink"` | text colour |
+| `plate_color` | `"white"` | colour of the plate behind the text |
+| `angle` | `0` | turn the whole thing, in degrees |
+| `text_size` | `18` | text size |
+
+## download_done
+
+Download: an arrow drops into a tray, a ring fills around it, then it turns into a tick. Then it resets.
+
+Layers: Track, Ring, Tray, Arrow, Tick.
+
+Example spec: `specs/download-done.json`
+
+![download-done](out/download-done/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `size` | `84` | ring diameter |
+| `color` | `"primary"` | colour while loading |
+| `done_color` | `"accent_green"` | colour when done |
+| `track_color` | `"ink"` | track colour |
+| `track_opacity` | `12` | track opacity, 0-100 |
+
 ## drag_drop
 
 Drag and drop: the cursor picks up a card, drags it to a drop zone, the zone confirms. Then it resets.
@@ -338,6 +432,26 @@ Example spec: `specs/keyboard-shortcut.json`
 | `press_color` | `"primary"` | colour of the pressed key |
 | `gap` | `34` | space between keys (the plus sign sits in it) |
 
+## layer_stack
+
+Model layers: flat sheets stacked like floors pull apart to show each one, with a label, then close again. For 'what is inside a BIM model'.
+
+Layers: for each layer: Sheet n, Label n.
+
+Example spec: `specs/layer-stack.json`
+
+![layer-stack](out/layer-stack/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `labels` | `["Structure", "Architecture", "Services"]` | name of each sheet, bottom to top |
+| `sheet_size` | `[170, 60]` | sheet width and how tall it looks |
+| `colors` | `["primary", "accent_sky", "accent_green"]` | sheet colours, bottom to top |
+| `closed_gap` | `14` | space between sheets when closed |
+| `open_gap` | `52` | space between sheets when pulled apart |
+| `text_color` | `"ink"` | label colour |
+| `text_size` | `15` | label text size |
+
 ## like_burst
 
 Like: a heart pops in with a burst of short lines, then goes back to the outline.
@@ -413,6 +527,24 @@ Example spec: `specs/menu-close.json`
 | `thickness` | `5` | line thickness |
 | `color` | `"ink"` | line colour |
 
+## notification_bell
+
+Notification: a bell swings, and a small badge with a number pops up on it. Loops seamlessly.
+
+Layers: Clapper, Bell, Badge, Count.
+
+Example spec: `specs/notification-bell.json`
+
+![notification-bell](out/notification-bell/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `size` | `48` | bell height |
+| `color` | `"ink"` | bell colour |
+| `badge_color` | `"primary"` | badge colour |
+| `count` | `"3"` | number in the badge (empty = plain dot) |
+| `swing` | `16` | how far the bell swings, in degrees |
+
 ## pointer_line
 
 Callout: a dot lands on a spot and a bent line draws out to where a label goes. Holds, then fades.
@@ -451,6 +583,28 @@ Example spec: `specs/progress-bar.json`
 | `track_opacity` | `12` | track opacity, 0-100 |
 | `steps` | `[30, 62, 100]` | percent reached at each step; the last should be 100 |
 
+## progress_ring_percent
+
+Progress ring: a ring fills to a set amount and a label shows the figure. For course progress.
+
+Layers: Track, Ring, Figure, Caption.
+
+Example spec: `specs/progress-ring-percent.json`
+
+![progress-ring-percent](out/progress-ring-percent/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `percent` | `75` | how full the ring gets, 0-100 |
+| `label` | `"75%"` | the figure in the middle |
+| `caption` | `"complete"` | small text under the figure (empty = none) |
+| `size` | `120` | ring diameter |
+| `thickness` | `12` | line thickness |
+| `color` | `"primary"` | ring colour |
+| `track_color` | `"ink"` | track colour |
+| `track_opacity` | `10` | track opacity, 0-100 |
+| `text_color` | `"ink"` | text colour |
+
 ## pulse_ring
 
 Live dot: a dot with rings that spread out and fade. Loops seamlessly.
@@ -469,6 +623,47 @@ Example spec: `specs/pulse-ring.json`
 | `spread` | `320` | how big a ring gets, percent of the dot |
 | `ring_thickness` | `2` | ring line thickness |
 
+## quiz_option
+
+Quiz: answer options in a list; the cursor picks one and it turns into the right answer. For lessons and quizzes.
+
+Layers: for each option: Option n, Option n text; then Pick, Pick text, Tick, Cursor.
+
+Example spec: `specs/quiz-option.json`
+
+![quiz-option](out/quiz-option/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `options` | `["A drawing tool", "A shared 3D model", "A file format"]` | the answers, top to bottom |
+| `correct` | `2` | number of the right answer |
+| `option_size` | `[280, 46]` | width and height of one option |
+| `gap` | `12` | space between options |
+| `text_size` | `16` | text size |
+| `pick_color` | `"accent_green"` | colour of the picked answer |
+| `outline_color` | `"ink"` | outline and text colour |
+| `option_color` | `"white"` | option background colour |
+
+## rating_stars
+
+Rating: stars light up one after another, then reset. For reviews and course ratings.
+
+Layers: Star 1..n.
+
+Example spec: `specs/rating-stars.json`
+
+![rating-stars](out/rating-stars/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `stars` | `5` | how many stars |
+| `filled` | `4` | how many light up |
+| `size` | `34` | star size |
+| `gap` | `10` | space between stars |
+| `color` | `"primary"` | colour of a lit star |
+| `idle_color` | `"ink"` | colour of an unlit star |
+| `idle_opacity` | `16` | opacity of an unlit star, 0-100 |
+
 ## scroll_hint
 
 Scroll hint: a mouse outline with a wheel dot that slides down and fades. Loops seamlessly.
@@ -485,6 +680,27 @@ Example spec: `specs/scroll-hint.json`
 | `color` | `"ink"` | outline colour |
 | `wheel_color` | `"primary"` | wheel dot colour |
 | `chevrons` | `true` | show the two small arrows below |
+
+## search_bar
+
+Search: a search field gets focus, the hint fades, the search words appear and a caret blinks. Then it clears.
+
+Layers: Field, Glass, Handle, Hint, Query, Caret.
+
+Example spec: `specs/search-bar.json`
+
+![search-bar](out/search-bar/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `size` | `[300, 52]` | field width and height |
+| `hint` | `"Search courses"` | grey hint text |
+| `query` | `"Revit basics"` | what gets typed |
+| `text_size` | `17` | text size |
+| `field_color` | `"white"` | field colour |
+| `outline_color` | `"ink"` | outline colour when idle |
+| `focus_color` | `"primary"` | outline and caret colour when active |
+| `text_color` | `"ink"` | text colour |
 
 ## sequence
 
@@ -519,6 +735,25 @@ Example spec: `specs/skeleton-pulse.json`
 | `color` | `"ink"` | placeholder colour |
 | `low` | `8` | faintest opacity, 0-100 |
 | `high` | `20` | strongest opacity, 0-100 |
+
+## slider_drag
+
+Slider: the cursor grabs the knob and drags it along; the filled part and a value label follow. Then it goes back.
+
+Layers: Track, Fill, Knob, Cursor.
+
+Example spec: `specs/slider-drag.json`
+
+![slider-drag](out/slider-drag/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `length` | `220` | slider length |
+| `start` | `20` | where the knob starts, percent |
+| `end` | `75` | where it is dragged to, percent |
+| `color` | `"primary"` | fill and knob colour |
+| `track_color` | `"ink"` | track colour |
+| `track_opacity` | `14` | track opacity, 0-100 |
 
 ## speech_pill
 
@@ -636,6 +871,26 @@ Example spec: `specs/step-progress.json`
 | `done_color` | `"accent_green"` | colour of the last step when reached |
 | `idle_color` | `"ink"` | colour of steps not reached yet |
 | `idle_opacity` | `18` | opacity of steps not reached yet, 0-100 |
+
+## streak_week
+
+Streak: seven day circles; the days done fill in one by one, today pulses. For learning streaks.
+
+Layers: for each day: Day n, Day n text; Today ring.
+
+Example spec: `specs/streak-week.json`
+
+![streak-week](out/streak-week/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `days` | `["M", "T", "W", "T", "F", "S", "S"]` | letter for each day |
+| `done` | `4` | how many days are done (the last of them is today) |
+| `size` | `34` | circle diameter |
+| `gap` | `10` | space between circles |
+| `color` | `"primary"` | colour of a done day |
+| `today_color` | `"accent_green"` | colour of today |
+| `idle_color` | `"ink"` | colour of a day not done |
 
 ## success_check
 
@@ -813,3 +1068,22 @@ Example spec: `specs/underline-draw.json`
 | `color` | `"primary"` | colour |
 | `thickness` | `6` | line thickness |
 | `double` | `false` | draw a second, shorter line below |
+
+## video_player_bar
+
+Video player: the play button becomes pause, the progress line fills with a moving knob. Then it resets.
+
+Layers: Button, Play, Pause 1, Pause 2, Track, Fill, Knob.
+
+Example spec: `specs/video-player-bar.json`
+
+![video-player-bar](out/video-player-bar/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `length` | `220` | progress line length |
+| `color` | `"primary"` | button and progress colour |
+| `icon_color` | `"white"` | icon colour |
+| `track_color` | `"ink"` | track colour |
+| `track_opacity` | `14` | track opacity, 0-100 |
+| `reach` | `80` | how far playback gets, percent |

@@ -1,0 +1,16 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 108,
+  "component": "building_rise",
+  "about": "Building: floors stack up one by one from the ground, a roof line lands on top. Then it clears. For construction progress.",
+  "layers": [
+    "Ground",
+    "Floor 1",
+    "Floor 2",
+    "Floor 3",
+    "Floor 4",
+    "Floor 5",
+    "Roof"
+  ]
+}

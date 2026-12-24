@@ -2,6 +2,15 @@
 
 Newest first. Update after every piece of work.
 
+## 24 Dec 2026 (night): After Effects test run by Vignesh (result not read yet); 14 more components (56 total)
+- **Vignesh ran `_RUN-THIS-TEST.jsx` from `motion-kit-ae-test-v3` in After Effects 2027.** The result file should be `D:\Video Production Engine\motion-kit-ae-test-v3\ae-test-result.json`. Reading it from the cloud session was blocked by the PC's auto mode, so **the comparison has not been done yet**. Next: get the file (Vignesh approves the read, or uploads the file), then `node tools/ae-mock.mjs --real <file>`.
+- **14 new components** (no change to the shared After Effects code):
+  - Product: notification-bell, search-bar, avatar-stack, rating-stars, progress-ring-percent, quiz-option, video-player-bar, slider-drag, streak-week, download-done.
+  - Construction-themed, for the videos: dimension-line (a measuring line with a size label), layer-stack (model layers pull apart with names), clash-marker (two parts cross, warning mark), building-rise (floors stack up).
+- The stress test caught 3 timing problems at very short lengths; fixed.
+- Checked: 62 specs pass the mock After Effects test and the stress test (552 builds); all play in lottie-web.
+- Note: the test set on the PC (v3, 48 scripts) does not include these 14. They use the same code paths as the 48, so a new real run is only needed if v3 shows problems.
+
 ## 24 Dec 2026 (evening): Motion Kit "sequence" and 3 more video components; 42 components
 - **`sequence` component:** puts several components in one animation, each with its own place, start time and length. Demo: `specs/video-scene-demo.json` (10 s, 25 fps: title, three steps, a highlight box with a tooltip, a success tick; 21 layers).
 - **3 new video components:** keyboard-shortcut (key caps, last key pressed), chapter-card (big number + title), compare-split (two cards, "vs", the right one picked).

@@ -26,36 +26,49 @@
         "arrow_nudge",
         "arrow_point",
         "audio_bars",
+        "avatar_stack",
         "bar_chart",
+        "building_rise",
         "chapter_card",
         "checkbox_tick",
         "checklist_reveal",
         "circle_scribble",
+        "clash_marker",
         "click_marker",
         "compare_split",
         "confetti_burst",
         "corner_brackets",
         "cursor_tap",
+        "dimension_line",
+        "download_done",
         "drag_drop",
         "highlight_box",
         "highlight_text",
         "keyboard_shortcut",
+        "layer_stack",
         "like_burst",
         "loader_dots",
         "lower_third",
         "menu_close",
+        "notification_bell",
         "pointer_line",
         "progress_bar",
+        "progress_ring_percent",
         "pulse_ring",
+        "quiz_option",
+        "rating_stars",
         "scroll_hint",
+        "search_bar",
         "sequence",
         "skeleton_pulse",
+        "slider_drag",
         "speech_pill",
         "spinner_ring",
         "spotlight_ring",
         "stat_card",
         "step_label",
         "step_progress",
+        "streak_week",
         "success_check",
         "tab_slide",
         "timer_ring",
@@ -64,7 +77,8 @@
         "toggle_switch",
         "tooltip_pop",
         "typing_dots",
-        "underline_draw"
+        "underline_draw",
+        "video_player_bar"
       ],
       "description": "Which component to use."
     },
@@ -233,6 +247,42 @@
       "if": {
         "properties": {
           "component": {
+            "const": "avatar_stack"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "count": {
+                "description": "how many avatar circles (default: 4)"
+              },
+              "size": {
+                "description": "circle diameter (default: 48)"
+              },
+              "overlap": {
+                "description": "how much each covers the one before (default: 14)"
+              },
+              "colors": {
+                "description": "circle colours, used in turn (default: [\"primary\", \"accent_sky\", \"accent_green\"])"
+              },
+              "more": {
+                "description": "text in the last badge (empty = none) (default: \"+12\")"
+              },
+              "ring_color": {
+                "description": "outline colour around each circle (default: \"white\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "bar_chart"
           }
         }
@@ -265,6 +315,42 @@
               },
               "base_color": {
                 "description": "base line colour (default: \"ink\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "building_rise"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "floors": {
+                "description": "how many floors (default: 5)"
+              },
+              "floor_size": {
+                "description": "width and height of one floor (default: [120, 22])"
+              },
+              "gap": {
+                "description": "space between floors (default: 6)"
+              },
+              "colors": {
+                "description": "floor colours, used in turn (default: [\"primary\", \"accent_sky\"])"
+              },
+              "roof_color": {
+                "description": "roof colour (default: \"accent_green\")"
+              },
+              "ground_color": {
+                "description": "ground line colour (default: \"ink\")"
               }
             }
           }
@@ -427,6 +513,39 @@
               },
               "wobble": {
                 "description": "how uneven the loop is, in pixels (default: 5)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "clash_marker"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "length": {
+                "description": "length of each part (default: 170)"
+              },
+              "thickness": {
+                "description": "thickness of each part (default: 22)"
+              },
+              "colors": {
+                "description": "colours of the two parts (default: [\"accent_sky\", \"accent_green\"])"
+              },
+              "alert_color": {
+                "description": "colour of the warning (default: \"primary\")"
+              },
+              "mark": {
+                "description": "character in the warning spot (default: \"!\")"
               }
             }
           }
@@ -626,6 +745,78 @@
       "if": {
         "properties": {
           "component": {
+            "const": "dimension_line"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "length": {
+                "description": "length of the line (default: 240)"
+              },
+              "label": {
+                "description": "the measurement text (default: \"3600 mm\")"
+              },
+              "color": {
+                "description": "line colour (default: \"primary\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"ink\")"
+              },
+              "plate_color": {
+                "description": "colour of the plate behind the text (default: \"white\")"
+              },
+              "angle": {
+                "description": "turn the whole thing, in degrees (default: 0)"
+              },
+              "text_size": {
+                "description": "text size (default: 18)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "download_done"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "ring diameter (default: 84)"
+              },
+              "color": {
+                "description": "colour while loading (default: \"primary\")"
+              },
+              "done_color": {
+                "description": "colour when done (default: \"accent_green\")"
+              },
+              "track_color": {
+                "description": "track colour (default: \"ink\")"
+              },
+              "track_opacity": {
+                "description": "track opacity, 0-100 (default: 12)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "drag_drop"
           }
         }
@@ -763,6 +954,45 @@
               },
               "gap": {
                 "description": "space between keys (the plus sign sits in it) (default: 34)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "layer_stack"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "labels": {
+                "description": "name of each sheet, bottom to top (default: [\"Structure\", \"Architecture\", \"Services\"])"
+              },
+              "sheet_size": {
+                "description": "sheet width and how tall it looks (default: [170, 60])"
+              },
+              "colors": {
+                "description": "sheet colours, bottom to top (default: [\"primary\", \"accent_sky\", \"accent_green\"])"
+              },
+              "closed_gap": {
+                "description": "space between sheets when closed (default: 14)"
+              },
+              "open_gap": {
+                "description": "space between sheets when pulled apart (default: 52)"
+              },
+              "text_color": {
+                "description": "label colour (default: \"ink\")"
+              },
+              "text_size": {
+                "description": "label text size (default: 15)"
               }
             }
           }
@@ -920,6 +1150,39 @@
       "if": {
         "properties": {
           "component": {
+            "const": "notification_bell"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "bell height (default: 48)"
+              },
+              "color": {
+                "description": "bell colour (default: \"ink\")"
+              },
+              "badge_color": {
+                "description": "badge colour (default: \"primary\")"
+              },
+              "count": {
+                "description": "number in the badge (empty = plain dot) (default: \"3\")"
+              },
+              "swing": {
+                "description": "how far the bell swings, in degrees (default: 16)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "pointer_line"
           }
         }
@@ -992,6 +1255,51 @@
       "if": {
         "properties": {
           "component": {
+            "const": "progress_ring_percent"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "percent": {
+                "description": "how full the ring gets, 0-100 (default: 75)"
+              },
+              "label": {
+                "description": "the figure in the middle (default: \"75%\")"
+              },
+              "caption": {
+                "description": "small text under the figure (empty = none) (default: \"complete\")"
+              },
+              "size": {
+                "description": "ring diameter (default: 120)"
+              },
+              "thickness": {
+                "description": "line thickness (default: 12)"
+              },
+              "color": {
+                "description": "ring colour (default: \"primary\")"
+              },
+              "track_color": {
+                "description": "track colour (default: \"ink\")"
+              },
+              "track_opacity": {
+                "description": "track opacity, 0-100 (default: 10)"
+              },
+              "text_color": {
+                "description": "text colour (default: \"ink\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "pulse_ring"
           }
         }
@@ -1025,6 +1333,87 @@
       "if": {
         "properties": {
           "component": {
+            "const": "quiz_option"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "options": {
+                "description": "the answers, top to bottom (default: [\"A drawing tool\", \"A shared 3D model\", \"A file format\"])"
+              },
+              "correct": {
+                "description": "number of the right answer (default: 2)"
+              },
+              "option_size": {
+                "description": "width and height of one option (default: [280, 46])"
+              },
+              "gap": {
+                "description": "space between options (default: 12)"
+              },
+              "text_size": {
+                "description": "text size (default: 16)"
+              },
+              "pick_color": {
+                "description": "colour of the picked answer (default: \"accent_green\")"
+              },
+              "outline_color": {
+                "description": "outline and text colour (default: \"ink\")"
+              },
+              "option_color": {
+                "description": "option background colour (default: \"white\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "rating_stars"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "stars": {
+                "description": "how many stars (default: 5)"
+              },
+              "filled": {
+                "description": "how many light up (default: 4)"
+              },
+              "size": {
+                "description": "star size (default: 34)"
+              },
+              "gap": {
+                "description": "space between stars (default: 10)"
+              },
+              "color": {
+                "description": "colour of a lit star (default: \"primary\")"
+              },
+              "idle_color": {
+                "description": "colour of an unlit star (default: \"ink\")"
+              },
+              "idle_opacity": {
+                "description": "opacity of an unlit star, 0-100 (default: 16)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "scroll_hint"
           }
         }
@@ -1045,6 +1434,48 @@
               },
               "chevrons": {
                 "description": "show the two small arrows below (default: true)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "search_bar"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "field width and height (default: [300, 52])"
+              },
+              "hint": {
+                "description": "grey hint text (default: \"Search courses\")"
+              },
+              "query": {
+                "description": "what gets typed (default: \"Revit basics\")"
+              },
+              "text_size": {
+                "description": "text size (default: 17)"
+              },
+              "field_color": {
+                "description": "field colour (default: \"white\")"
+              },
+              "outline_color": {
+                "description": "outline colour when idle (default: \"ink\")"
+              },
+              "focus_color": {
+                "description": "outline and caret colour when active (default: \"primary\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"ink\")"
               }
             }
           }
@@ -1105,6 +1536,42 @@
               },
               "high": {
                 "description": "strongest opacity, 0-100 (default: 20)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "slider_drag"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "length": {
+                "description": "slider length (default: 220)"
+              },
+              "start": {
+                "description": "where the knob starts, percent (default: 20)"
+              },
+              "end": {
+                "description": "where it is dragged to, percent (default: 75)"
+              },
+              "color": {
+                "description": "fill and knob colour (default: \"primary\")"
+              },
+              "track_color": {
+                "description": "track colour (default: \"ink\")"
+              },
+              "track_opacity": {
+                "description": "track opacity, 0-100 (default: 14)"
               }
             }
           }
@@ -1330,6 +1797,45 @@
               },
               "idle_opacity": {
                 "description": "opacity of steps not reached yet, 0-100 (default: 18)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "streak_week"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "days": {
+                "description": "letter for each day (default: [\"M\", \"T\", \"W\", \"T\", \"F\", \"S\", \"S\"])"
+              },
+              "done": {
+                "description": "how many days are done (the last of them is today) (default: 4)"
+              },
+              "size": {
+                "description": "circle diameter (default: 34)"
+              },
+              "gap": {
+                "description": "space between circles (default: 10)"
+              },
+              "color": {
+                "description": "colour of a done day (default: \"primary\")"
+              },
+              "today_color": {
+                "description": "colour of today (default: \"accent_green\")"
+              },
+              "idle_color": {
+                "description": "colour of a day not done (default: \"ink\")"
               }
             }
           }
@@ -1672,6 +2178,42 @@
               },
               "double": {
                 "description": "draw a second, shorter line below (default: false)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "video_player_bar"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "length": {
+                "description": "progress line length (default: 220)"
+              },
+              "color": {
+                "description": "button and progress colour (default: \"primary\")"
+              },
+              "icon_color": {
+                "description": "icon colour (default: \"white\")"
+              },
+              "track_color": {
+                "description": "track colour (default: \"ink\")"
+              },
+              "track_opacity": {
+                "description": "track opacity, 0-100 (default: 14)"
+              },
+              "reach": {
+                "description": "how far playback gets, percent (default: 80)"
               }
             }
           }

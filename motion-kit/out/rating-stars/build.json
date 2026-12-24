@@ -1,0 +1,14 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 90,
+  "component": "rating_stars",
+  "about": "Rating: stars light up one after another, then reset. For reviews and course ratings.",
+  "layers": [
+    "Star 1",
+    "Star 2",
+    "Star 3",
+    "Star 4",
+    "Star 5"
+  ]
+}

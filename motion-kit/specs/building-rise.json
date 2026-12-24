@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "building-rise",
+  "component": "building_rise",
+  "brand": "product",
+  "size": [
+    260,
+    240
+  ],
+  "fps": 60,
+  "duration_seconds": 3.6,
+  "loop": true,
+  "params": {}
+}

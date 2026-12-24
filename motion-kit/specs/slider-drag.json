@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "slider-drag",
+  "component": "slider_drag",
+  "brand": "product",
+  "size": [
+    320,
+    110
+  ],
+  "fps": 60,
+  "duration_seconds": 4.0,
+  "loop": true,
+  "params": {}
+}

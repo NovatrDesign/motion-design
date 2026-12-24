@@ -1,0 +1,15 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 120,
+  "component": "layer_stack",
+  "about": "Model layers: flat sheets stacked like floors pull apart to show each one, with a label, then close again. For 'what is inside a BIM model'.",
+  "layers": [
+    "Sheet 1",
+    "Label 1",
+    "Sheet 2",
+    "Label 2",
+    "Sheet 3",
+    "Label 3"
+  ]
+}
