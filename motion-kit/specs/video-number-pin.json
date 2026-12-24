@@ -1,0 +1,17 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "video-number-pin",
+  "component": "number_pin",
+  "brand": "product",
+  "size": [
+    120,
+    120
+  ],
+  "fps": 25,
+  "duration_seconds": 3.0,
+  "loop": true,
+  "zoom": 3,
+  "params": {
+    "number": "2"
+  }
+}

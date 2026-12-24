@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "warning-banner",
+  "component": "warning_banner",
+  "brand": "product",
+  "size": [
+    520,
+    110
+  ],
+  "fps": 60,
+  "duration_seconds": 4.0,
+  "loop": true,
+  "params": {}
+}

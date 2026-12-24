@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "number-roll",
+  "component": "number_roll",
+  "brand": "product",
+  "size": [
+    260,
+    160
+  ],
+  "fps": 60,
+  "duration_seconds": 3.6,
+  "loop": true,
+  "params": {}
+}

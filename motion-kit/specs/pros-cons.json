@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "pros-cons",
+  "component": "pros_cons",
+  "brand": "product",
+  "size": [
+    480,
+    170
+  ],
+  "fps": 60,
+  "duration_seconds": 5.0,
+  "loop": true,
+  "params": {}
+}

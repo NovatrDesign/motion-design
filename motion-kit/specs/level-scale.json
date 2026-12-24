@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "level-scale",
+  "component": "level_scale",
+  "brand": "product",
+  "size": [
+    480,
+    110
+  ],
+  "fps": 60,
+  "duration_seconds": 3.6,
+  "loop": true,
+  "params": {}
+}

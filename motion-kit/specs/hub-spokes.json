@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "hub-spokes",
+  "component": "hub_spokes",
+  "brand": "product",
+  "size": [
+    400,
+    290
+  ],
+  "fps": 60,
+  "duration_seconds": 4.0,
+  "loop": true,
+  "params": {}
+}

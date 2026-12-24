@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "tree-diagram",
+  "component": "tree_diagram",
+  "brand": "product",
+  "size": [
+    460,
+    190
+  ],
+  "fps": 60,
+  "duration_seconds": 4.0,
+  "loop": true,
+  "params": {}
+}

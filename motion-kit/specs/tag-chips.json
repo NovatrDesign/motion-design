@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "tag-chips",
+  "component": "tag_chips",
+  "brand": "product",
+  "size": [
+    400,
+    90
+  ],
+  "fps": 60,
+  "duration_seconds": 3.6,
+  "loop": true,
+  "params": {}
+}

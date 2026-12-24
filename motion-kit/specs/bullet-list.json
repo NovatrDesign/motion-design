@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "bullet-list",
+  "component": "bullet_list",
+  "brand": "product",
+  "size": [
+    460,
+    180
+  ],
+  "fps": 60,
+  "duration_seconds": 5.0,
+  "loop": true,
+  "params": {}
+}

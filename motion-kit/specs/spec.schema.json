@@ -23,12 +23,16 @@
     },
     "component": {
       "enum": [
+        "annotation_label",
+        "arrow_curve",
         "arrow_nudge",
         "arrow_point",
         "audio_bars",
         "avatar_stack",
         "bar_chart",
+        "bracket_note",
         "building_rise",
+        "bullet_list",
         "chapter_card",
         "checkbox_tick",
         "checklist_reveal",
@@ -38,22 +42,36 @@
         "compare_split",
         "confetti_burst",
         "corner_brackets",
+        "countdown",
         "cursor_tap",
+        "cycle_loop",
+        "definition_card",
         "dimension_line",
+        "donut_chart",
         "download_done",
         "drag_drop",
+        "end_card",
+        "floor_plan_draw",
+        "gantt_bars",
         "highlight_box",
         "highlight_text",
+        "hub_spokes",
         "keyboard_shortcut",
         "layer_stack",
+        "level_scale",
         "like_burst",
+        "line_chart",
         "loader_dots",
         "lower_third",
         "menu_close",
         "notification_bell",
+        "number_pin",
+        "number_roll",
         "pointer_line",
+        "process_flow",
         "progress_bar",
         "progress_ring_percent",
+        "pros_cons",
         "pulse_ring",
         "quiz_option",
         "rating_stars",
@@ -71,14 +89,21 @@
         "streak_week",
         "success_check",
         "tab_slide",
+        "tag_chips",
+        "takeaway_card",
+        "timeline_milestones",
         "timer_ring",
         "title_reveal",
         "toast_message",
         "toggle_switch",
         "tooltip_pop",
+        "tree_diagram",
         "typing_dots",
         "underline_draw",
-        "video_player_bar"
+        "venn_overlap",
+        "video_player_bar",
+        "warning_banner",
+        "zoom_lens"
       ],
       "description": "Which component to use."
     },
@@ -138,6 +163,75 @@
     }
   },
   "allOf": [
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "annotation_label"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "description": "what the label says (default: \"Load-bearing wall\")"
+              },
+              "at": {
+                "description": "the spot being named, x and y (default: [70, 120])"
+              },
+              "label_at": {
+                "description": "middle of the label, x and y (default: [230, 50])"
+              },
+              "color": {
+                "description": "dot, line and label colour (default: \"primary\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"white\")"
+              },
+              "text_size": {
+                "description": "text size (default: 16)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "arrow_curve"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "from": {
+                "description": "where it starts, x and y (default: [50, 120])"
+              },
+              "to": {
+                "description": "where it points, x and y (default: [250, 110])"
+              },
+              "bend": {
+                "description": "how far it bows; negative bows the other way (default: -70)"
+              },
+              "color": {
+                "description": "arrow colour (default: \"primary\")"
+              },
+              "thickness": {
+                "description": "line thickness (default: 4)"
+              }
+            }
+          }
+        }
+      }
+    },
     {
       "if": {
         "properties": {
@@ -325,6 +419,45 @@
       "if": {
         "properties": {
           "component": {
+            "const": "bracket_note"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "description": "the note (default: \"Structural model\")"
+              },
+              "height": {
+                "description": "how tall the bracket is (default: 120)"
+              },
+              "depth": {
+                "description": "how deep the bracket is (default: 16)"
+              },
+              "color": {
+                "description": "bracket colour (default: \"primary\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"ink\")"
+              },
+              "text_size": {
+                "description": "text size (default: 18)"
+              },
+              "side": {
+                "description": "which side the note is on: right or left (default: \"right\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "building_rise"
           }
         }
@@ -351,6 +484,45 @@
               },
               "ground_color": {
                 "description": "ground line colour (default: \"ink\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "bullet_list"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "items": {
+                "description": "the points, top to bottom (default: [\"Model once, use everywhere\", \"Find clashes before site\", \"Keep one source of truth\"])"
+              },
+              "numbered": {
+                "description": "true = numbers, false = plain dots (default: true)"
+              },
+              "text_size": {
+                "description": "text size (default: 19)"
+              },
+              "gap": {
+                "description": "distance between lines (default: 40)"
+              },
+              "color": {
+                "description": "bullet colour (default: \"primary\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"ink\")"
+              },
+              "width": {
+                "description": "space kept for the text (default: 380)"
               }
             }
           }
@@ -697,6 +869,39 @@
       "if": {
         "properties": {
           "component": {
+            "const": "countdown"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "counts": {
+                "description": "what it shows, in order (default: [\"3\", \"2\", \"1\"])"
+              },
+              "size": {
+                "description": "ring diameter (default: 110)"
+              },
+              "thickness": {
+                "description": "ring thickness (default: 8)"
+              },
+              "color": {
+                "description": "ring and number colour (default: \"primary\")"
+              },
+              "track_color": {
+                "description": "track colour (default: \"ink\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "cursor_tap"
           }
         }
@@ -745,6 +950,81 @@
       "if": {
         "properties": {
           "component": {
+            "const": "cycle_loop"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "steps": {
+                "description": "name of each step, clockwise from the top (default: [\"Plan\", \"Model\", \"Check\", \"Fix\"])"
+              },
+              "radius": {
+                "description": "size of the circle (default: 84)"
+              },
+              "node": {
+                "description": "diameter of each step (default: 58)"
+              },
+              "colors": {
+                "description": "step colours, used in turn (default: [\"primary\", \"accent_sky\", \"accent_green\"])"
+              },
+              "arc_color": {
+                "description": "arc colour (default: \"ink\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"white\")"
+              },
+              "text_size": {
+                "description": "text size (default: 14)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "definition_card"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "term": {
+                "description": "the word being explained (default: \"LOD\")"
+              },
+              "lines": {
+                "description": "the meaning, one string per line (default: [\"Level of Development: how much\", \"detail a model element carries.\"])"
+              },
+              "term_size": {
+                "description": "size of the term (default: 54)"
+              },
+              "text_size": {
+                "description": "size of the meaning (default: 18)"
+              },
+              "color": {
+                "description": "term and underline colour (default: \"primary\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"ink\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "dimension_line"
           }
         }
@@ -774,6 +1054,45 @@
               },
               "text_size": {
                 "description": "text size (default: 18)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "donut_chart"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "values": {
+                "description": "size of each slice; they are scaled to fill the ring (default: [45, 30, 25])"
+              },
+              "colors": {
+                "description": "slice colours (default: [\"primary\", \"accent_sky\", \"accent_green\"])"
+              },
+              "size": {
+                "description": "ring diameter (default: 130)"
+              },
+              "thickness": {
+                "description": "ring thickness (default: 22)"
+              },
+              "label": {
+                "description": "figure in the middle (empty = none) (default: \"45%\")"
+              },
+              "caption": {
+                "description": "small text under the figure (default: \"design\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"ink\")"
               }
             }
           }
@@ -856,6 +1175,123 @@
       "if": {
         "properties": {
           "component": {
+            "const": "end_card"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "kicker": {
+                "description": "small line above (default: \"Up next\")"
+              },
+              "title": {
+                "description": "the next lesson (default: \"Clash detection in Navisworks\")"
+              },
+              "title_size": {
+                "description": "title text size (default: 30)"
+              },
+              "color": {
+                "description": "kicker and line colour (default: \"primary\")"
+              },
+              "text_color": {
+                "description": "title colour (default: \"ink\")"
+              },
+              "line": {
+                "description": "length of the waiting line (default: 320)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "floor_plan_draw"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "room width and height (default: [240, 150])"
+              },
+              "name": {
+                "description": "text in the room (empty = none) (default: \"Living room\")"
+              },
+              "color": {
+                "description": "wall colour (default: \"ink\")"
+              },
+              "door_color": {
+                "description": "door colour (default: \"primary\")"
+              },
+              "wall": {
+                "description": "wall thickness (default: 6)"
+              },
+              "text_size": {
+                "description": "text size (default: 16)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "gantt_bars"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "tasks": {
+                "description": "task names, top to bottom (default: [\"Design\", \"Approvals\", \"Foundations\", \"Structure\"])"
+              },
+              "starts": {
+                "description": "where each bar starts, percent of the width (default: [0, 20, 40, 55])"
+              },
+              "lengths": {
+                "description": "how long each bar is, percent of the width (default: [35, 30, 30, 45])"
+              },
+              "width": {
+                "description": "width of the time area (default: 300)"
+              },
+              "row": {
+                "description": "height of one row (default: 34)"
+              },
+              "colors": {
+                "description": "bar colours, used in turn (default: [\"primary\", \"accent_sky\", \"accent_green\"])"
+              },
+              "text_color": {
+                "description": "text colour (default: \"ink\")"
+              },
+              "text_size": {
+                "description": "text size (default: 14)"
+              },
+              "name_width": {
+                "description": "space kept for the names (default: 110)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "highlight_box"
           }
         }
@@ -915,6 +1351,54 @@
               },
               "text_fades": {
                 "description": "true = the text also fades in and out; false = only the marker moves (default: false)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "hub_spokes"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "hub": {
+                "description": "name in the middle (default: \"CDE\")"
+              },
+              "nodes": {
+                "description": "names around it, clockwise from the top (default: [\"Architect\", \"Engineer\", \"Contractor\", \"Client\"])"
+              },
+              "radius": {
+                "description": "how far out the nodes are (default: 100)"
+              },
+              "hub_size": {
+                "description": "diameter of the middle circle (default: 74)"
+              },
+              "node_size": {
+                "description": "width and height of each node (default: [96, 34])"
+              },
+              "hub_color": {
+                "description": "middle colour (default: \"primary\")"
+              },
+              "node_color": {
+                "description": "node colour (default: \"ink\")"
+              },
+              "line_color": {
+                "description": "line colour (default: \"primary\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"white\")"
+              },
+              "text_size": {
+                "description": "text size (default: 13)"
               }
             }
           }
@@ -1003,6 +1487,51 @@
       "if": {
         "properties": {
           "component": {
+            "const": "level_scale"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "levels": {
+                "description": "name of each level (default: [\"100\", \"200\", \"300\", \"400\", \"500\"])"
+              },
+              "reach": {
+                "description": "how many light up (default: 3)"
+              },
+              "block": {
+                "description": "width and height of one block (default: [70, 20])"
+              },
+              "gap": {
+                "description": "space between blocks (default: 8)"
+              },
+              "color": {
+                "description": "lit colour (default: \"primary\")"
+              },
+              "idle_color": {
+                "description": "unlit colour (default: \"ink\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"ink\")"
+              },
+              "text_size": {
+                "description": "text size (default: 15)"
+              },
+              "title": {
+                "description": "small title on the left (empty = none) (default: \"LOD\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "like_burst"
           }
         }
@@ -1029,6 +1558,42 @@
               },
               "spark_color": {
                 "description": "burst colour (default: \"accent_sky\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "line_chart"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "values": {
+                "description": "the points, left to right, 0-100 (default: [20, 35, 30, 55, 70, 90])"
+              },
+              "size": {
+                "description": "chart width and height (default: [300, 150])"
+              },
+              "color": {
+                "description": "line colour (default: \"primary\")"
+              },
+              "tag": {
+                "description": "text on the last point (empty = none) (default: \"+70%\")"
+              },
+              "tag_color": {
+                "description": "tag colour (default: \"accent_green\")"
+              },
+              "base_color": {
+                "description": "base line colour (default: \"ink\")"
               }
             }
           }
@@ -1183,6 +1748,75 @@
       "if": {
         "properties": {
           "component": {
+            "const": "number_pin"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "number": {
+                "description": "what the pin says (default: \"1\")"
+              },
+              "size": {
+                "description": "pin diameter (default: 40)"
+              },
+              "color": {
+                "description": "pin colour (default: \"primary\")"
+              },
+              "text_color": {
+                "description": "number colour (default: \"white\")"
+              },
+              "ring_color": {
+                "description": "outline colour (default: \"white\")"
+              },
+              "pulses": {
+                "description": "how many times the ring pulses (default: 2)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "number_roll"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "values": {
+                "description": "what it shows, in order; it stops on the last (default: [\"10%\", \"20%\", \"30%\", \"40%\"])"
+              },
+              "caption": {
+                "description": "small text under the figure (empty = none) (default: \"less rework\")"
+              },
+              "size": {
+                "description": "figure text size (default: 64)"
+              },
+              "color": {
+                "description": "figure colour (default: \"primary\")"
+              },
+              "text_color": {
+                "description": "caption colour (default: \"ink\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "pointer_line"
           }
         }
@@ -1206,6 +1840,45 @@
               },
               "dot_size": {
                 "description": "dot diameter (default: 14)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "process_flow"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "steps": {
+                "description": "name in each box, left to right (default: [\"Model\", \"Review\", \"Issue\"])"
+              },
+              "box_size": {
+                "description": "width and height of one box (default: [110, 48])"
+              },
+              "gap": {
+                "description": "space between boxes (default: 46)"
+              },
+              "colors": {
+                "description": "box colours, used in turn (default: [\"primary\", \"accent_sky\", \"accent_green\"])"
+              },
+              "text_color": {
+                "description": "text colour (default: \"white\")"
+              },
+              "arrow_color": {
+                "description": "arrow colour (default: \"ink\")"
+              },
+              "text_size": {
+                "description": "text size (default: 16)"
               }
             }
           }
@@ -1290,6 +1963,54 @@
               },
               "text_color": {
                 "description": "text colour (default: \"ink\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "pros_cons"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "left_title": {
+                "description": "heading of the left list (default: \"Do\")"
+              },
+              "right_title": {
+                "description": "heading of the right list (default: \"Avoid\")"
+              },
+              "left": {
+                "description": "left points (default: [\"Name files clearly\", \"Share one model\"])"
+              },
+              "right": {
+                "description": "right points (default: [\"Emailing copies\", \"Working alone\"])"
+              },
+              "good_color": {
+                "description": "tick colour (default: \"accent_green\")"
+              },
+              "bad_color": {
+                "description": "cross colour (default: \"primary\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"ink\")"
+              },
+              "text_size": {
+                "description": "text size (default: 16)"
+              },
+              "column": {
+                "description": "width of one column (default: 200)"
+              },
+              "gap": {
+                "description": "distance between rows (default: 34)"
               }
             }
           }
@@ -1927,6 +2648,123 @@
       "if": {
         "properties": {
           "component": {
+            "const": "tag_chips"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "tags": {
+                "description": "text on each chip (default: [\".RVT\", \".IFC\", \".DWG\", \".NWD\"])"
+              },
+              "highlight": {
+                "description": "number of the chip that gets highlighted (0 = none) (default: 2)"
+              },
+              "text_size": {
+                "description": "text size (default: 16)"
+              },
+              "gap": {
+                "description": "space between chips (default: 10)"
+              },
+              "color": {
+                "description": "chip colour (default: \"ink\")"
+              },
+              "highlight_color": {
+                "description": "highlighted chip colour (default: \"primary\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"white\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "takeaway_card"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "heading": {
+                "description": "small heading (default: \"Key takeaway\")"
+              },
+              "lines": {
+                "description": "the text, one string per line (default: [\"BIM is a process,\", \"not a piece of software.\"])"
+              },
+              "width": {
+                "description": "card width (default: 380)"
+              },
+              "text_size": {
+                "description": "text size (default: 22)"
+              },
+              "color": {
+                "description": "edge and heading colour (default: \"primary\")"
+              },
+              "card_color": {
+                "description": "card colour (default: \"white\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"ink\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "timeline_milestones"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "labels": {
+                "description": "name under each milestone (default: [\"Concept\", \"Design\", \"Tender\", \"Build\"])"
+              },
+              "dates": {
+                "description": "small text above each (empty list = none) (default: [\"Jan\", \"Mar\", \"Jun\", \"Sep\"])"
+              },
+              "length": {
+                "description": "length of the line (default: 420)"
+              },
+              "color": {
+                "description": "line and dot colour (default: \"primary\")"
+              },
+              "done": {
+                "description": "how many milestones are filled in; the rest are outlines (default: 2)"
+              },
+              "text_color": {
+                "description": "text colour (default: \"ink\")"
+              },
+              "text_size": {
+                "description": "label text size (default: 15)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "timer_ring"
           }
         }
@@ -2116,6 +2954,54 @@
       "if": {
         "properties": {
           "component": {
+            "const": "tree_diagram"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "root": {
+                "description": "name in the top box (default: \"BIM Manager\")"
+              },
+              "children": {
+                "description": "names in the boxes below (default: [\"Architect\", \"Structure\", \"MEP\"])"
+              },
+              "box_size": {
+                "description": "width and height of one box (default: [120, 44])"
+              },
+              "gap": {
+                "description": "space between the lower boxes (default: 20)"
+              },
+              "drop": {
+                "description": "how far down the lower row is (default: 70)"
+              },
+              "root_color": {
+                "description": "top box colour (default: \"primary\")"
+              },
+              "child_color": {
+                "description": "lower box colour (default: \"accent_sky\")"
+              },
+              "line_color": {
+                "description": "line colour (default: \"ink\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"white\")"
+              },
+              "text_size": {
+                "description": "text size (default: 15)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "typing_dots"
           }
         }
@@ -2188,6 +3074,51 @@
       "if": {
         "properties": {
           "component": {
+            "const": "venn_overlap"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "left": {
+                "description": "name of the left circle (default: \"Design\")"
+              },
+              "right": {
+                "description": "name of the right circle (default: \"Build\")"
+              },
+              "middle": {
+                "description": "name of the shared part (default: \"BIM\")"
+              },
+              "size": {
+                "description": "circle diameter (default: 150)"
+              },
+              "overlap": {
+                "description": "how much they overlap (default: 56)"
+              },
+              "colors": {
+                "description": "the two circle colours (default: [\"primary\", \"accent_green\"])"
+              },
+              "circle_opacity": {
+                "description": "how solid the circles are, 0-100 (default: 75)"
+              },
+              "text_color": {
+                "description": "text colour (default: \"white\")"
+              },
+              "text_size": {
+                "description": "text size (default: 17)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "video_player_bar"
           }
         }
@@ -2214,6 +3145,81 @@
               },
               "reach": {
                 "description": "how far playback gets, percent (default: 80)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "warning_banner"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "description": "the message (default: \"Common mistake: skipping the clash check\")"
+              },
+              "text_size": {
+                "description": "text size (default: 17)"
+              },
+              "color": {
+                "description": "banner colour (default: \"ink\")"
+              },
+              "icon_color": {
+                "description": "triangle colour (default: \"primary\")"
+              },
+              "text_color": {
+                "description": "text and mark colour (default: \"white\")"
+              },
+              "height": {
+                "description": "banner height (default: 54)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "zoom_lens"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "size": {
+                "description": "lens diameter at rest (default: 60)"
+              },
+              "grow": {
+                "description": "how big it gets over the detail, percent (default: 170)"
+              },
+              "from": {
+                "description": "where it rests, x and y (default: [70, 150])"
+              },
+              "to": {
+                "description": "the detail it zooms in on, x and y (default: [200, 90])"
+              },
+              "color": {
+                "description": "rim and handle colour (default: \"ink\")"
+              },
+              "glass_color": {
+                "description": "tint of the glass (default: \"primary\")"
+              },
+              "glass_opacity": {
+                "description": "how strong the tint is, 0-100 (default: 14)"
               }
             }
           }

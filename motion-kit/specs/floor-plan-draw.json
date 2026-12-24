@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "floor-plan-draw",
+  "component": "floor_plan_draw",
+  "brand": "product",
+  "size": [
+    320,
+    220
+  ],
+  "fps": 60,
+  "duration_seconds": 4.4,
+  "loop": true,
+  "params": {}
+}

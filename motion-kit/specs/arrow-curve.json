@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "arrow-curve",
+  "component": "arrow_curve",
+  "brand": "product",
+  "size": [
+    300,
+    170
+  ],
+  "fps": 60,
+  "duration_seconds": 3.0,
+  "loop": true,
+  "params": {}
+}

@@ -2,7 +2,44 @@
 
 Made by `python3 build.py`. Do not edit by hand.
 
-56 components. To use one: copy its example spec in `specs/`, change the options, run the build.
+81 components. To use one: copy its example spec in `specs/`, change the options, run the build.
+
+## annotation_label
+
+Annotation: a dot lands on a spot, a line runs out to a label that names it. For naming parts of a screen, drawing or model.
+
+Layers: Dot, Line, Plate, Text.
+
+Example spec: `specs/annotation-label.json`
+
+![annotation-label](out/annotation-label/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `text` | `"Load-bearing wall"` | what the label says |
+| `at` | `[70, 120]` | the spot being named, x and y |
+| `label_at` | `[230, 50]` | middle of the label, x and y |
+| `color` | `"primary"` | dot, line and label colour |
+| `text_color` | `"white"` | text colour |
+| `text_size` | `16` | text size |
+
+## arrow_curve
+
+Curved arrow: an arrow swoops from one spot to another. For linking two things on screen ('this drives that').
+
+Layers: Curve, Head.
+
+Example spec: `specs/arrow-curve.json`
+
+![arrow-curve](out/arrow-curve/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `from` | `[50, 120]` | where it starts, x and y |
+| `to` | `[250, 110]` | where it points, x and y |
+| `bend` | `-70` | how far it bows; negative bows the other way |
+| `color` | `"primary"` | arrow colour |
+| `thickness` | `4` | line thickness |
 
 ## arrow_nudge
 
@@ -100,6 +137,26 @@ Example spec: `specs/bar-chart.json`
 | `highlight_color` | `"accent_green"` | colour of the highlighted bar |
 | `base_color` | `"ink"` | base line colour |
 
+## bracket_note
+
+Bracket: a bracket draws beside a group of things and a note appears next to it. For 'these three belong together'.
+
+Layers: Bracket, Text.
+
+Example spec: `specs/bracket-note.json`
+
+![bracket-note](out/bracket-note/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `text` | `"Structural model"` | the note |
+| `height` | `120` | how tall the bracket is |
+| `depth` | `16` | how deep the bracket is |
+| `color` | `"primary"` | bracket colour |
+| `text_color` | `"ink"` | text colour |
+| `text_size` | `18` | text size |
+| `side` | `"right"` | which side the note is on: right or left |
+
 ## building_rise
 
 Building: floors stack up one by one from the ground, a roof line lands on top. Then it clears. For construction progress.
@@ -118,6 +175,26 @@ Example spec: `specs/building-rise.json`
 | `colors` | `["primary", "accent_sky"]` | floor colours, used in turn |
 | `roof_color` | `"accent_green"` | roof colour |
 | `ground_color` | `"ink"` | ground line colour |
+
+## bullet_list
+
+Bullet list: points slide in one by one, each with a dot or a number. For 'three things to remember'.
+
+Layers: for each point: Bullet n, Number n, Text n.
+
+Example spec: `specs/bullet-list.json`
+
+![bullet-list](out/bullet-list/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `items` | `["Model once, use everywhere", "Find clashes before site", "Keep one source of truth"]` | the points, top to bottom |
+| `numbered` | `true` | true = numbers, false = plain dots |
+| `text_size` | `19` | text size |
+| `gap` | `40` | distance between lines |
+| `color` | `"primary"` | bullet colour |
+| `text_color` | `"ink"` | text colour |
+| `width` | `380` | space kept for the text |
 
 ## chapter_card
 
@@ -294,6 +371,24 @@ Example spec: `specs/corner-brackets.json`
 | `thickness` | `5` | line thickness |
 | `travel` | `22` | how far the corners move in |
 
+## countdown
+
+Countdown: 3, 2, 1 inside a ring that empties each time. For 'try it yourself' pauses and quiz timers.
+
+Layers: Track, Ring, Count n.
+
+Example spec: `specs/countdown.json`
+
+![countdown](out/countdown/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `counts` | `["3", "2", "1"]` | what it shows, in order |
+| `size` | `110` | ring diameter |
+| `thickness` | `8` | ring thickness |
+| `color` | `"primary"` | ring and number colour |
+| `track_color` | `"ink"` | track colour |
+
 ## cursor_tap
 
 Cursor moves to a button, taps it, the button turns "done", then all resets.
@@ -317,6 +412,45 @@ Example spec: `specs/cursor-tap-label.json`
 | `label_color` | `"white"` | text colour |
 | `label_size` | `20` | text size |
 
+## cycle_loop
+
+Cycle: steps sit around a circle; each one pops in and an arc draws on to the next, all the way round. For repeating processes.
+
+Layers: for each step: Arc n, Node n, Label n.
+
+Example spec: `specs/cycle-loop.json`
+
+![cycle-loop](out/cycle-loop/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `steps` | `["Plan", "Model", "Check", "Fix"]` | name of each step, clockwise from the top |
+| `radius` | `84` | size of the circle |
+| `node` | `58` | diameter of each step |
+| `colors` | `["primary", "accent_sky", "accent_green"]` | step colours, used in turn |
+| `arc_color` | `"ink"` | arc colour |
+| `text_color` | `"white"` | text colour |
+| `text_size` | `14` | text size |
+
+## definition_card
+
+Definition: a term appears big, an underline draws, then its meaning in one or two lines. For introducing a new word.
+
+Layers: Term, Underline, Line n.
+
+Example spec: `specs/definition-card.json`
+
+![definition-card](out/definition-card/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `term` | `"LOD"` | the word being explained |
+| `lines` | `["Level of Development: how much", "detail a model element carries."]` | the meaning, one string per line |
+| `term_size` | `54` | size of the term |
+| `text_size` | `18` | size of the meaning |
+| `color` | `"primary"` | term and underline colour |
+| `text_color` | `"ink"` | text colour |
+
 ## dimension_line
 
 Dimension: a measuring line draws between two end marks and a size label appears. For drawings and models.
@@ -336,6 +470,26 @@ Example spec: `specs/dimension-line.json`
 | `plate_color` | `"white"` | colour of the plate behind the text |
 | `angle` | `0` | turn the whole thing, in degrees |
 | `text_size` | `18` | text size |
+
+## donut_chart
+
+Donut chart: the ring fills slice by slice in one sweep, with a figure in the middle. For shares and breakdowns.
+
+Layers: Track, Slice n (last slice first), Figure, Caption.
+
+Example spec: `specs/donut-chart.json`
+
+![donut-chart](out/donut-chart/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `values` | `[45, 30, 25]` | size of each slice; they are scaled to fill the ring |
+| `colors` | `["primary", "accent_sky", "accent_green"]` | slice colours |
+| `size` | `130` | ring diameter |
+| `thickness` | `22` | ring thickness |
+| `label` | `"45%"` | figure in the middle (empty = none) |
+| `caption` | `"design"` | small text under the figure |
+| `text_color` | `"ink"` | text colour |
 
 ## download_done
 
@@ -375,6 +529,66 @@ Example spec: `specs/drag-drop.json`
 | `distance` | `170` | how far apart the card and the zone are |
 | `cursor_scale` | `1.5` | cursor size |
 
+## end_card
+
+Up next: a small 'Up next' line, the next lesson's title, and a line that fills while the viewer waits. For the end of a video.
+
+Layers: Kicker, Title, Track, Fill.
+
+Example spec: `specs/end-card.json`
+
+![end-card](out/end-card/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `kicker` | `"Up next"` | small line above |
+| `title` | `"Clash detection in Navisworks"` | the next lesson |
+| `title_size` | `30` | title text size |
+| `color` | `"primary"` | kicker and line colour |
+| `text_color` | `"ink"` | title colour |
+| `line` | `320` | length of the waiting line |
+
+## floor_plan_draw
+
+Floor plan: the walls of a simple room draw themselves, a door swings in, and the room gets a name. For drawing and modelling lessons.
+
+Layers: Walls, Inner wall, Door, Door swing, Name.
+
+Example spec: `specs/floor-plan-draw.json`
+
+![floor-plan-draw](out/floor-plan-draw/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `size` | `[240, 150]` | room width and height |
+| `name` | `"Living room"` | text in the room (empty = none) |
+| `color` | `"ink"` | wall colour |
+| `door_color` | `"primary"` | door colour |
+| `wall` | `6` | wall thickness |
+| `text_size` | `16` | text size |
+
+## gantt_bars
+
+Schedule: task bars draw one after another on a time grid, each with its name. For programmes and phasing.
+
+Layers: for each task: Track n, Bar n, Name n.
+
+Example spec: `specs/gantt-bars.json`
+
+![gantt-bars](out/gantt-bars/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `tasks` | `["Design", "Approvals", "Foundations", "Structure"]` | task names, top to bottom |
+| `starts` | `[0, 20, 40, 55]` | where each bar starts, percent of the width |
+| `lengths` | `[35, 30, 30, 45]` | how long each bar is, percent of the width |
+| `width` | `300` | width of the time area |
+| `row` | `34` | height of one row |
+| `colors` | `["primary", "accent_sky", "accent_green"]` | bar colours, used in turn |
+| `text_color` | `"ink"` | text colour |
+| `text_size` | `14` | text size |
+| `name_width` | `110` | space kept for the names |
+
 ## highlight_box
 
 Callout: a box draws itself around an area (to point at part of a screen), holds, then fades.
@@ -411,6 +625,29 @@ Example spec: `specs/highlight-text.json`
 | `marker_color` | `"accent_green"` | marker colour |
 | `marker_opacity` | `55` | marker opacity, 0-100 |
 | `text_fades` | `false` | true = the text also fades in and out; false = only the marker moves |
+
+## hub_spokes
+
+Hub: one circle in the middle, lines run out to the things around it, which pop in with their names. For a shared model or common data environment.
+
+Layers: for each: Spoke n, Node n, Label n; then Hub, Hub text.
+
+Example spec: `specs/hub-spokes.json`
+
+![hub-spokes](out/hub-spokes/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `hub` | `"CDE"` | name in the middle |
+| `nodes` | `["Architect", "Engineer", "Contractor", "Client"]` | names around it, clockwise from the top |
+| `radius` | `100` | how far out the nodes are |
+| `hub_size` | `74` | diameter of the middle circle |
+| `node_size` | `[96, 34]` | width and height of each node |
+| `hub_color` | `"primary"` | middle colour |
+| `node_color` | `"ink"` | node colour |
+| `line_color` | `"primary"` | line colour |
+| `text_color` | `"white"` | text colour |
+| `text_size` | `13` | text size |
 
 ## keyboard_shortcut
 
@@ -452,6 +689,28 @@ Example spec: `specs/layer-stack.json`
 | `text_color` | `"ink"` | label colour |
 | `text_size` | `15` | label text size |
 
+## level_scale
+
+Level scale: a row of blocks lights up step by step to a chosen level, each with its name. For LOD 100-500 and similar scales.
+
+Layers: for each level: Block n, Label n; Marker.
+
+Example spec: `specs/level-scale.json`
+
+![level-scale](out/level-scale/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `levels` | `["100", "200", "300", "400", "500"]` | name of each level |
+| `reach` | `3` | how many light up |
+| `block` | `[70, 20]` | width and height of one block |
+| `gap` | `8` | space between blocks |
+| `color` | `"primary"` | lit colour |
+| `idle_color` | `"ink"` | unlit colour |
+| `text_color` | `"ink"` | text colour |
+| `text_size` | `15` | text size |
+| `title` | `"LOD"` | small title on the left (empty = none) |
+
 ## like_burst
 
 Like: a heart pops in with a burst of short lines, then goes back to the outline.
@@ -470,6 +729,25 @@ Example spec: `specs/like-burst.json`
 | `outline_opacity` | `35` | outline opacity, 0-100 |
 | `sparks` | `8` | how many burst lines (0 = none) |
 | `spark_color` | `"accent_sky"` | burst colour |
+
+## line_chart
+
+Line chart: a line draws across the points, a dot pops on each, and the last one gets a value tag. For trends.
+
+Layers: Base, Line, Dot n, Tag, Tag text.
+
+Example spec: `specs/line-chart.json`
+
+![line-chart](out/line-chart/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `values` | `[20, 35, 30, 55, 70, 90]` | the points, left to right, 0-100 |
+| `size` | `[300, 150]` | chart width and height |
+| `color` | `"primary"` | line colour |
+| `tag` | `"+70%"` | text on the last point (empty = none) |
+| `tag_color` | `"accent_green"` | tag colour |
+| `base_color` | `"ink"` | base line colour |
 
 ## loader_dots
 
@@ -545,6 +823,43 @@ Example spec: `specs/notification-bell.json`
 | `count` | `"3"` | number in the badge (empty = plain dot) |
 | `swing` | `16` | how far the bell swings, in degrees |
 
+## number_pin
+
+Number pin: a numbered marker drops onto a spot and pulses. For pointing at parts of a screen or drawing, one number per step.
+
+Layers: Pulse, Pin, Number.
+
+Example spec: `specs/number-pin.json`
+
+![number-pin](out/number-pin/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `number` | `"1"` | what the pin says |
+| `size` | `40` | pin diameter |
+| `color` | `"primary"` | pin colour |
+| `text_color` | `"white"` | number colour |
+| `ring_color` | `"white"` | outline colour |
+| `pulses` | `2` | how many times the ring pulses |
+
+## number_roll
+
+Rolling figure: values roll up one after another and stop on the last, with a caption. For 'from 10 to 40 percent' moments.
+
+Layers: Value n, Caption.
+
+Example spec: `specs/number-roll.json`
+
+![number-roll](out/number-roll/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `values` | `["10%", "20%", "30%", "40%"]` | what it shows, in order; it stops on the last |
+| `caption` | `"less rework"` | small text under the figure (empty = none) |
+| `size` | `64` | figure text size |
+| `color` | `"primary"` | figure colour |
+| `text_color` | `"ink"` | caption colour |
+
 ## pointer_line
 
 Callout: a dot lands on a spot and a bent line draws out to where a label goes. Holds, then fades.
@@ -562,6 +877,26 @@ Example spec: `specs/pointer-line.json`
 | `color` | `"primary"` | colour |
 | `thickness` | `4` | line thickness |
 | `dot_size` | `14` | dot diameter |
+
+## process_flow
+
+Process: boxes appear left to right with an arrow drawing between each pair. For workflows such as design, review, issue.
+
+Layers: for each step: Box n, Label n; between them: Arrow n, Head n.
+
+Example spec: `specs/process-flow.json`
+
+![process-flow](out/process-flow/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `steps` | `["Model", "Review", "Issue"]` | name in each box, left to right |
+| `box_size` | `[110, 48]` | width and height of one box |
+| `gap` | `46` | space between boxes |
+| `colors` | `["primary", "accent_sky", "accent_green"]` | box colours, used in turn |
+| `text_color` | `"white"` | text colour |
+| `arrow_color` | `"ink"` | arrow colour |
+| `text_size` | `16` | text size |
 
 ## progress_bar
 
@@ -604,6 +939,29 @@ Example spec: `specs/progress-ring-percent.json`
 | `track_color` | `"ink"` | track colour |
 | `track_opacity` | `10` | track opacity, 0-100 |
 | `text_color` | `"ink"` | text colour |
+
+## pros_cons
+
+Two lists side by side: ticks on the left, crosses on the right, appearing in turn. For 'do this, not that'.
+
+Layers: Left head, Right head, Divider, then per row: Tick n, Left n, Cross n a, Cross n b, Right n.
+
+Example spec: `specs/pros-cons.json`
+
+![pros-cons](out/pros-cons/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `left_title` | `"Do"` | heading of the left list |
+| `right_title` | `"Avoid"` | heading of the right list |
+| `left` | `["Name files clearly", "Share one model"]` | left points |
+| `right` | `["Emailing copies", "Working alone"]` | right points |
+| `good_color` | `"accent_green"` | tick colour |
+| `bad_color` | `"primary"` | cross colour |
+| `text_color` | `"ink"` | text colour |
+| `text_size` | `16` | text size |
+| `column` | `200` | width of one column |
+| `gap` | `34` | distance between rows |
 
 ## pulse_ring
 
@@ -933,6 +1291,66 @@ Example spec: `specs/tab-slide-labels.json`
 | `labels` | `[]` | tab names, one per tab (empty = plain lines) |
 | `label_size` | `16` | text size |
 
+## tag_chips
+
+Chips: a row of small rounded tags pops in one by one, and one of them gets highlighted. For file types, tools or keywords.
+
+Layers: for each chip: Chip n, Chip text n.
+
+Example spec: `specs/tag-chips.json`
+
+![tag-chips](out/tag-chips/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `tags` | `[".RVT", ".IFC", ".DWG", ".NWD"]` | text on each chip |
+| `highlight` | `2` | number of the chip that gets highlighted (0 = none) |
+| `text_size` | `16` | text size |
+| `gap` | `10` | space between chips |
+| `color` | `"ink"` | chip colour |
+| `highlight_color` | `"primary"` | highlighted chip colour |
+| `text_color` | `"white"` | text colour |
+
+## takeaway_card
+
+Key takeaway: a card with a coloured edge, a small heading and lines of text that appear one by one. For the end of a lesson.
+
+Layers: Card, Edge, Heading, Line n.
+
+Example spec: `specs/takeaway-card.json`
+
+![takeaway-card](out/takeaway-card/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `heading` | `"Key takeaway"` | small heading |
+| `lines` | `["BIM is a process,", "not a piece of software."]` | the text, one string per line |
+| `width` | `380` | card width |
+| `text_size` | `22` | text size |
+| `color` | `"primary"` | edge and heading colour |
+| `card_color` | `"white"` | card colour |
+| `text_color` | `"ink"` | text colour |
+
+## timeline_milestones
+
+Timeline: a line draws left to right, a dot pops at each milestone and its label appears. For project phases and schedules.
+
+Layers: Line, then for each milestone: Dot n, Label n, Date n.
+
+Example spec: `specs/timeline-milestones.json`
+
+![timeline-milestones](out/timeline-milestones/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `labels` | `["Concept", "Design", "Tender", "Build"]` | name under each milestone |
+| `dates` | `["Jan", "Mar", "Jun", "Sep"]` | small text above each (empty list = none) |
+| `length` | `420` | length of the line |
+| `color` | `"primary"` | line and dot colour |
+| `done` | `2` | how many milestones are filled in; the rest are outlines |
+| `text_color` | `"ink"` | text colour |
+| `text_size` | `15` | label text size |
+
 ## timer_ring
 
 Timer: a ring that fills steadily as time passes, flashes the done colour, then resets.
@@ -1031,6 +1449,29 @@ Example spec: `specs/tooltip-pop.json`
 | `height` | `38` | bubble height |
 | `dot` | `true` | show the point below the bubble |
 
+## tree_diagram
+
+Tree: one box at the top, lines draw down to the boxes under it. For team structures and breakdowns.
+
+Layers: Root, Root label, then for each child: Link n, Child n, Child label n.
+
+Example spec: `specs/tree-diagram.json`
+
+![tree-diagram](out/tree-diagram/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `root` | `"BIM Manager"` | name in the top box |
+| `children` | `["Architect", "Structure", "MEP"]` | names in the boxes below |
+| `box_size` | `[120, 44]` | width and height of one box |
+| `gap` | `20` | space between the lower boxes |
+| `drop` | `70` | how far down the lower row is |
+| `root_color` | `"primary"` | top box colour |
+| `child_color` | `"accent_sky"` | lower box colour |
+| `line_color` | `"ink"` | line colour |
+| `text_color` | `"white"` | text colour |
+| `text_size` | `15` | text size |
+
 ## typing_dots
 
 Typing: a chat bubble with dots that light up one after another. Loops seamlessly.
@@ -1069,6 +1510,28 @@ Example spec: `specs/underline-draw.json`
 | `thickness` | `6` | line thickness |
 | `double` | `false` | draw a second, shorter line below |
 
+## venn_overlap
+
+Overlap: two circles slide together and the shared part gets a name. For 'where two teams or ideas meet'.
+
+Layers: Left, Right, Left text, Right text, Middle text.
+
+Example spec: `specs/venn-overlap.json`
+
+![venn-overlap](out/venn-overlap/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `left` | `"Design"` | name of the left circle |
+| `right` | `"Build"` | name of the right circle |
+| `middle` | `"BIM"` | name of the shared part |
+| `size` | `150` | circle diameter |
+| `overlap` | `56` | how much they overlap |
+| `colors` | `["primary", "accent_green"]` | the two circle colours |
+| `circle_opacity` | `75` | how solid the circles are, 0-100 |
+| `text_color` | `"white"` | text colour |
+| `text_size` | `17` | text size |
+
 ## video_player_bar
 
 Video player: the play button becomes pause, the progress line fills with a moving knob. Then it resets.
@@ -1087,3 +1550,42 @@ Example spec: `specs/video-player-bar.json`
 | `track_color` | `"ink"` | track colour |
 | `track_opacity` | `14` | track opacity, 0-100 |
 | `reach` | `80` | how far playback gets, percent |
+
+## warning_banner
+
+Warning: a banner drops in with a warning triangle and a short message, then lifts away. For 'common mistake' moments.
+
+Layers: Banner, Triangle, Mark, Text.
+
+Example spec: `specs/warning-banner.json`
+
+![warning-banner](out/warning-banner/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `text` | `"Common mistake: skipping the clash check"` | the message |
+| `text_size` | `17` | text size |
+| `color` | `"ink"` | banner colour |
+| `icon_color` | `"primary"` | triangle colour |
+| `text_color` | `"white"` | text and mark colour |
+| `height` | `54` | banner height |
+
+## zoom_lens
+
+Magnifier: a lens glides to a spot and grows, as if zooming in on a detail, then goes back. Place it over a screenshot or drawing.
+
+Layers: Glass, Rim, Handle.
+
+Example spec: `specs/zoom-lens.json`
+
+![zoom-lens](out/zoom-lens/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `size` | `60` | lens diameter at rest |
+| `grow` | `170` | how big it gets over the detail, percent |
+| `from` | `[70, 150]` | where it rests, x and y |
+| `to` | `[200, 90]` | the detail it zooms in on, x and y |
+| `color` | `"ink"` | rim and handle colour |
+| `glass_color` | `"primary"` | tint of the glass |
+| `glass_opacity` | `14` | how strong the tint is, 0-100 |

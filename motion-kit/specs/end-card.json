@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "end-card",
+  "component": "end_card",
+  "brand": "product",
+  "size": [
+    560,
+    180
+  ],
+  "fps": 60,
+  "duration_seconds": 5.0,
+  "loop": true,
+  "params": {}
+}

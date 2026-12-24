@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "gantt-bars",
+  "component": "gantt_bars",
+  "brand": "product",
+  "size": [
+    480,
+    190
+  ],
+  "fps": 60,
+  "duration_seconds": 4.0,
+  "loop": true,
+  "params": {}
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "line-chart",
+  "component": "line_chart",
+  "brand": "product",
+  "size": [
+    380,
+    230
+  ],
+  "fps": 60,
+  "duration_seconds": 3.8,
+  "loop": true,
+  "params": {}
+}

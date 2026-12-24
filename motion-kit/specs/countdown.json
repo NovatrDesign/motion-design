@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "countdown",
+  "component": "countdown",
+  "brand": "product",
+  "size": [
+    160,
+    160
+  ],
+  "fps": 60,
+  "duration_seconds": 3.0,
+  "loop": true,
+  "params": {}
+}

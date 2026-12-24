@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "cycle-loop",
+  "component": "cycle_loop",
+  "brand": "product",
+  "size": [
+    280,
+    280
+  ],
+  "fps": 60,
+  "duration_seconds": 4.4,
+  "loop": true,
+  "params": {}
+}

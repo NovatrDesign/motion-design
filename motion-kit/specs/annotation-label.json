@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "annotation-label",
+  "component": "annotation_label",
+  "brand": "product",
+  "size": [
+    340,
+    170
+  ],
+  "fps": 60,
+  "duration_seconds": 3.4,
+  "loop": true,
+  "params": {}
+}

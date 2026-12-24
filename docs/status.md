@@ -2,6 +2,22 @@
 
 Newest first. Update after every piece of work.
 
+## 25 Dec 2026 (later): 13 more components (81 total, 89 animations)
+- **Text for lessons:** bullet-list (numbered or dots), definition-card (a term and its meaning), pros-cons ("Do" / "Avoid" lists), end-card ("Up next"), tag-chips (file types such as .RVT, .IFC), countdown (3, 2, 1).
+- **Pointing and linking on screen:** annotation-label (dot, line and a name), arrow-curve (also `video-arrow-curve` at 25 fps, 3x), bracket-note (a bracket beside a group, with a note).
+- **Construction ideas:** level-scale (LOD 100-500 lighting up), floor-plan-draw (walls draw, a door swings in), venn-overlap (Design + Build = BIM), hub-spokes (a shared data environment with the teams around it).
+- New small helper file `kit/components/_anim.py` (two timing patterns the new components share). No change to the shared After Effects code.
+- Checked: 89 specs pass the mock After Effects test and the stress test (795 builds); all play in lottie-web; check sheets looked at.
+- Not checked: the 39 components added since the real After Effects run (which covered the first 48 animations) have not run in real After Effects.
+
+## 25 Dec 2026: 12 more components (68 total, 75 animations)
+- **For explaining ideas in the videos:** timeline-milestones (project phases), gantt-bars (schedule), process-flow (boxes and arrows), tree-diagram (team structure), cycle-loop (repeating process), takeaway-card (end of lesson), warning-banner ("common mistake").
+- **For data:** donut-chart, line-chart, number-roll (figures roll up and stop on the last).
+- **For pointing at a screen recording:** number-pin (a numbered marker; also `video-number-pin` at 25 fps, 3x) and zoom-lens (a magnifier glides to a detail and grows).
+- No change to the shared After Effects code (the code that passed the real test on 24 Dec).
+- Checked: 75 specs pass the mock After Effects test and the stress test (669 builds); all play in lottie-web; check sheets looked at.
+- Not checked: these 12 and the 14 from the day before have not run in real After Effects (the real run covered the first 48).
+
 ## 24 Dec 2026 (late night): REAL After Effects test PASSED (48 of 48)
 - Vignesh ran `_RUN-THIS-TEST.jsx` in **After Effects 2027 (27.0.1)** from `D:\Video Production Engine\motion-kit-ae-test-v3`.
 - Result: **48 of 48 scripts ran without errors.** Compared with `node tools/ae-mock.mjs --real`: **all 48 PASS**, every layer and every frame matches the Lottie files; the biggest difference anywhere is 0.014% (allowed: 2%).

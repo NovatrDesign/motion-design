@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "donut-chart",
+  "component": "donut_chart",
+  "brand": "product",
+  "size": [
+    200,
+    200
+  ],
+  "fps": 60,
+  "duration_seconds": 3.6,
+  "loop": true,
+  "params": {}
+}

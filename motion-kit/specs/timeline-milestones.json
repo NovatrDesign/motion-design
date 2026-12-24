@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "timeline-milestones",
+  "component": "timeline_milestones",
+  "brand": "product",
+  "size": [
+    540,
+    150
+  ],
+  "fps": 60,
+  "duration_seconds": 4.0,
+  "loop": true,
+  "params": {}
+}
