@@ -1,0 +1,19 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 114,
+  "component": "line_chart",
+  "about": "Line chart: a line draws across the points, a dot pops on each, and the last one gets a value tag. For trends.",
+  "layers": [
+    "Base",
+    "Line",
+    "Dot 1",
+    "Dot 2",
+    "Dot 3",
+    "Dot 4",
+    "Dot 5",
+    "Dot 6",
+    "Tag",
+    "Tag text"
+  ]
+}

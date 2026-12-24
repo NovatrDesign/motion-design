@@ -1,0 +1,18 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 150,
+  "component": "bullet_list",
+  "about": "Bullet list: points slide in one by one, each with a dot or a number. For 'three things to remember'.",
+  "layers": [
+    "Bullet 1",
+    "Number 1",
+    "Text 1",
+    "Bullet 2",
+    "Number 2",
+    "Text 2",
+    "Bullet 3",
+    "Number 3",
+    "Text 3"
+  ]
+}

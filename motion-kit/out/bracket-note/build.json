@@ -1,0 +1,11 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 90,
+  "component": "bracket_note",
+  "about": "Bracket: a bracket draws beside a group of things and a note appears next to it. For 'these three belong together'.",
+  "layers": [
+    "Bracket",
+    "Text"
+  ]
+}

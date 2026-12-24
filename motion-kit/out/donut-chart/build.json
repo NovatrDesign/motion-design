@@ -1,0 +1,15 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 108,
+  "component": "donut_chart",
+  "about": "Donut chart: the ring fills slice by slice in one sweep, with a figure in the middle. For shares and breakdowns.",
+  "layers": [
+    "Track",
+    "Slice 3",
+    "Slice 2",
+    "Slice 1",
+    "Figure",
+    "Caption"
+  ]
+}

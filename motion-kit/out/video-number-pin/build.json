@@ -1,0 +1,12 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 38,
+  "component": "number_pin",
+  "about": "Number pin: a numbered marker drops onto a spot and pulses. For pointing at parts of a screen or drawing, one number per step.",
+  "layers": [
+    "Pulse",
+    "Pin",
+    "Number"
+  ]
+}

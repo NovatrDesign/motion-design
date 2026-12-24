@@ -1,0 +1,23 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 120,
+  "component": "hub_spokes",
+  "about": "Hub: one circle in the middle, lines run out to the things around it, which pop in with their names. For a shared model or common data environment.",
+  "layers": [
+    "Spoke 1",
+    "Spoke 2",
+    "Spoke 3",
+    "Spoke 4",
+    "Node 1",
+    "Label 1",
+    "Node 2",
+    "Label 2",
+    "Node 3",
+    "Label 3",
+    "Node 4",
+    "Label 4",
+    "Hub",
+    "Hub text"
+  ]
+}

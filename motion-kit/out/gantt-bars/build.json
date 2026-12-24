@@ -1,0 +1,21 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 120,
+  "component": "gantt_bars",
+  "about": "Schedule: task bars draw one after another on a time grid, each with its name. For programmes and phasing.",
+  "layers": [
+    "Track 1",
+    "Bar 1",
+    "Name 1",
+    "Track 2",
+    "Bar 2",
+    "Name 2",
+    "Track 3",
+    "Bar 3",
+    "Name 3",
+    "Track 4",
+    "Bar 4",
+    "Name 4"
+  ]
+}

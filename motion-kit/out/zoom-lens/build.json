@@ -1,0 +1,12 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 120,
+  "component": "zoom_lens",
+  "about": "Magnifier: a lens glides to a spot and grows, as if zooming in on a detail, then goes back. Place it over a screenshot or drawing.",
+  "layers": [
+    "Glass",
+    "Rim",
+    "Handle"
+  ]
+}

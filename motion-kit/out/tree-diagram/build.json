@@ -1,0 +1,20 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 120,
+  "component": "tree_diagram",
+  "about": "Tree: one box at the top, lines draw down to the boxes under it. For team structures and breakdowns.",
+  "layers": [
+    "Root",
+    "Root label",
+    "Link 1",
+    "Child 1",
+    "Child label 1",
+    "Link 2",
+    "Child 2",
+    "Child label 2",
+    "Link 3",
+    "Child 3",
+    "Child label 3"
+  ]
+}

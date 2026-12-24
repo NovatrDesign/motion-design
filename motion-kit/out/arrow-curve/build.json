@@ -1,0 +1,11 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 90,
+  "component": "arrow_curve",
+  "about": "Curved arrow: an arrow swoops from one spot to another. For linking two things on screen ('this drives that').",
+  "layers": [
+    "Curve",
+    "Head"
+  ]
+}

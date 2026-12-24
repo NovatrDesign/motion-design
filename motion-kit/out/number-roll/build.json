@@ -1,0 +1,14 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 108,
+  "component": "number_roll",
+  "about": "Rolling figure: values roll up one after another and stop on the last, with a caption. For 'from 10 to 40 percent' moments.",
+  "layers": [
+    "Value 1",
+    "Value 2",
+    "Value 3",
+    "Value 4",
+    "Caption"
+  ]
+}

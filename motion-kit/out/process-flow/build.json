@@ -1,0 +1,19 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 120,
+  "component": "process_flow",
+  "about": "Process: boxes appear left to right with an arrow drawing between each pair. For workflows such as design, review, issue.",
+  "layers": [
+    "Box 1",
+    "Label 1",
+    "Arrow 1",
+    "Head 1",
+    "Box 2",
+    "Label 2",
+    "Arrow 2",
+    "Head 2",
+    "Box 3",
+    "Label 3"
+  ]
+}

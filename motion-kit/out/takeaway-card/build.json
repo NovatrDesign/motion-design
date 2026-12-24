@@ -1,0 +1,14 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 150,
+  "component": "takeaway_card",
+  "about": "Key takeaway: a card with a coloured edge, a small heading and lines of text that appear one by one. For the end of a lesson.",
+  "layers": [
+    "Card",
+    "Edge",
+    "Heading",
+    "Line 1",
+    "Line 2"
+  ]
+}

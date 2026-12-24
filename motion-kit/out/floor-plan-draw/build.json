@@ -1,0 +1,14 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 132,
+  "component": "floor_plan_draw",
+  "about": "Floor plan: the walls of a simple room draw themselves, a door swings in, and the room gets a name. For drawing and modelling lessons.",
+  "layers": [
+    "Walls",
+    "Inner wall",
+    "Door",
+    "Door swing",
+    "Name"
+  ]
+}

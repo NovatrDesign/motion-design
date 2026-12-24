@@ -1,0 +1,22 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 150,
+  "component": "pros_cons",
+  "about": "Two lists side by side: ticks on the left, crosses on the right, appearing in turn. For 'do this, not that'.",
+  "layers": [
+    "Left head",
+    "Right head",
+    "Divider",
+    "Tick 1",
+    "Left 1",
+    "Cross 1 a",
+    "Cross 1 b",
+    "Right 1",
+    "Tick 2",
+    "Left 2",
+    "Cross 2 a",
+    "Cross 2 b",
+    "Right 2"
+  ]
+}

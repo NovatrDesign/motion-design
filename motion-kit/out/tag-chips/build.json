@@ -1,0 +1,17 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 108,
+  "component": "tag_chips",
+  "about": "Chips: a row of small rounded tags pops in one by one, and one of them gets highlighted. For file types, tools or keywords.",
+  "layers": [
+    "Chip 1",
+    "Chip text 1",
+    "Chip 2",
+    "Chip text 2",
+    "Chip 3",
+    "Chip text 3",
+    "Chip 4",
+    "Chip text 4"
+  ]
+}

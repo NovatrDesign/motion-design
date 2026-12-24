@@ -1,0 +1,14 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 90,
+  "component": "countdown",
+  "about": "Countdown: 3, 2, 1 inside a ring that empties each time. For 'try it yourself' pauses and quiz timers.",
+  "layers": [
+    "Track",
+    "Ring",
+    "Count 1",
+    "Count 2",
+    "Count 3"
+  ]
+}

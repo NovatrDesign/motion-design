@@ -1,0 +1,20 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 108,
+  "component": "level_scale",
+  "about": "Level scale: a row of blocks lights up step by step to a chosen level, each with its name. For LOD 100-500 and similar scales.",
+  "layers": [
+    "Title",
+    "Block 1",
+    "Label 1",
+    "Block 2",
+    "Label 2",
+    "Block 3",
+    "Label 3",
+    "Block 4",
+    "Label 4",
+    "Block 5",
+    "Label 5"
+  ]
+}

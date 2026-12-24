@@ -1,0 +1,13 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 150,
+  "component": "definition_card",
+  "about": "Definition: a term appears big, an underline draws, then its meaning in one or two lines. For introducing a new word.",
+  "layers": [
+    "Term",
+    "Underline",
+    "Line 1",
+    "Line 2"
+  ]
+}
