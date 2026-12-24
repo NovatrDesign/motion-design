@@ -1,0 +1,17 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 90,
+  "component": "keyboard_shortcut",
+  "about": "Keyboard shortcut: key caps pop in one by one with plus signs between, the last key gets pressed. For software steps.",
+  "layers": [
+    "Key 1",
+    "Key 1 text",
+    "Plus 1",
+    "Key 2",
+    "Key 2 text",
+    "Plus 2",
+    "Key 3",
+    "Key 3 text"
+  ]
+}

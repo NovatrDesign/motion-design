@@ -27,16 +27,19 @@
         "arrow_point",
         "audio_bars",
         "bar_chart",
+        "chapter_card",
         "checkbox_tick",
         "checklist_reveal",
         "circle_scribble",
         "click_marker",
+        "compare_split",
         "confetti_burst",
         "corner_brackets",
         "cursor_tap",
         "drag_drop",
         "highlight_box",
         "highlight_text",
+        "keyboard_shortcut",
         "like_burst",
         "loader_dots",
         "lower_third",
@@ -45,6 +48,7 @@
         "progress_bar",
         "pulse_ring",
         "scroll_hint",
+        "sequence",
         "skeleton_pulse",
         "speech_pill",
         "spinner_ring",
@@ -271,6 +275,48 @@
       "if": {
         "properties": {
           "component": {
+            "const": "chapter_card"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "number": {
+                "description": "chapter number (default: \"02\")"
+              },
+              "kicker": {
+                "description": "small line above the title (empty = none) (default: \"PART TWO\")"
+              },
+              "title": {
+                "description": "chapter title (default: \"Why teams switch to BIM\")"
+              },
+              "number_size": {
+                "description": "number text size (default: 84)"
+              },
+              "title_size": {
+                "description": "title text size (default: 30)"
+              },
+              "number_color": {
+                "description": "number colour (default: \"primary\")"
+              },
+              "title_color": {
+                "description": "title colour (default: \"ink\")"
+              },
+              "divider_color": {
+                "description": "divider colour (default: \"accent_green\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "checkbox_tick"
           }
         }
@@ -411,6 +457,51 @@
               },
               "ring_thickness": {
                 "description": "ring line thickness (default: 3)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "compare_split"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "left": {
+                "description": "left title (default: \"2D CAD\")"
+              },
+              "left_note": {
+                "description": "left small text (default: \"lines on a sheet\")"
+              },
+              "right": {
+                "description": "right title (default: \"BIM\")"
+              },
+              "right_note": {
+                "description": "right small text (default: \"one shared model\")"
+              },
+              "card_size": {
+                "description": "card width and height (default: [200, 120])"
+              },
+              "card_color": {
+                "description": "card colour (default: \"white\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"ink\")"
+              },
+              "pick_color": {
+                "description": "colour that marks the right card (default: \"accent_green\")"
+              },
+              "title_size": {
+                "description": "title text size (default: 28)"
               }
             }
           }
@@ -633,6 +724,45 @@
               },
               "text_fades": {
                 "description": "true = the text also fades in and out; false = only the marker moves (default: false)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "keyboard_shortcut"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "keys": {
+                "description": "the keys, in order (default: [\"Ctrl\", \"Shift\", \"S\"])"
+              },
+              "key_height": {
+                "description": "key height (default: 52)"
+              },
+              "text_size": {
+                "description": "text size (default: 20)"
+              },
+              "key_color": {
+                "description": "key colour (default: \"white\")"
+              },
+              "outline_color": {
+                "description": "key outline and text colour (default: \"ink\")"
+              },
+              "press_color": {
+                "description": "colour of the pressed key (default: \"primary\")"
+              },
+              "gap": {
+                "description": "space between keys (the plus sign sits in it) (default: 34)"
               }
             }
           }
@@ -915,6 +1045,27 @@
               },
               "chevrons": {
                 "description": "show the two small arrows below (default: true)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "sequence"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "parts": {
+                "description": "the list of parts. Each part: {\"component\", \"label\", \"at\": [x, y] of its centre, \"size\": [w, h] of its own area, \"start\": seconds, \"duration\": seconds, \"params\": {...}} (default: [])"
               }
             }
           }

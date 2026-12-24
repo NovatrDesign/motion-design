@@ -154,6 +154,10 @@ function makeApp() {
       const comp = { name, w, h, duration, fps, layers: [], bgColor: [0, 0, 0] };
       state.comps.push(comp);
       const layerApi = (layer) => ({ get name() { return layer.name; }, set name(v) { layer.name = v; },
+        get inPoint() { return layer.inPoint === undefined ? 0 : layer.inPoint; },
+        get outPoint() { return layer.outPoint === undefined ? duration : layer.outPoint; },
+        set inPoint(v) { if (typeof v !== 'number' || v < 0 || v >= duration) throw new Error('inPoint outside the composition: ' + v); layer.inPoint = v; },
+        set outPoint(v) { if (typeof v !== 'number' || v <= (layer.inPoint || 0) || v > duration + 1e-6) throw new Error('outPoint must be after inPoint and inside the composition: ' + v); layer.outPoint = v; },
         property(id) { const c = layer.children.find((x) => x.matchName === id); return c ? handle(c) : null; } });
       const item = Object.assign(new CompItem(), { name, width: w, height: h, duration, frameRate: fps,
         layer(i) { return layerApi(comp.layers[i - 1]); },
@@ -270,6 +274,8 @@ function compare(state, lottie) {
   lottie.layers.forEach((ll, idx) => {
     const al = comp.layers[idx];
     if (!al || al.name !== ll.nm) { notes.push(`layer ${idx + 1}: expected "${ll.nm}", got "${al && al.name}"`); return; }
+    const tin = al.inPoint === undefined ? 0 : al.inPoint, tout = al.outPoint === undefined ? comp.duration : al.outPoint;
+    if (Math.abs(tin * lottie.fr - ll.ip) > 0.01 || Math.abs(tout * lottie.fr - ll.op) > 0.01) notes.push(`${ll.nm}: shown at a different time than in the Lottie`);
     const isText = ll.cl === 'text';
     const textNode = get(al, 'ADBE Text Properties', 'ADBE Text Document');
     if (isText !== !!textNode) { notes.push(`${ll.nm}: text in only one of the two`); return; }
@@ -352,6 +358,7 @@ function compareReal(file) {
       if (!al || al.name !== ll.nm) { notes.push(`layer ${i + 1}: expected "${ll.nm}", got "${al && al.name}"`); return; }
       const lit = (ty) => ll.shapes[0].it.find((x) => x.ty === ty);
       const pairs = [['position', ll.ks.p, 2, Math.max(lottie.w, lottie.h)], ['scale', ll.ks.s, 2, 100], ['rotation', ll.ks.r, 1, 360], ['opacity', ll.ks.o, 1, 100]];
+      if (al.in !== undefined && (Math.abs(al.in * lottie.fr - ll.ip) > 0.6 || Math.abs(al.out * lottie.fr - ll.op) > 0.6)) notes.push(`${ll.nm}: shown at a different time than in the Lottie (${al.in}-${al.out} s)`);
       const isText = ll.cl === 'text';
       if (isText !== !!al.text) notes.push(`${ll.nm}: text in only one of the two`);
       if (isText && al.text) fonts.push(`${ll.nm} uses ${al.text.font}`);

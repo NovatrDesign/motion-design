@@ -28,7 +28,8 @@ for path in sorted((HERE / "specs").glob("*.json")):
     colors = {n: hex_to_rgb(v) for n, v in presets["brands"][spec["brand"]]["colors"].items()}
     bad = []
     for fps in (25, 30, 60):
-        for factor in (0.5, 1, 2):
+        # a sequence has fixed times in seconds, so only its own length makes sense
+        for factor in ((1,) if spec["component"] == "sequence" else (0.5, 1, 2)):
             runs += 1
             seconds = spec["duration_seconds"] * factor
             scene = Scene(name=spec["name"], width=spec["size"][0], height=spec["size"][1], fps=fps,

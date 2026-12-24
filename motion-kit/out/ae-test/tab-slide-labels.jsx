@@ -1280,6 +1280,13 @@
     }
 
     var NOTES = [];
+    // Some layers are only shown for part of the time (used by "sequence").
+    function setWindow(layer, el) {
+        if (el.window) {
+            layer.inPoint = el.window[0];
+            layer.outPoint = el.window[1];
+        }
+    }
     // Text becomes a real, editable text layer. If the font is not installed,
     // After Effects quietly uses another one, so we check and say so at the end.
     function buildText(comp, el) {
@@ -1312,6 +1319,7 @@
             var tr = el.tracks[i];
             setKeys(find(layer, tr.where, tr.name), tr, tr.pad);
         }
+        setWindow(layer, el);
     }
 
     function buildLayer(comp, el) {
@@ -1359,6 +1367,7 @@
             var tr = el.tracks[i];
             setKeys(find(layer, tr.where, tr.name), tr, tr.pad);
         }
+        setWindow(layer, el);
     }
 
     app.beginUndoGroup("Novatr Motion Kit: " + DATA.name);

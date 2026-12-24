@@ -63,7 +63,7 @@ def _layer(scene, el, index):
     pc = lambda v: [v[0], v[1], 100]
     return {
         "ddd": 0, "ind": index, "ty": 4, "nm": el.name, "sr": 1, "ao": 0, "bm": 0,
-        "ip": 0, "op": scene.frames, "st": 0,
+        "ip": el.start or 0, "op": scene.frames if el.end is None else el.end, "st": 0,
         "ks": {
             "o": _prop(scene, el, "opacity", el.opacity, lambda v: [v[0]]),
             "r": _prop(scene, el, "rotation", el.rotation, lambda v: [v[0]]),

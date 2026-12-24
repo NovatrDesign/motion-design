@@ -2,6 +2,14 @@
 
 Newest first. Update after every piece of work.
 
+## 24 Dec 2026 (evening): Motion Kit "sequence" and 3 more video components; 42 components
+- **`sequence` component:** puts several components in one animation, each with its own place, start time and length. Demo: `specs/video-scene-demo.json` (10 s, 25 fps: title, three steps, a highlight box with a tooltip, a success tick; 21 layers).
+- **3 new video components:** keyboard-shortcut (key caps, last key pressed), chapter-card (big number + title), compare-split (two cards, "vs", the right one picked).
+- Layers can now be shown for only part of the time (needed by `sequence`). This added a few lines to the shared After Effects code again.
+- A wrong colour name in a spec now gives a clear message listing the colours that exist.
+- Checked: 48 specs pass the mock After Effects test and the stress test (426 builds); all play in lottie-web.
+- Not checked: real After Effects (nothing yet). AE test on the PC: REPLACE_ME
+
 ## 24 Dec 2026 (later): Motion Kit text support; 38 components
 - **Text now works.** In Lottie, MP4, WebM and GIF the text is outlines (looks right everywhere). In After Effects it is a real, editable text layer.
 - **7 new text components:** toast-message, tooltip-pop, speech-pill, title-reveal, highlight-text, stat-card, step-label.

@@ -1,0 +1,148 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "video-scene-demo",
+  "component": "sequence",
+  "brand": "product",
+  "size": [
+    960,
+    540
+  ],
+  "fps": 25,
+  "duration_seconds": 10.0,
+  "loop": false,
+  "mp4_scale": 1,
+  "poster_frame": 150,
+  "params": {
+    "parts": [
+      {
+        "label": "Title",
+        "component": "title_reveal",
+        "at": [
+          480,
+          110
+        ],
+        "size": [
+          800,
+          180
+        ],
+        "start": 0.2,
+        "duration": 9.6,
+        "params": {
+          "lines": [
+            "Clash detection",
+            "in three steps"
+          ],
+          "text_size": 40
+        }
+      },
+      {
+        "label": "Step 1",
+        "component": "step_label",
+        "at": [
+          250,
+          270
+        ],
+        "size": [
+          400,
+          80
+        ],
+        "start": 1.6,
+        "duration": 8.0,
+        "params": {
+          "number": "1",
+          "text": "Open the model"
+        }
+      },
+      {
+        "label": "Step 2",
+        "component": "step_label",
+        "at": [
+          250,
+          340
+        ],
+        "size": [
+          400,
+          80
+        ],
+        "start": 3.0,
+        "duration": 6.6,
+        "params": {
+          "number": "2",
+          "text": "Run the clash test"
+        }
+      },
+      {
+        "label": "Step 3",
+        "component": "step_label",
+        "at": [
+          250,
+          410
+        ],
+        "size": [
+          400,
+          80
+        ],
+        "start": 4.4,
+        "duration": 5.2,
+        "params": {
+          "number": "3",
+          "text": "Share the report",
+          "badge_color": "accent_green"
+        }
+      },
+      {
+        "label": "Box",
+        "component": "highlight_box",
+        "at": [
+          700,
+          340
+        ],
+        "size": [
+          360,
+          240
+        ],
+        "start": 3.2,
+        "duration": 4.0,
+        "params": {
+          "size": [
+            260,
+            150
+          ]
+        }
+      },
+      {
+        "label": "Tip",
+        "component": "tooltip_pop",
+        "at": [
+          700,
+          250
+        ],
+        "size": [
+          300,
+          140
+        ],
+        "start": 4.0,
+        "duration": 3.2,
+        "params": {
+          "text": "12 clashes found",
+          "dot": false
+        }
+      },
+      {
+        "label": "Done",
+        "component": "success_check",
+        "at": [
+          700,
+          340
+        ],
+        "size": [
+          160,
+          160
+        ],
+        "start": 7.2,
+        "duration": 2.6,
+        "params": {}
+      }
+    ]
+  }
+}

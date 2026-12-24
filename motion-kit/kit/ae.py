@@ -60,6 +60,14 @@ def _track(scene, prop, keys):
     return {"where": where, "name": name, "pad": pad, "linear": linear, "keys": out_keys}
 
 
+def _window(scene, el):
+    """When the layer is shown, in seconds. Only written for layers that are not shown the whole time."""
+    if el.start is None and el.end is None:
+        return {}
+    return {"window": [round((el.start or 0) / scene.fps, 6),
+                       round((scene.frames if el.end is None else el.end) / scene.fps, 6)]}
+
+
 def _element(scene, el):
     statics = []
     def static(prop, value):
@@ -80,7 +88,7 @@ def _element(scene, el):
                  "tracking": round(el.shape.get("tracking", 0) * 10, 3),   # After Effects counts in 1/1000 of the font size
                  "color": el.fill}
         return {"name": el.name, "shape": shape, "trim": False, "stroke": False, "fill": False,
-                "statics": statics, "tracks": [_track(scene, p, k) for p, k in el.tracks.items()]}
+                "statics": statics, "tracks": [_track(scene, p, k) for p, k in el.tracks.items()], **_window(scene, el)}
     has_trim = el.trim_end is not None or "trim_end" in el.tracks
     if has_trim:
         static("trim_end", el.trim_end)
@@ -98,7 +106,7 @@ def _element(scene, el):
         shape.setdefault("closed", True)
     return {"name": el.name, "shape": shape, "trim": has_trim,
             "stroke": el.stroke is not None, "fill": el.fill is not None,
-            "statics": statics, "tracks": [_track(scene, p, k) for p, k in el.tracks.items()]}
+            "statics": statics, "tracks": [_track(scene, p, k) for p, k in el.tracks.items()], **_window(scene, el)}
 
 
 def to_jsx(scene, background):

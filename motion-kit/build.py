@@ -21,7 +21,7 @@ from pathlib import Path
 from kit.ae import to_jsx
 from kit.components import COMPONENTS, MODULES
 from kit.lottie import to_lottie
-from kit.scene import Scene, hex_to_rgb
+from kit.scene import Colors, Scene, hex_to_rgb
 
 HERE = Path(__file__).parent
 REQUIRED = ["name", "component", "brand", "size", "fps", "duration_seconds", "loop"]
@@ -51,7 +51,7 @@ def build(spec_path):
         raise ValueError(f"{spec_path}: missing {missing}")
     presets = json.loads((HERE / "presets" / "novatr.json").read_text())
     brand = presets["brands"][spec["brand"]]
-    colors = {name: hex_to_rgb(value) for name, value in brand["colors"].items()}
+    colors = Colors({name: hex_to_rgb(value) for name, value in brand["colors"].items()})
     easings = {k: v for k, v in presets["easings"].items() if not k.startswith("_")}
     if spec["component"] not in COMPONENTS:
         raise ValueError(f"{spec_path}: no component called {spec['component']!r}. Have: {sorted(COMPONENTS)}")

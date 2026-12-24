@@ -13,7 +13,7 @@ One spec file per animation. The kit turns it into the files each team needs.
 | `poster.png` still (2× size, see-through) | thumbnails, "reduced motion" fallback | working |
 | After Effects `.jsx` | editing in After Effects | passes the mock test; waiting for a real After Effects run (milestone 3) |
 
-**38 components so far** (product screens, callouts for videos, and text pieces). See [`CATALOG.md`](CATALOG.md) for each one: what it does, its options, and a picture.
+**42 components so far** (product screens, callouts for videos, and text pieces). See [`CATALOG.md`](CATALOG.md) for each one: what it does, its options, and a picture.
 
 ## How it fits together
 ```
@@ -87,6 +87,21 @@ step_label; and as an option in cursor_tap, tab_slide, lower_third, checklist_re
 - **Limits:** one line per text; text colour cannot change over time (use two texts that swap, as tab_slide does);
   text can move, scale, turn and fade.
 - Needs two free Python packages: `pip install fonttools uharfbuzz`.
+
+## Sequence: several components in one animation
+The `sequence` component places other components on one canvas, each with its own position, start time and length.
+Use it to build a whole moment of a video (title, then steps, then a callout). See `specs/video-scene-demo.json`.
+
+```json
+"params": { "parts": [
+  { "label": "Title", "component": "title_reveal", "at": [480, 110], "size": [800, 180],
+    "start": 0.2, "duration": 9.6, "params": { "lines": ["Clash detection", "in three steps"] } },
+  { "label": "Step 1", "component": "step_label", "at": [250, 270], "size": [400, 80],
+    "start": 1.6, "duration": 8.0, "params": { "number": "1", "text": "Open the model" } }
+] }
+```
+- `at` is where the centre of the part goes; `size` is the area the part is built in; `start` and `duration` are in seconds.
+- Each part is only shown during its own time. In After Effects every layer is named "<label> / <layer>" and trimmed to that time.
 
 ## For video (4K, 25 fps)
 The callout components (highlight_box, corner_brackets, spotlight_ring, pointer_line, underline_draw, click_marker,

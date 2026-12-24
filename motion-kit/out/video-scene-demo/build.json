@@ -1,0 +1,29 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 1,
+  "poster_frame": 150,
+  "component": "sequence",
+  "about": "Sequence: several components in one animation, each at its own place and time.",
+  "layers": [
+    "Title / Line 1",
+    "Title / Line 2",
+    "Title / Accent",
+    "Step 1 / Badge",
+    "Step 1 / Number",
+    "Step 1 / Text",
+    "Step 2 / Badge",
+    "Step 2 / Number",
+    "Step 2 / Text",
+    "Step 3 / Badge",
+    "Step 3 / Number",
+    "Step 3 / Text",
+    "Box / Tint",
+    "Box / Box",
+    "Tip / Pointer",
+    "Tip / Bubble",
+    "Tip / Text",
+    "Done / Halo",
+    "Done / Disc",
+    "Done / Check"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 132,
+  "component": "compare_split",
+  "about": "Compare: two labelled cards side by side with 'vs' between; the right one gets picked. For 'old way / new way'.",
+  "layers": [
+    "Left card",
+    "Left title",
+    "Left note",
+    "Right card",
+    "Right title",
+    "Right note",
+    "Versus",
+    "Ring"
+  ]
+}

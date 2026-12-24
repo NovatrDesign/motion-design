@@ -2,7 +2,7 @@
 
 Made by `python3 build.py`. Do not edit by hand.
 
-38 components. To use one: copy its example spec in `specs/`, change the options, run the build.
+42 components. To use one: copy its example spec in `specs/`, change the options, run the build.
 
 ## arrow_nudge
 
@@ -81,6 +81,27 @@ Example spec: `specs/bar-chart.json`
 | `highlight_color` | `"accent_green"` | colour of the highlighted bar |
 | `base_color` | `"ink"` | base line colour |
 
+## chapter_card
+
+Chapter card for video: a big number, a title beside it, and a line that draws between them. Holds, then fades.
+
+Layers: Number, Divider, Kicker, Title.
+
+Example spec: `specs/chapter-card.json`
+
+![chapter-card](out/chapter-card/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `number` | `"02"` | chapter number |
+| `kicker` | `"PART TWO"` | small line above the title (empty = none) |
+| `title` | `"Why teams switch to BIM"` | chapter title |
+| `number_size` | `84` | number text size |
+| `title_size` | `30` | title text size |
+| `number_color` | `"primary"` | number colour |
+| `title_color` | `"ink"` | title colour |
+| `divider_color` | `"accent_green"` | divider colour |
+
 ## checkbox_tick
 
 Checkbox: the box fills, a tick draws, then it clears again.
@@ -158,6 +179,28 @@ Example spec: `specs/click-marker.json`
 | `color` | `"primary"` | colour |
 | `spread` | `300` | how big the rings get, percent of the dot |
 | `ring_thickness` | `3` | ring line thickness |
+
+## compare_split
+
+Compare: two labelled cards side by side with 'vs' between; the right one gets picked. For 'old way / new way'.
+
+Layers: Left card, Left title, Left note, Right card, Right title, Right note, Versus, Ring.
+
+Example spec: `specs/compare-split.json`
+
+![compare-split](out/compare-split/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `left` | `"2D CAD"` | left title |
+| `left_note` | `"lines on a sheet"` | left small text |
+| `right` | `"BIM"` | right title |
+| `right_note` | `"one shared model"` | right small text |
+| `card_size` | `[200, 120]` | card width and height |
+| `card_color` | `"white"` | card colour |
+| `text_color` | `"ink"` | text colour |
+| `pick_color` | `"accent_green"` | colour that marks the right card |
+| `title_size` | `28` | title text size |
 
 ## confetti_burst
 
@@ -274,6 +317,26 @@ Example spec: `specs/highlight-text.json`
 | `marker_color` | `"accent_green"` | marker colour |
 | `marker_opacity` | `55` | marker opacity, 0-100 |
 | `text_fades` | `false` | true = the text also fades in and out; false = only the marker moves |
+
+## keyboard_shortcut
+
+Keyboard shortcut: key caps pop in one by one with plus signs between, the last key gets pressed. For software steps.
+
+Layers: for each key: Key n, Key n text; Plus n between keys.
+
+Example spec: `specs/keyboard-shortcut.json`
+
+![keyboard-shortcut](out/keyboard-shortcut/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `keys` | `["Ctrl", "Shift", "S"]` | the keys, in order |
+| `key_height` | `52` | key height |
+| `text_size` | `20` | text size |
+| `key_color` | `"white"` | key colour |
+| `outline_color` | `"ink"` | key outline and text colour |
+| `press_color` | `"primary"` | colour of the pressed key |
+| `gap` | `34` | space between keys (the plus sign sits in it) |
 
 ## like_burst
 
@@ -422,6 +485,20 @@ Example spec: `specs/scroll-hint.json`
 | `color` | `"ink"` | outline colour |
 | `wheel_color` | `"primary"` | wheel dot colour |
 | `chevrons` | `true` | show the two small arrows below |
+
+## sequence
+
+Sequence: several components in one animation, each at its own place and time.
+
+Layers: every layer of every part, named "<part label> / <layer name>".
+
+Example spec: `specs/video-scene-demo.json`
+
+![video-scene-demo](out/video-scene-demo/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `parts` | `[]` | the list of parts. Each part: {"component", "label", "at": [x, y] of its centre, "size": [w, h] of its own area, "start": seconds, "duration": seconds, "params": {...}} |
 
 ## skeleton_pulse
 

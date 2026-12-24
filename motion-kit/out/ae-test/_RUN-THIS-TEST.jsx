@@ -49,7 +49,8 @@
                 if (item) { props.push(esc(ITEMS[i][0]) + ":" + sample(item.property(ITEMS[i][2]), comp)); }
             }
         }
-        return "{\"name\":" + esc(layer.name) + ",\"props\":{" + props.join(",") + "}" + textInfo + "}";
+        return "{\"name\":" + esc(layer.name) + ",\"in\":" + num(layer.inPoint) + ",\"out\":" + num(layer.outPoint) +
+            ",\"props\":{" + props.join(",") + "}" + textInfo + "}";
     }
     function dumpComp(comp) {
         var layers = [];

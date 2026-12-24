@@ -22,6 +22,12 @@ ANIMATABLE = {
 }
 
 
+class Colors(dict):
+    """The brand's colours by name. Says what is available when a name is wrong."""
+    def __missing__(self, name):
+        raise ValueError(f"No colour called {name!r} in this brand. Have: {sorted(self)}")
+
+
 def hex_to_rgb(value):
     value = value.lstrip("#")
     if len(value) != 6:
@@ -49,6 +55,8 @@ class Element:
     stroke_width: float = 0
     trim_end: float | None = None    # set to use "draw on" for a line
     tracks: dict = field(default_factory=dict)   # property name -> [Key, ...]
+    start: float | None = None       # first frame the layer is shown (None = from the beginning)
+    end: float | None = None         # frame the layer stops being shown (None = to the end)
 
     def animate(self, prop, keys):
         """keys: list of (frame, value) or (frame, value, ease)."""
