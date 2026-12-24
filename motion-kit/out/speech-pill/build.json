@@ -1,0 +1,11 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 90,
+  "component": "speech_pill",
+  "about": "Speech pill: a rounded label with text pops in, stays, then pops out. For a short remark on screen.",
+  "layers": [
+    "Pill",
+    "Text"
+  ]
+}

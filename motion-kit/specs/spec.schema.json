@@ -36,6 +36,7 @@
         "cursor_tap",
         "drag_drop",
         "highlight_box",
+        "highlight_text",
         "like_burst",
         "loader_dots",
         "lower_third",
@@ -45,13 +46,19 @@
         "pulse_ring",
         "scroll_hint",
         "skeleton_pulse",
+        "speech_pill",
         "spinner_ring",
         "spotlight_ring",
+        "stat_card",
+        "step_label",
         "step_progress",
         "success_check",
         "tab_slide",
         "timer_ring",
+        "title_reveal",
+        "toast_message",
         "toggle_switch",
+        "tooltip_pop",
         "typing_dots",
         "underline_draw"
       ],
@@ -332,6 +339,15 @@
               },
               "lengths": {
                 "description": "length of each placeholder line, used in turn (default: [170, 130, 150])"
+              },
+              "items": {
+                "description": "the text of each row (empty = placeholder lines; sets the number of rows) (default: [])"
+              },
+              "text_color": {
+                "description": "text colour (default: \"ink\")"
+              },
+              "text_size": {
+                "description": "text size (default: 18)"
               }
             }
           }
@@ -497,6 +513,18 @@
               },
               "cursor_start": {
                 "description": "where the cursor waits (left out = bottom right) (default: null)"
+              },
+              "label": {
+                "description": "text on the button (empty = no text) (default: \"\")"
+              },
+              "done_label": {
+                "description": "text after the tap (empty = a tick) (default: \"\")"
+              },
+              "label_color": {
+                "description": "text colour (default: \"white\")"
+              },
+              "label_size": {
+                "description": "text size (default: 20)"
               }
             }
           }
@@ -569,6 +597,42 @@
               },
               "tint": {
                 "description": "opacity of the soft fill inside, 0-100 (0 = none) (default: 10)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "highlight_text"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "description": "the word or phrase (default: \"clash detection\")"
+              },
+              "text_size": {
+                "description": "text size (default: 30)"
+              },
+              "color": {
+                "description": "text colour (default: \"ink\")"
+              },
+              "marker_color": {
+                "description": "marker colour (default: \"accent_green\")"
+              },
+              "marker_opacity": {
+                "description": "marker opacity, 0-100 (default: 55)"
+              },
+              "text_fades": {
+                "description": "true = the text also fades in and out; false = only the marker moves (default: false)"
               }
             }
           }
@@ -673,7 +737,19 @@
                 "description": "panel corner radius (default: 10)"
               },
               "placeholders": {
-                "description": "show the two placeholder lines (default: true)"
+                "description": "show the two placeholder lines (only when there is no title) (default: true)"
+              },
+              "title": {
+                "description": "first line of text, for example a name (the panel grows to fit) (default: \"\")"
+              },
+              "subtitle": {
+                "description": "second line of text, for example a role (default: \"\")"
+              },
+              "title_size": {
+                "description": "title text size (default: 24)"
+              },
+              "subtitle_size": {
+                "description": "subtitle text size (default: 16)"
               }
             }
           }
@@ -888,6 +964,42 @@
       "if": {
         "properties": {
           "component": {
+            "const": "speech_pill"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "description": "the words (default: \"Let\\u2019s simplify this.\")"
+              },
+              "text_size": {
+                "description": "text size (default: 22)"
+              },
+              "color": {
+                "description": "pill colour (default: \"primary\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"white\")"
+              },
+              "padding": {
+                "description": "space around the text, sides and top (default: [26, 16])"
+              },
+              "italic": {
+                "description": "slanted text (default: false)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "spinner_ring"
           }
         }
@@ -950,6 +1062,84 @@
               },
               "dot": {
                 "description": "show a small dot in the middle (default: true)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "stat_card"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "number": {
+                "description": "the big number or short fact (default: \"30 sec\")"
+              },
+              "label": {
+                "description": "the line under it (default: \"to cut a section in Revit\")"
+              },
+              "number_size": {
+                "description": "number text size (default: 56)"
+              },
+              "label_size": {
+                "description": "label text size (default: 18)"
+              },
+              "number_color": {
+                "description": "number colour (default: \"primary\")"
+              },
+              "label_color": {
+                "description": "label colour (default: \"ink\")"
+              },
+              "accent_color": {
+                "description": "accent line colour (default: \"accent_green\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "step_label"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "number": {
+                "description": "what is in the badge (default: \"1\")"
+              },
+              "text": {
+                "description": "the step text (default: \"Open the model\")"
+              },
+              "text_size": {
+                "description": "text size (default: 22)"
+              },
+              "badge_size": {
+                "description": "badge diameter (default: 44)"
+              },
+              "badge_color": {
+                "description": "badge colour (default: \"primary\")"
+              },
+              "number_color": {
+                "description": "number colour (default: \"white\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"ink\")"
               }
             }
           }
@@ -1064,6 +1254,12 @@
               },
               "label_width": {
                 "description": "length of the line that stands for a label (default: 40)"
+              },
+              "labels": {
+                "description": "tab names, one per tab (empty = plain lines) (default: [])"
+              },
+              "label_size": {
+                "description": "text size (default: 16)"
               }
             }
           }
@@ -1110,6 +1306,87 @@
       "if": {
         "properties": {
           "component": {
+            "const": "title_reveal"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "lines": {
+                "description": "the lines of text, top to bottom (default: [\"BIM is not a tool.\", \"It is a way of working.\"])"
+              },
+              "text_size": {
+                "description": "text size (default: 34)"
+              },
+              "color": {
+                "description": "text colour (default: \"ink\")"
+              },
+              "accent_lines": {
+                "description": "numbers of the lines shown in the accent colour (default: [2])"
+              },
+              "accent_color": {
+                "description": "accent colour (default: \"primary\")"
+              },
+              "line_gap": {
+                "description": "line spacing, times the text size (default: 1.35)"
+              },
+              "underline": {
+                "description": "draw the accent line under the text (default: true)"
+              },
+              "align": {
+                "description": "left, center or right (default: \"center\")"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "toast_message"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "description": "the message (default: \"Saved to your notes\")"
+              },
+              "text_size": {
+                "description": "text size (default: 17)"
+              },
+              "panel_color": {
+                "description": "panel colour (default: \"ink\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"white\")"
+              },
+              "badge_color": {
+                "description": "tick badge colour (default: \"accent_green\")"
+              },
+              "height": {
+                "description": "panel height (default: 52)"
+              },
+              "slide": {
+                "description": "how far it slides, in pixels (default: 26)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
             "const": "toggle_switch"
           }
         }
@@ -1133,6 +1410,45 @@
               },
               "knob_gap": {
                 "description": "space between knob and track edge (default: 6)"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "component": {
+            "const": "tooltip_pop"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "params": {
+            "additionalProperties": false,
+            "properties": {
+              "text": {
+                "description": "the tooltip text (default: \"Click to measure\")"
+              },
+              "text_size": {
+                "description": "text size (default: 15)"
+              },
+              "bubble_color": {
+                "description": "bubble colour (default: \"ink\")"
+              },
+              "text_color": {
+                "description": "text colour (default: \"white\")"
+              },
+              "dot_color": {
+                "description": "colour of the point it belongs to (default: \"primary\")"
+              },
+              "height": {
+                "description": "bubble height (default: 38)"
+              },
+              "dot": {
+                "description": "show the point below the bubble (default: true)"
               }
             }
           }

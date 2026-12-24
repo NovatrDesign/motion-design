@@ -37,12 +37,19 @@
             p = layer.property("ADBE Transform Group").property(TRANSFORM[i][1]);
             props.push(esc(TRANSFORM[i][0]) + ":" + sample(p, comp));
         }
-        var group = layer.property("ADBE Root Vectors Group").property(1).property("ADBE Vectors Group");
-        for (i = 0; i < ITEMS.length; i++) {
-            var item = group.property(ITEMS[i][1]);
-            if (item) { props.push(esc(ITEMS[i][0]) + ":" + sample(item.property(ITEMS[i][2]), comp)); }
+        var textInfo = "";
+        var textProps = layer.property("ADBE Text Properties");
+        if (textProps) {
+            var doc = textProps.property("ADBE Text Document").value;
+            textInfo = ",\"text\":{\"text\":" + esc(doc.text) + ",\"font\":" + esc(doc.font) + ",\"size\":" + num(doc.fontSize) + "}";
+        } else {
+            var group = layer.property("ADBE Root Vectors Group").property(1).property("ADBE Vectors Group");
+            for (i = 0; i < ITEMS.length; i++) {
+                var item = group.property(ITEMS[i][1]);
+                if (item) { props.push(esc(ITEMS[i][0]) + ":" + sample(item.property(ITEMS[i][2]), comp)); }
+            }
         }
-        return "{\"name\":" + esc(layer.name) + ",\"props\":{" + props.join(",") + "}}";
+        return "{\"name\":" + esc(layer.name) + ",\"props\":{" + props.join(",") + "}" + textInfo + "}";
     }
     function dumpComp(comp) {
         var layers = [];

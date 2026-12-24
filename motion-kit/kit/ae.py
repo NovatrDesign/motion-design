@@ -6,6 +6,8 @@ fills in the DATA block: what layers to make and their keyframes.
 import json
 from pathlib import Path
 
+from .text import layout
+
 RUNTIME = Path(__file__).with_name("ae_runtime.jsx")
 
 # Scene property -> (where it lives in After Effects, its name, filler for missing numbers)
@@ -69,6 +71,16 @@ def _element(scene, el):
     static("scale", el.scale)
     static("rotation", el.rotation)
     static("opacity", el.opacity)
+    if el.shape["type"] == "text":
+        facts = layout(el.shape)
+        # The kit places text by the middle of its capital letters; After Effects places it by the baseline.
+        statics.append({"where": TRANSFORM, "name": "ADBE Anchor Point", "pad": 0, "v": [0, round(-facts["cap"] / 2, 3)]})
+        shape = {"type": "text", "text": el.shape["text"], "font": facts["ps_name"], "family": facts["family"],
+                 "size": el.shape["size"], "align": el.shape.get("align", "center"),
+                 "tracking": round(el.shape.get("tracking", 0) * 10, 3),   # After Effects counts in 1/1000 of the font size
+                 "color": el.fill}
+        return {"name": el.name, "shape": shape, "trim": False, "stroke": False, "fill": False,
+                "statics": statics, "tracks": [_track(scene, p, k) for p, k in el.tracks.items()]}
     has_trim = el.trim_end is not None or "trim_end" in el.tracks
     if has_trim:
         static("trim_end", el.trim_end)

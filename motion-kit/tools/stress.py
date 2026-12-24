@@ -32,7 +32,8 @@ for path in sorted((HERE / "specs").glob("*.json")):
             runs += 1
             seconds = spec["duration_seconds"] * factor
             scene = Scene(name=spec["name"], width=spec["size"][0], height=spec["size"][1], fps=fps,
-                          frames=round(fps * seconds), loop=spec["loop"], easings=easings)
+                          frames=round(fps * seconds), loop=spec["loop"], easings=easings,
+                          font=presets["brands"][spec["brand"]].get("fonts", {}).get("main", "Figtree"))
             try:
                 COMPONENTS[spec["component"]](scene, spec.get("params", {}), colors)
                 scene.zoom(spec.get("zoom", 1))

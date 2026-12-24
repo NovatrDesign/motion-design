@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "toast-message",
+  "component": "toast_message",
+  "brand": "product",
+  "size": [
+    340,
+    120
+  ],
+  "fps": 60,
+  "duration_seconds": 3.4,
+  "loop": true,
+  "params": {}
+}

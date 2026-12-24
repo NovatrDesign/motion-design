@@ -1,0 +1,13 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 102,
+  "component": "toast_message",
+  "about": "Toast: a small message slides up with a tick, stays a moment, then slides away.",
+  "layers": [
+    "Panel",
+    "Badge",
+    "Tick",
+    "Text"
+  ]
+}

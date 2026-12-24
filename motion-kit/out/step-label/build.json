@@ -1,0 +1,12 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 90,
+  "component": "step_label",
+  "about": "Step label: a numbered badge pops in and its text slides out beside it. For 'Step 1, Step 2' moments.",
+  "layers": [
+    "Badge",
+    "Number",
+    "Text"
+  ]
+}

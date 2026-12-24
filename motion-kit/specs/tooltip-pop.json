@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "tooltip-pop",
+  "component": "tooltip_pop",
+  "brand": "product",
+  "size": [
+    280,
+    140
+  ],
+  "fps": 60,
+  "duration_seconds": 3.0,
+  "loop": true,
+  "params": {}
+}

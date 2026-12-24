@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "highlight-text",
+  "component": "highlight_text",
+  "brand": "product",
+  "size": [
+    360,
+    120
+  ],
+  "fps": 60,
+  "duration_seconds": 3.0,
+  "loop": true,
+  "params": {}
+}

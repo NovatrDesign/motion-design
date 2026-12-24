@@ -27,6 +27,21 @@ def polar(radius, degrees):
     return [round(radius * math.sin(r), 3), round(-radius * math.cos(r), 3)]
 
 
+def text(scene, name, string, position, color, size=18, weight=600, align="center", opacity=100, italic=False):
+    """One line of text in the brand font. Its position is the middle of the capital letters
+    (and the left edge, centre or right edge, depending on align)."""
+    return scene.add(Element(
+        name=name, position=list(position), fill=color, opacity=opacity,
+        shape={"type": "text", "text": string, "font": scene.font, "weight": weight, "italic": italic,
+               "size": size, "align": align, "tracking": scene.tracking}))
+
+
+def text_width(scene, string, size=18, weight=600, italic=False):
+    from ..text import width
+    return width({"type": "text", "text": string, "font": scene.font, "weight": weight, "italic": italic,
+                  "size": size, "align": "left", "tracking": scene.tracking})
+
+
 def cursor(scene, colors, start, scale=1.5):
     return scene.add(Element(
         name="Cursor", shape={"type": "path", "closed": True, "points": [[x * scale, y * scale] for x, y in ARROW]},

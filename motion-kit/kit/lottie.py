@@ -1,5 +1,6 @@
 """Writes a Scene as a Lottie .json that lottie-web can play."""
 from .scene import ANIMATABLE
+from .text import layout
 
 
 def _static(value):
@@ -38,7 +39,13 @@ def _shape(shape):
 
 
 def _layer(scene, el, index):
-    items = [_shape(el.shape)]
+    is_text = el.shape["type"] == "text"
+    if is_text:
+        # Text is written as outlines, so it looks the same with or without the font installed.
+        items = [{"ty": "sh", "nm": "Glyph", "ks": _static({"i": c["i"], "o": c["o"], "v": c["v"], "c": True})}
+                 for c in layout(el.shape)["contours"]]
+    else:
+        items = [_shape(el.shape)]
     if el.trim_end is not None or "trim_end" in el.tracks:
         items.append({"ty": "tm", "nm": "Trim", "m": 1, "s": _static(0), "o": _static(0),
                       "e": _prop(scene, el, "trim_end", el.trim_end, lambda v: [v[0]])})
@@ -65,6 +72,7 @@ def _layer(scene, el, index):
             "s": _prop(scene, el, "scale", pc(el.scale), pc),
         },
         "shapes": [{"ty": "gr", "nm": el.name, "it": items}],
+        **({"cl": "text"} if is_text else {}),
     }
 
 

@@ -1,0 +1,24 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "tab-slide-labels",
+  "component": "tab_slide",
+  "brand": "product",
+  "size": [
+    400,
+    100
+  ],
+  "fps": 60,
+  "duration_seconds": 3.6,
+  "loop": true,
+  "params": {
+    "labels": [
+      "Overview",
+      "Lessons",
+      "Projects"
+    ],
+    "tab_size": [
+      112,
+      44
+    ]
+  }
+}

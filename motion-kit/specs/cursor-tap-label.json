@@ -1,0 +1,21 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "cursor-tap-label",
+  "component": "cursor_tap",
+  "brand": "product",
+  "size": [
+    360,
+    240
+  ],
+  "fps": 60,
+  "duration_seconds": 3.0,
+  "loop": true,
+  "params": {
+    "label": "Enroll now",
+    "done_label": "Enrolled",
+    "cursor_start": [
+      304,
+      192
+    ]
+  }
+}

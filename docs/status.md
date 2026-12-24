@@ -2,6 +2,17 @@
 
 Newest first. Update after every piece of work.
 
+## 24 Dec 2026 (later): Motion Kit text support; 38 components
+- **Text now works.** In Lottie, MP4, WebM and GIF the text is outlines (looks right everywhere). In After Effects it is a real, editable text layer.
+- **7 new text components:** toast-message, tooltip-pop, speech-pill, title-reveal, highlight-text, stat-card, step-label.
+- **Text added as an option to 4 older ones:** cursor_tap (`label`, `done_label`), tab_slide (`labels`), lower_third (`title`, `subtitle`), checklist_reveal (`items`). Examples: `specs/cursor-tap-label.json`, `tab-slide-labels.json`, `lower-third-text.json`, `checklist-text.json`.
+- **Font:** Figtree is in `motion-kit/fonts/` (free licence). Clash Grotesk, Catways and Marjorie are not there (not free to download); copy their files into that folder to use them.
+- **This changed the shared After Effects code** (one new branch for text; the shape code is the same). So the test files on the PC were replaced with the new set (see the entry's last line).
+- Checked: 44 specs pass the mock After Effects test and the stress test (396 builds); all play in lottie-web; Lottie files of all older animations are byte-for-byte unchanged.
+- **Not checked, and the biggest open risk:** text in real After Effects. The mock only models what the scripting guide says. Things that may differ: the font name After Effects expects ("Figtree-SemiBold" style names), letter spacing, and the exact vertical position of text against the shapes.
+- Limits: one line per text; text colour cannot animate; no automatic line breaks.
+- AE test on the PC: REPLACE_ME
+
 ## 24 Dec 2026: Motion Kit now 31 components (10 video callouts added); After Effects real test still waiting
 - **After Effects real test: not run yet** (Vignesh, 24 Dec: "not yet"). Steps are in the entry below. The folder on the PC was checked again: no result file.
 - **10 callout components for the training videos** (to sit on top of software clips): highlight-box, corner-brackets, spotlight-ring, pointer-line, underline-draw, click-marker, arrow-point, circle-scribble, lower-third, checklist-reveal. Same building blocks as before, so the After Effects code is still unchanged.

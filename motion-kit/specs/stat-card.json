@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "stat-card",
+  "component": "stat_card",
+  "brand": "product",
+  "size": [
+    360,
+    200
+  ],
+  "fps": 60,
+  "duration_seconds": 3.6,
+  "loop": true,
+  "params": {}
+}

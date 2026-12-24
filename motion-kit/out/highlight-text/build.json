@@ -1,0 +1,11 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 90,
+  "component": "highlight_text",
+  "about": "Key term: a marker stroke wipes in behind a word or short phrase, holds, then fades.",
+  "layers": [
+    "Marker",
+    "Text"
+  ]
+}

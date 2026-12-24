@@ -1,0 +1,18 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 120,
+  "component": "checklist_reveal",
+  "about": "Checklist: rows appear one by one; each gets a round tick and a text placeholder line. Then it resets.",
+  "layers": [
+    "Text 1",
+    "Badge 1",
+    "Tick 1",
+    "Text 2",
+    "Badge 2",
+    "Tick 2",
+    "Text 3",
+    "Badge 3",
+    "Tick 3"
+  ]
+}

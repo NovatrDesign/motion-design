@@ -1,0 +1,12 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 108,
+  "component": "stat_card",
+  "about": "Big number: a number pops in, a short label fades in under it, an accent line draws. Holds, then fades.",
+  "layers": [
+    "Number",
+    "Accent",
+    "Label"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "mp4_background": "#FFFFFF",
+  "mp4_scale": 2,
+  "poster_frame": 120,
+  "component": "title_reveal",
+  "about": "Title for video: lines of text rise in one after another, an accent line draws under them. Holds, then fades.",
+  "layers": [
+    "Line 1",
+    "Line 2",
+    "Accent"
+  ]
+}

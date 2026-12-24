@@ -63,7 +63,9 @@ def build(spec_path):
 
     scene = Scene(
         name=spec["name"], width=spec["size"][0], height=spec["size"][1], fps=spec["fps"],
-        frames=round(spec["fps"] * spec["duration_seconds"]), loop=spec["loop"], easings=easings)
+        frames=round(spec["fps"] * spec["duration_seconds"]), loop=spec["loop"], easings=easings,
+        font=brand.get("fonts", {}).get("main", "Figtree"),
+        tracking=(brand.get("fonts", {}).get("letter_spacing_percent") or [0])[0])
     COMPONENTS[spec["component"]](scene, spec.get("params", {}), colors)
     scene.zoom(spec.get("zoom", 1))
 

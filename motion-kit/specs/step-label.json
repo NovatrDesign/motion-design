@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "step-label",
+  "component": "step_label",
+  "brand": "product",
+  "size": [
+    340,
+    100
+  ],
+  "fps": 60,
+  "duration_seconds": 3.0,
+  "loop": true,
+  "params": {}
+}

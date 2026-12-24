@@ -13,7 +13,7 @@ One spec file per animation. The kit turns it into the files each team needs.
 | `poster.png` still (2× size, see-through) | thumbnails, "reduced motion" fallback | working |
 | After Effects `.jsx` | editing in After Effects | passes the mock test; waiting for a real After Effects run (milestone 3) |
 
-**31 components so far** (21 for product screens, 10 callouts for videos). See [`CATALOG.md`](CATALOG.md) for each one: what it does, its options, and a picture.
+**38 components so far** (product screens, callouts for videos, and text pieces). See [`CATALOG.md`](CATALOG.md) for each one: what it does, its options, and a picture.
 
 ## How it fits together
 ```
@@ -23,6 +23,8 @@ kit/components/     one file per component (loader_dots, cursor_tap, ...); _util
 CATALOG.md          list of every component and its options (made by the build)
 kit/scene.py        the shared description every output is written from
 kit/lottie.py       writes the Lottie file
+kit/text.py         turns text into outlines and reads font facts
+fonts/              font files (Figtree included)
 kit/ae.py           writes the After Effects script (fills the DATA block)
 kit/ae_runtime.jsx  the fixed After Effects code every script shares
 tools/ae-mock.mjs   stand-in for After Effects, to test scripts here
@@ -40,7 +42,7 @@ python3 tools/stress.py   # rebuilds every component at 25/30/60 fps and half/do
 npm test                  # build + mock test + stress test + check images (fast, no video)
 npm run all               # the same, plus MP4, WebM and GIF (about 4 minutes)
 ```
-Needs Python 3, Node, Playwright with Chromium, and ffmpeg (all free).
+Needs Python 3 (with `pip install fonttools uharfbuzz`), Node, Playwright with Chromium, and ffmpeg (all free).
 
 ## What comes out, per animation
 ```
@@ -73,13 +75,26 @@ out/preview.html           one page playing everything (open in any browser)
 }
 ```
 
+## Text
+A component can now show real text (toast_message, tooltip_pop, speech_pill, title_reveal, highlight_text, stat_card,
+step_label; and as an option in cursor_tap, tab_slide, lower_third, checklist_reveal).
+
+- **In Lottie, MP4, WebM, GIF:** text is turned into outlines (shapes), so it looks right everywhere, even where the font is not installed.
+- **In After Effects:** text is a real text layer you can retype. The font must be installed on that computer.
+  If it is not, After Effects uses another font and the script says so in its end message.
+- **Fonts** live in `fonts/`. Figtree is included (free licence, `fonts/OFL.txt`). For another font (Clash Grotesk, Catways,
+  Marjorie), copy its `.ttf` or `.otf` file into `fonts/`. The font used is the brand's `fonts.main` in `presets/novatr.json`.
+- **Limits:** one line per text; text colour cannot change over time (use two texts that swap, as tab_slide does);
+  text can move, scale, turn and fade.
+- Needs two free Python packages: `pip install fonttools uharfbuzz`.
+
 ## For video (4K, 25 fps)
 The callout components (highlight_box, corner_brackets, spotlight_ring, pointer_line, underline_draw, click_marker,
 arrow_point, circle_scribble, lower_third, checklist_reveal) are made to sit on top of a software clip.
 - In the spec set `"fps": 25` and `"zoom": 3` (see `specs/video-highlight-box.json`).
 - In After Effects: run the `.jsx`, then drop the new composition onto the clip. Every part stays editable.
 - In other editors: use the `.webm` (see-through background).
-- `lower_third` and `checklist_reveal` show plain lines where text goes. Put the real text on top in After Effects.
+- `lower_third` and `checklist_reveal` take real text (`title`, `subtitle`, `items`). Without it they show plain lines.
 
 ## For developers
 ```html

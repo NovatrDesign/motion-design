@@ -1,6 +1,6 @@
 // Novatr Motion Kit: After Effects script. Made by a generator; do not edit by hand.
 // Run in After Effects: File > Scripts > Run Script File...
-// It makes ONE new composition. Every element is its own shape layer.
+// It makes ONE new composition. Every element is its own layer (shapes, and editable text).
 //
 // Written in old-style JavaScript on purpose (ExtendScript):
 // no chained "a ? b : c", handles are looked up again after anything is added.
@@ -675,7 +675,46 @@
         }
     }
 
+    var NOTES = [];
+    // Text becomes a real, editable text layer. If the font is not installed,
+    // After Effects quietly uses another one, so we check and say so at the end.
+    function buildText(comp, el) {
+        var layer = comp.layers.addText(el.shape.text);
+        layer.name = el.name;
+        var i;
+        var holder = layer.property("ADBE Text Properties").property("ADBE Text Document");
+        var doc = holder.value;
+        if (doc.resetCharStyle) { doc.resetCharStyle(); }
+        doc.fontSize = el.shape.size;
+        doc.font = el.shape.font;
+        doc.applyFill = true;
+        doc.fillColor = el.shape.color;
+        doc.applyStroke = false;
+        doc.tracking = el.shape.tracking;
+        if (el.shape.align === "left") { doc.justification = ParagraphJustification.LEFT_JUSTIFY; }
+        if (el.shape.align === "center") { doc.justification = ParagraphJustification.CENTER_JUSTIFY; }
+        if (el.shape.align === "right") { doc.justification = ParagraphJustification.RIGHT_JUSTIFY; }
+        holder.setValue(doc);
+        var used = layer.property("ADBE Text Properties").property("ADBE Text Document").value.font;
+        if (used !== el.shape.font) {
+            NOTES.push("Font \"" + el.shape.font + "\" is not installed, so \"" + el.name + "\" uses \"" + used + "\". Install " + el.shape.family + " and run again.");
+        }
+        for (i = 0; i < el.statics.length; i++) {
+            var st = el.statics[i];
+            var sp = find(layer, st.where, st.name);
+            sp.setValue(toValue(sp, st.v, st.pad));
+        }
+        for (i = 0; i < el.tracks.length; i++) {
+            var tr = el.tracks[i];
+            setKeys(find(layer, tr.where, tr.name), tr, tr.pad);
+        }
+    }
+
     function buildLayer(comp, el) {
+        if (el.shape.type === "text") {
+            buildText(comp, el);
+            return;
+        }
         var layer = comp.layers.addShape();
         layer.name = el.name;
         var i;
@@ -726,7 +765,9 @@
             buildLayer(comp, DATA.elements[n]);
         }
         comp.openInViewer();
-        alert("Done: made the composition \"" + DATA.name + "\" with " + DATA.elements.length + " shape layers.");
+        var done = "Done: made the composition \"" + DATA.name + "\" with " + DATA.elements.length + " layers.";
+        if (NOTES.length > 0) { done += "\n\nNote: " + NOTES.join("\n"); }
+        alert(done);
     } catch (err) {
         alert("Error in Novatr Motion Kit script\n\n" + err.toString() + "\nLine: " + err.line);
     }

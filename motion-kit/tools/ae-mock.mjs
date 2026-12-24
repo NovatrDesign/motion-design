@@ -26,6 +26,13 @@ const KIT = { LINEAR: 'LINEAR', BEZIER: 'BEZIER', HOLD: 'HOLD' };
 const DIMS = { OneD: 1, TwoD: 2, TwoD_SPATIAL: 2, ThreeD: 3, ThreeD_SPATIAL: 3, COLOR: 4 };
 const EASES = { TwoD: 2, ThreeD: 3 };
 const leaf = (type, value) => ({ type, value });
+const JUSTIFY = { LEFT_JUSTIFY: 'LEFT_JUSTIFY', CENTER_JUSTIFY: 'CENTER_JUSTIFY', RIGHT_JUSTIFY: 'RIGHT_JUSTIFY' };
+// Fonts the mock pretends are installed. Anything else is swapped for Arial, as After Effects does.
+const INSTALLED = /^(Figtree|ArialMT)/;
+class TextDocument {
+  constructor(text) { Object.assign(this, { text, font: 'ArialMT', fontSize: 36, applyFill: true, fillColor: [1, 1, 1], applyStroke: false, tracking: 0, justification: 'LEFT_JUSTIFY' }); }
+  resetCharStyle() {}
+}
 // What exists inside each kind of property group, as in After Effects.
 const SCHEMA = {
   'ADBE Vector Group': { 'ADBE Vectors Group': 'contents' },
@@ -36,6 +43,7 @@ const SCHEMA = {
   'ADBE Vector Graphic - Stroke': { 'ADBE Vector Stroke Color': leaf('COLOR', [1, 1, 1, 1]), 'ADBE Vector Stroke Opacity': leaf('OneD', 100),
     'ADBE Vector Stroke Width': leaf('OneD', 2), 'ADBE Vector Stroke Line Cap': leaf('OneD', 1), 'ADBE Vector Stroke Line Join': leaf('OneD', 1) },
   'ADBE Vector Filter - Trim': { 'ADBE Vector Trim Start': leaf('OneD', 0), 'ADBE Vector Trim End': leaf('OneD', 100), 'ADBE Vector Trim Offset': leaf('OneD', 0) },
+  'ADBE Text Properties': { 'ADBE Text Document': leaf('TEXT', null) },
   'ADBE Transform Group': { 'ADBE Anchor Point': leaf('ThreeD_SPATIAL', [0, 0, 0]), 'ADBE Position': leaf('ThreeD_SPATIAL', [0, 0, 0]),
     'ADBE Scale': leaf('ThreeD', [100, 100, 100]), 'ADBE Rotate Z': leaf('OneD', 0), 'ADBE Opacity': leaf('OneD', 100) },
 };
@@ -65,6 +73,18 @@ function handle(node) {
   const needLeaf = (what) => { live(); if (node.kind !== 'leaf') throw new Error(`${what}: "${node.matchName}" is a group, not a value`); };
   const check = (v0) => {
     const v = Array.isArray(v0) ? Array.from(v0) : v0; // arrays from the script lack the helpers we removed
+    if (node.type === 'TEXT') {
+      if (!(v instanceof TextDocument)) throw new Error('Text needs a TextDocument (get .value, change it, set it back)');
+      if (typeof v.text !== 'string' || !v.text) throw new Error('TextDocument: empty text');
+      if (!(v.fontSize > 0.1 && v.fontSize <= 1296)) throw new Error('TextDocument: font size must be 0.1-1296, got ' + v.fontSize);
+      if (!JUSTIFY[v.justification]) throw new Error('TextDocument: bad justification');
+      const colour = Array.from(v.fillColor || []);
+      if (colour.length !== 3 || colour.some((x) => typeof x !== 'number' || x < 0 || x > 1)) throw new Error('TextDocument: fillColor needs 3 numbers, each 0-1');
+      if (typeof v.tracking !== 'number' || !isFinite(v.tracking)) throw new Error('TextDocument: tracking must be a number');
+      const copy = Object.assign(new TextDocument(v.text), v, { fillColor: colour });
+      if (!INSTALLED.test(copy.font)) copy.font = 'ArialMT';
+      return copy;
+    }
     if (node.type === 'SHAPE') { if (!(v instanceof Shape)) throw new Error('Path needs a Shape object'); if (v.vertices.length !== v.inTangents.length || v.vertices.length !== v.outTangents.length) throw new Error('Shape: tangents and vertices differ in length'); return v; }
     const n = DIMS[node.type];
     if (n === 1) { if (typeof v !== 'number' || !isFinite(v)) throw new Error(`"${node.matchName}" needs one number, got ${JSON.stringify(v)}`); return v; }
@@ -78,7 +98,7 @@ function handle(node) {
     set name(v) { live(); node.name = v; },
     get propertyValueType() { needLeaf('propertyValueType'); return node.type; },
     get numKeys() { needLeaf('numKeys'); return node.keys.length; },
-    get value() { needLeaf('value'); return node.value; },
+    get value() { needLeaf('value'); return node.type === 'TEXT' ? Object.assign(new TextDocument(node.value.text), node.value) : node.value; },
     property(id) {
       live();
       if (node.kind === 'leaf') throw new Error(`"${node.matchName}" has no sub-properties`);
@@ -143,6 +163,12 @@ function makeApp() {
       item.layers = { addShape() {
         const layer = { name: 'Shape Layer', children: [makeNode('ADBE Root Vectors Group', 'contents'), makeNode('ADBE Transform Group')] };
         comp.layers.unshift(layer); // new layers go on top
+        return layerApi(layer);
+      }, addText(text) {
+        if (typeof text !== 'string' || !text) throw new Error('addText needs the text');
+        const layer = { name: text, children: [makeNode('ADBE Text Properties'), makeNode('ADBE Transform Group')] };
+        layer.children[0].children[0].value = new TextDocument(text);
+        comp.layers.unshift(layer);
         return layerApi(layer);
       } };
       state.items.push(item);
@@ -225,7 +251,7 @@ function makeFs(dir, scriptName) {
 
 function run(src, extra = {}) {
   const { app, state } = makeApp();
-  const ctx = vm.createContext({ app, Shape, KeyframeEase, CompItem, PropertyValueType: PVT, KeyframeInterpolationType: KIT,
+  const ctx = vm.createContext({ app, Shape, KeyframeEase, CompItem, PropertyValueType: PVT, KeyframeInterpolationType: KIT, ParagraphJustification: JUSTIFY,
     alert: (m) => state.alerts.push(String(m)), ...extra });
   // Take away modern helpers that ExtendScript does not have, so using one fails here too.
   vm.runInContext(`(function(){var a=['map','forEach','filter','indexOf','reduce','some','every','find','includes','fill'];
@@ -244,7 +270,15 @@ function compare(state, lottie) {
   lottie.layers.forEach((ll, idx) => {
     const al = comp.layers[idx];
     if (!al || al.name !== ll.nm) { notes.push(`layer ${idx + 1}: expected "${ll.nm}", got "${al && al.name}"`); return; }
-    const group = get(al, 'ADBE Root Vectors Group').children[0];
+    const isText = ll.cl === 'text';
+    const textNode = get(al, 'ADBE Text Properties', 'ADBE Text Document');
+    if (isText !== !!textNode) { notes.push(`${ll.nm}: text in only one of the two`); return; }
+    if (isText) { // the text itself: right colour, and the font was found
+      const doc = textNode.value, want = ll.shapes[0].it.find((x) => x.ty === 'fl').c.k;
+      if (doc.fillColor.some((x, d) => Math.abs(x - want[d]) > 0.001)) notes.push(`${ll.nm}: text colour differs`);
+      if (doc.font === 'ArialMT') notes.push(`${ll.nm}: font was not found`);
+    }
+    const group = isText ? null : get(al, 'ADBE Root Vectors Group').children[0];
     const item = (m) => group.children[0].children.find((c) => c.matchName === m);
     const lit = (ty) => ll.shapes[0].it.find((x) => x.ty === ty);
     const pairs = [
@@ -253,13 +287,13 @@ function compare(state, lottie) {
       ['rotation', get(al, 'ADBE Transform Group', 'ADBE Rotate Z'), ll.ks.r, 1, 360],
       ['opacity', get(al, 'ADBE Transform Group', 'ADBE Opacity'), ll.ks.o, 1, 100],
     ];
-    for (const [label, ty, m, name, range] of [['fill', 'fl', 'ADBE Vector Graphic - Fill', 'ADBE Vector Fill Color', 1],
+    for (const [label, ty, m, name, range] of isText ? [] : [['fill', 'fl', 'ADBE Vector Graphic - Fill', 'ADBE Vector Fill Color', 1],
       ['stroke', 'st', 'ADBE Vector Graphic - Stroke', 'ADBE Vector Stroke Color', 1], ['trim end', 'tm', 'ADBE Vector Filter - Trim', 'ADBE Vector Trim End', 100]]) {
       const l = lit(ty), a = item(m);
       if (!!l !== !!a) { notes.push(`${ll.nm}: ${label} exists in only one of the two`); continue; }
       if (l) pairs.push([label, a.children.find((c) => c.matchName === name), ty === 'tm' ? l.e : l.c, ty === 'tm' ? 1 : 3, range]);
     }
-    const st = lit('st');
+    const st = !isText && lit('st');
     if (st && item('ADBE Vector Graphic - Stroke').children.find((c) => c.matchName === 'ADBE Vector Stroke Width').value !== st.w.k) notes.push(`${ll.nm}: stroke width differs`);
     for (const [label, node, lprop, n, range] of pairs) {
       for (let f = 0; f <= lottie.op; f += 0.5) {
@@ -286,6 +320,8 @@ function selfTest() {
     'wrong number of easings|needs 3 KeyframeEase': `var c=app.project.items.addComp("x",10,10,1,1,30);var l=c.layers.addShape();var s=l.property("ADBE Transform Group").property("ADBE Scale");
       s.setValueAtTime(0,[1,1,1]);s.setTemporalEaseAtKey(1,[new KeyframeEase(0,30)],[new KeyframeEase(0,30)]);`,
     'modern helper|map is not a function': `[1,2].map(function(x){return x;});`,
+    'text set without a TextDocument|needs a TextDocument': `var c=app.project.items.addComp("x",10,10,1,1,30);var l=c.layers.addText("Hi");
+      l.property("ADBE Text Properties").property("ADBE Text Document").setValue("Hello");`,
   };
   for (const [key, src] of Object.entries(bad)) {
     const [name, expected] = key.split('|');
@@ -307,7 +343,7 @@ function compareReal(file) {
   for (const r of real.results) {
     if (r.error) { console.log(`FAIL ${r.script}: ${r.error}`); continue; }
     const lottie = JSON.parse(fs.readFileSync(path.join(out, r.script, r.script + '.json'), 'utf8'));
-    const notes = []; let worst = { pct: 0 };
+    const notes = []; let worst = { pct: 0 }; const fonts = [];
     const c = r.comp;
     if (c.width !== lottie.w || c.height !== lottie.h || Math.abs(c.fps - lottie.fr) > 0.001 || Math.abs(c.duration * c.fps - lottie.op) > 0.01) notes.push('size, length or frame rate differs');
     if (c.layers.length !== lottie.layers.length) notes.push(`${c.layers.length} layers, expected ${lottie.layers.length}`);
@@ -316,9 +352,12 @@ function compareReal(file) {
       if (!al || al.name !== ll.nm) { notes.push(`layer ${i + 1}: expected "${ll.nm}", got "${al && al.name}"`); return; }
       const lit = (ty) => ll.shapes[0].it.find((x) => x.ty === ty);
       const pairs = [['position', ll.ks.p, 2, Math.max(lottie.w, lottie.h)], ['scale', ll.ks.s, 2, 100], ['rotation', ll.ks.r, 1, 360], ['opacity', ll.ks.o, 1, 100]];
-      if (lit('fl')) pairs.push(['fill', lit('fl').c, 3, 1]);
-      if (lit('st')) pairs.push(['stroke', lit('st').c, 3, 1]);
-      if (lit('tm')) pairs.push(['trim_end', lit('tm').e, 1, 100]);
+      const isText = ll.cl === 'text';
+      if (isText !== !!al.text) notes.push(`${ll.nm}: text in only one of the two`);
+      if (isText && al.text) fonts.push(`${ll.nm} uses ${al.text.font}`);
+      if (!isText && lit('fl')) pairs.push(['fill', lit('fl').c, 3, 1]);
+      if (!isText && lit('st')) pairs.push(['stroke', lit('st').c, 3, 1]);
+      if (!isText && lit('tm')) pairs.push(['trim_end', lit('tm').e, 1, 100]);
       for (const [label, lprop, n, range] of pairs) {
         const got = al.props[label];
         if (!got) { notes.push(`${ll.nm}: no ${label} in After Effects`); continue; }
@@ -331,6 +370,8 @@ function compareReal(file) {
     const ok = !notes.length && worst.pct <= TOLERANCE;
     if (!ok) bad = true;
     console.log(`${ok ? 'PASS' : 'FAIL'} ${r.script}: ${c.layers.length} layers, biggest difference from Lottie ${worst.pct.toFixed(4)}%${worst.where ? ' (' + worst.where + ')' : ''}${notes.length ? '; ' + notes.join('; ') : ''}`);
+    for (const a of r.alerts || []) if (a.indexOf('Note:') >= 0) console.log('     ' + a.slice(a.indexOf('Note:')).replace(/\s+/g, ' '));
+    if (fonts.length) console.log('     fonts: ' + [...new Set(fonts.map((x) => x.split(' uses ')[1]))].join(', '));
   }
   return !bad;
 }

@@ -39,7 +39,7 @@ class Key:
 @dataclass
 class Element:
     name: str
-    shape: dict                      # {"type": "ellipse"|"rect"|"path", ...}
+    shape: dict                      # {"type": "ellipse"|"rect"|"path"|"text", ...}
     position: list = field(default_factory=lambda: [0, 0])
     scale: list = field(default_factory=lambda: [100, 100])
     rotation: float = 0
@@ -78,6 +78,8 @@ class Scene:
     frames: int                      # total length in frames
     loop: bool
     easings: dict                    # name -> [x1, y1, x2, y2]
+    font: str = "Figtree"            # the brand's main font, used by text elements
+    tracking: float = 0              # the brand's letter spacing, percent of the font size
     elements: list = field(default_factory=list)   # first = at the back
 
     def add(self, element):
@@ -97,7 +99,9 @@ class Scene:
             el.position = mul(el.position)
             el.stroke_width = el.stroke_width * k
             shape = el.shape = dict(el.shape)
-            if "size" in shape:
+            if shape["type"] == "text":
+                shape["size"] = shape["size"] * k
+            elif "size" in shape:
                 shape["size"] = mul(shape["size"])
             if "radius" in shape:
                 shape["radius"] = shape["radius"] * k
@@ -110,6 +114,12 @@ class Scene:
         """Stop the build if the scene breaks a rule. Returns a list of notes."""
         problems = []
         for el in self.elements:
+            if el.shape["type"] == "text":
+                # After Effects keeps a text layer's colour inside the text itself, so the kit keeps text simple.
+                extra = sorted(set(el.tracks) - {"position", "scale", "rotation", "opacity"})
+                if extra or el.stroke is not None or el.trim_end is not None or el.fill is None:
+                    problems.append(f"{el.name}: text needs a fill and can only animate position, scale, rotation "
+                                    f"and opacity (found: {extra or 'stroke or trim'})")
             for prop, keys in el.tracks.items():
                 for k in keys:
                     if k.ease not in self.easings:

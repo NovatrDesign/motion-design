@@ -1,0 +1,17 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "lower-third-text",
+  "component": "lower_third",
+  "brand": "product",
+  "size": [
+    460,
+    140
+  ],
+  "fps": 60,
+  "duration_seconds": 4.0,
+  "loop": true,
+  "params": {
+    "title": "Navisworks Manage",
+    "subtitle": "Clash detection"
+  }
+}

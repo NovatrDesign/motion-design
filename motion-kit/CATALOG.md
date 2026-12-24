@@ -2,7 +2,7 @@
 
 Made by `python3 build.py`. Do not edit by hand.
 
-31 components. To use one: copy its example spec in `specs/`, change the options, run the build.
+38 components. To use one: copy its example spec in `specs/`, change the options, run the build.
 
 ## arrow_nudge
 
@@ -120,6 +120,9 @@ Example spec: `specs/checklist-reveal.json`
 | `line_color` | `"ink"` | placeholder line colour |
 | `line_opacity` | `22` | placeholder line opacity, 0-100 |
 | `lengths` | `[170, 130, 150]` | length of each placeholder line, used in turn |
+| `items` | `[]` | the text of each row (empty = placeholder lines; sets the number of rows) |
+| `text_color` | `"ink"` | text colour |
+| `text_size` | `18` | text size |
 
 ## circle_scribble
 
@@ -198,9 +201,9 @@ Cursor moves to a button, taps it, the button turns "done", then all resets.
 
 Layers (each its own layer): Button, Ripple, Check, Cursor.
 
-Example spec: `specs/cursor-tap.json`
+Example spec: `specs/cursor-tap-label.json`
 
-![cursor-tap](out/cursor-tap/sheet.png)
+![cursor-tap-label](out/cursor-tap-label/sheet.png)
 
 | Option | Default | What it does |
 |---|---|---|
@@ -210,6 +213,10 @@ Example spec: `specs/cursor-tap.json`
 | `done_color` | `"accent_green"` | button colour after the tap |
 | `cursor_scale` | `1.5` | cursor size |
 | `cursor_start` | `null` | where the cursor waits (left out = bottom right) |
+| `label` | `""` | text on the button (empty = no text) |
+| `done_label` | `""` | text after the tap (empty = a tick) |
+| `label_color` | `"white"` | text colour |
+| `label_size` | `20` | text size |
 
 ## drag_drop
 
@@ -248,6 +255,25 @@ Example spec: `specs/highlight-box.json`
 | `color` | `"primary"` | box colour |
 | `thickness` | `5` | line thickness |
 | `tint` | `10` | opacity of the soft fill inside, 0-100 (0 = none) |
+
+## highlight_text
+
+Key term: a marker stroke wipes in behind a word or short phrase, holds, then fades.
+
+Layers: Marker, Text.
+
+Example spec: `specs/highlight-text.json`
+
+![highlight-text](out/highlight-text/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `text` | `"clash detection"` | the word or phrase |
+| `text_size` | `30` | text size |
+| `color` | `"ink"` | text colour |
+| `marker_color` | `"accent_green"` | marker colour |
+| `marker_opacity` | `55` | marker opacity, 0-100 |
+| `text_fades` | `false` | true = the text also fades in and out; false = only the marker moves |
 
 ## like_burst
 
@@ -290,9 +316,9 @@ Name strip for video: an accent bar grows, a panel slides out from it, two text 
 
 Layers: Panel, Accent, Title, Subtitle.
 
-Example spec: `specs/lower-third.json`
+Example spec: `specs/lower-third-text.json`
 
-![lower-third](out/lower-third/sheet.png)
+![lower-third-text](out/lower-third-text/sheet.png)
 
 | Option | Default | What it does |
 |---|---|---|
@@ -301,7 +327,11 @@ Example spec: `specs/lower-third.json`
 | `accent_color` | `"primary"` | accent bar colour |
 | `text_color` | `"white"` | placeholder line colour |
 | `radius` | `10` | panel corner radius |
-| `placeholders` | `true` | show the two placeholder lines |
+| `placeholders` | `true` | show the two placeholder lines (only when there is no title) |
+| `title` | `""` | first line of text, for example a name (the panel grows to fit) |
+| `subtitle` | `""` | second line of text, for example a role |
+| `title_size` | `24` | title text size |
+| `subtitle_size` | `16` | subtitle text size |
 
 ## menu_close
 
@@ -413,6 +443,25 @@ Example spec: `specs/skeleton-pulse.json`
 | `low` | `8` | faintest opacity, 0-100 |
 | `high` | `20` | strongest opacity, 0-100 |
 
+## speech_pill
+
+Speech pill: a rounded label with text pops in, stays, then pops out. For a short remark on screen.
+
+Layers: Pill, Text.
+
+Example spec: `specs/speech-pill.json`
+
+![speech-pill](out/speech-pill/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `text` | `"Let\u2019s simplify this."` | the words |
+| `text_size` | `22` | text size |
+| `color` | `"primary"` | pill colour |
+| `text_color` | `"white"` | text colour |
+| `padding` | `[26, 16]` | space around the text, sides and top |
+| `italic` | `false` | slanted text |
+
 ## spinner_ring
 
 Spinner: an arc that turns and breathes on a faint ring. Loops seamlessly.
@@ -450,6 +499,46 @@ Example spec: `specs/spotlight-ring.json`
 | `color` | `"primary"` | colour |
 | `thickness` | `5` | line thickness |
 | `dot` | `true` | show a small dot in the middle |
+
+## stat_card
+
+Big number: a number pops in, a short label fades in under it, an accent line draws. Holds, then fades.
+
+Layers: Number, Label, Accent.
+
+Example spec: `specs/stat-card.json`
+
+![stat-card](out/stat-card/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `number` | `"30 sec"` | the big number or short fact |
+| `label` | `"to cut a section in Revit"` | the line under it |
+| `number_size` | `56` | number text size |
+| `label_size` | `18` | label text size |
+| `number_color` | `"primary"` | number colour |
+| `label_color` | `"ink"` | label colour |
+| `accent_color` | `"accent_green"` | accent line colour |
+
+## step_label
+
+Step label: a numbered badge pops in and its text slides out beside it. For 'Step 1, Step 2' moments.
+
+Layers: Badge, Number, Text.
+
+Example spec: `specs/step-label.json`
+
+![step-label](out/step-label/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `number` | `"1"` | what is in the badge |
+| `text` | `"Open the model"` | the step text |
+| `text_size` | `22` | text size |
+| `badge_size` | `44` | badge diameter |
+| `badge_color` | `"primary"` | badge colour |
+| `number_color` | `"white"` | number colour |
+| `text_color` | `"ink"` | text colour |
 
 ## step_progress
 
@@ -495,9 +584,9 @@ Tabs: a pill slides from tab to tab; the label line on the active tab turns whit
 
 Layers: Bar, Pill, Label 1..n.
 
-Example spec: `specs/tab-slide.json`
+Example spec: `specs/tab-slide-labels.json`
 
-![tab-slide](out/tab-slide/sheet.png)
+![tab-slide-labels](out/tab-slide-labels/sheet.png)
 
 | Option | Default | What it does |
 |---|---|---|
@@ -509,6 +598,8 @@ Example spec: `specs/tab-slide.json`
 | `label_color` | `"ink"` | label colour when not active |
 | `active_label_color` | `"white"` | label colour when active |
 | `label_width` | `40` | length of the line that stands for a label |
+| `labels` | `[]` | tab names, one per tab (empty = plain lines) |
+| `label_size` | `16` | text size |
 
 ## timer_ring
 
@@ -529,6 +620,47 @@ Example spec: `specs/timer-ring.json`
 | `track_color` | `"ink"` | track colour |
 | `track_opacity` | `12` | track opacity, 0-100 |
 
+## title_reveal
+
+Title for video: lines of text rise in one after another, an accent line draws under them. Holds, then fades.
+
+Layers: Line 1..n, Accent.
+
+Example spec: `specs/title-reveal.json`
+
+![title-reveal](out/title-reveal/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `lines` | `["BIM is not a tool.", "It is a way of working."]` | the lines of text, top to bottom |
+| `text_size` | `34` | text size |
+| `color` | `"ink"` | text colour |
+| `accent_lines` | `[2]` | numbers of the lines shown in the accent colour |
+| `accent_color` | `"primary"` | accent colour |
+| `line_gap` | `1.35` | line spacing, times the text size |
+| `underline` | `true` | draw the accent line under the text |
+| `align` | `"center"` | left, center or right |
+
+## toast_message
+
+Toast: a small message slides up with a tick, stays a moment, then slides away.
+
+Layers: Panel, Badge, Tick, Text.
+
+Example spec: `specs/toast-message.json`
+
+![toast-message](out/toast-message/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `text` | `"Saved to your notes"` | the message |
+| `text_size` | `17` | text size |
+| `panel_color` | `"ink"` | panel colour |
+| `text_color` | `"white"` | text colour |
+| `badge_color` | `"accent_green"` | tick badge colour |
+| `height` | `52` | panel height |
+| `slide` | `26` | how far it slides, in pixels |
+
 ## toggle_switch
 
 Toggle: the knob slides on, the track changes colour, then it slides off again.
@@ -546,6 +678,26 @@ Example spec: `specs/toggle-switch.json`
 | `off_color` | `"ink"` | track colour when off |
 | `knob_color` | `"white"` | knob colour |
 | `knob_gap` | `6` | space between knob and track edge |
+
+## tooltip_pop
+
+Tooltip: a small bubble with text appears above a point, stays, then fades.
+
+Layers: Dot, Pointer, Bubble, Text.
+
+Example spec: `specs/tooltip-pop.json`
+
+![tooltip-pop](out/tooltip-pop/sheet.png)
+
+| Option | Default | What it does |
+|---|---|---|
+| `text` | `"Click to measure"` | the tooltip text |
+| `text_size` | `15` | text size |
+| `bubble_color` | `"ink"` | bubble colour |
+| `text_color` | `"white"` | text colour |
+| `dot_color` | `"primary"` | colour of the point it belongs to |
+| `height` | `38` | bubble height |
+| `dot` | `true` | show the point below the bubble |
 
 ## typing_dots
 

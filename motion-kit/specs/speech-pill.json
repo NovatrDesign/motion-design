@@ -1,0 +1,14 @@
+{
+  "$schema": "./spec.schema.json",
+  "name": "speech-pill",
+  "component": "speech_pill",
+  "brand": "product",
+  "size": [
+    340,
+    120
+  ],
+  "fps": 60,
+  "duration_seconds": 3.0,
+  "loop": true,
+  "params": {}
+}
