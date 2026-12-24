@@ -8,6 +8,7 @@ Newest first. Update after every piece of work.
 - **New After Effects test set for what the real run did not cover:** `motion-kit/out/ae-test-new/` (41 scripts + `_RUN-THIS-TEST.jsx`), also as `motion-kit/out/motion-kit-ae-test-new.zip`. The build makes it from `tools/ae-real-tested.txt` (the 48 names that passed on 24 Dec).
 - **Dates corrected in this file:** two entries were dated 25 Dec but were written on 24 Dec, and the "night" / "late night" labels were wrong (the real After Effects run was at 10:52 in the morning). Fixed below.
 - README table updated: After Effects output now says what passed in real After Effects.
+- **Tag `phase-1`: not pushed from the cloud session.** GitHub refused the tag push from there (pushing tags is blocked). Vignesh creates it on GitHub: Releases > Draft a new release > tag `phase-1`, target branch `claude/zen-einstein-1ybuqf`. The 41 newer animations stay listed in `PHASE-1.md` as not yet run in After Effects (Vignesh chose to close without that run).
 
 ## 24 Dec 2026 (midday, later): 13 more components (81 total, 89 animations)
 - **Text for lessons:** bullet-list (numbered or dots), definition-card (a term and its meaning), pros-cons ("Do" / "Avoid" lists), end-card ("Up next"), tag-chips (file types such as .RVT, .IFC), countdown (3, 2, 1).
