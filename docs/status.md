@@ -6,6 +6,7 @@ Newest first. Update after every piece of work.
 - Vignesh ran `_RUN-THIS-TEST.jsx` in After Effects 2027 (27.0.1) from `D:\Video Production Engine\motion-kit-ae-test-new`.
 - Result: **41 of 41 scripts ran without errors**, and all 41 match their Lottie files frame by frame (biggest difference 0.013%, allowed 2%). All Figtree weights were found; no font was swapped.
 - With the 48 from the morning, **all 89 animations have now passed in real After Effects.**
+- **Checked a second time (3:15 pm):** Vignesh uploaded the same `ae-test-result.json` to the cloud session; `node tools/ae-mock.mjs --real` gave the same answer there: 41 of 41 PASS, biggest difference 0.013%.
 - `tools/ae-real-tested.txt` now lists all 89, so `out/ae-test-new/` holds only the runner until new animations are added.
 - The `phase-1` tag exists on GitHub (created by Vignesh) at commit `efe09f9`. This entry and the files changed with it come after the tag.
 - On the PC: `motion-kit-ae-test-new` (41 scripts, runner, result file) and `motion-kit-ae-test-v3` remain; the temporary `_compare` folder was deleted.
