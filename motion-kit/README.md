@@ -11,7 +11,7 @@ One spec file per animation. The kit turns it into the files each team needs.
 | WebM with see-through background | web pages, video editors | working |
 | GIF (normal size, 30 fps) | chat, docs, slides | working |
 | `poster.png` still (2× size, see-through) | thumbnails, "reduced motion" fallback | working |
-| After Effects `.jsx` | editing in After Effects | working: 48 animations passed in real After Effects 2027 on 24 Dec 2026; the 41 added later pass the mock test only (see `PHASE-1.md`) |
+| After Effects `.jsx` | editing in After Effects | working: all 89 animations passed in real After Effects 2027 on 24 Dec 2026 |
 
 **81 components** (Phase 1 closed on 24 Dec 2026, see [`PHASE-1.md`](PHASE-1.md)) (product screens, callouts for videos, and text pieces). See [`CATALOG.md`](CATALOG.md) for each one: what it does, its options, and a picture.
 

@@ -3,6 +3,8 @@
 The Motion Kit turns one small spec file per animation into every file a team needs: Lottie for developers, video files for editors and Figma, and an After Effects script.
 Phase 1 built the kit, 81 components and 89 ready animations, and proved the After Effects output in real After Effects.
 
+> **Update, 24 Dec, 2:30 pm (after the `phase-1` tag):** the 41 animations listed below as "not yet run in After Effects" were run by Vignesh and **all 41 passed** (biggest difference 0.013%). All 89 animations have now passed in real After Effects. The rest of this page is as it was at the tag.
+
 ## Preview
 **https://novatrdesign.github.io/motion-design/motion-kit/out/preview.html**
 

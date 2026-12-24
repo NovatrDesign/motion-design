@@ -2,6 +2,15 @@
 
 Newest first. Update after every piece of work.
 
+## 24 Dec 2026 (2:30 pm, after the `phase-1` tag): the other 41 animations PASSED in real After Effects
+- Vignesh ran `_RUN-THIS-TEST.jsx` in After Effects 2027 (27.0.1) from `D:\Video Production Engine\motion-kit-ae-test-new`.
+- Result: **41 of 41 scripts ran without errors**, and all 41 match their Lottie files frame by frame (biggest difference 0.013%, allowed 2%). All Figtree weights were found; no font was swapped.
+- With the 48 from the morning, **all 89 animations have now passed in real After Effects.**
+- `tools/ae-real-tested.txt` now lists all 89, so `out/ae-test-new/` holds only the runner until new animations are added.
+- The `phase-1` tag exists on GitHub (created by Vignesh) at commit `efe09f9`. This entry and the files changed with it come after the tag.
+- On the PC: `motion-kit-ae-test-new` (41 scripts, runner, result file) and `motion-kit-ae-test-v3` remain; the temporary `_compare` folder was deleted.
+- Still not tested: the WebM in a real editor, the callouts over real footage, how text looks in After Effects by eye.
+
 ## 24 Dec 2026 (afternoon): Motion Kit Phase 1 closed
 - **Stopped at 81 components, 89 animations.** Summary of the whole phase: `motion-kit/PHASE-1.md`.
 - **Preview page for GitHub Pages:** added `.nojekyll` at the top of the repo so Pages serves the files as they are. Link once Pages is switched on (Settings > Pages > branch `claude/zen-einstein-1ybuqf`, folder `/ (root)`): https://novatrdesign.github.io/motion-design/motion-kit/out/preview.html . Switching Pages on could not be done from the cloud session (that part of GitHub is blocked there), so Vignesh does the clicks. **Update, 2:12 pm:** Vignesh switched Pages on; the hosted page was opened and checked: 89 animations play, 0 errors, all 534 file links work. Checked here by serving the repo the same way: 89 animations play, all 534 file links work.
